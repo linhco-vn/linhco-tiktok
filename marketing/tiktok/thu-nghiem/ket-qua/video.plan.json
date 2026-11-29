@@ -1,0 +1,68 @@
+{
+ "scenes": [
+  {
+   "start": 0.0,
+   "dur": 8.288,
+   "voice_at": 0.25,
+   "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_00.wav",
+   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/01.jpg",
+   "imgk": 0,
+   "scene": "title"
+  },
+  {
+   "start": 8.288,
+   "dur": 8.32,
+   "voice_at": 8.538,
+   "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_01.wav",
+   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/02.jpg",
+   "imgk": 1,
+   "scene": "story"
+  },
+  {
+   "start": 16.608,
+   "dur": 7.787,
+   "voice_at": 16.858,
+   "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_02.wav",
+   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/03.jpg",
+   "imgk": 2,
+   "scene": "story"
+  },
+  {
+   "start": 24.395,
+   "dur": 5.085,
+   "voice_at": 24.645,
+   "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_03.wav",
+   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/01.jpg",
+   "imgk": 3,
+   "scene": "story"
+  },
+  {
+   "start": 29.48,
+   "dur": 6.168,
+   "voice_at": 29.73,
+   "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_04.wav",
+   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/02.jpg",
+   "imgk": 4,
+   "scene": "story"
+  },
+  {
+   "start": 35.648,
+   "dur": 11.0,
+   "voice_at": 35.898,
+   "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_05.wav",
+   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/03.jpg",
+   "imgk": 5,
+   "scene": "sum"
+  },
+  {
+   "start": 46.648,
+   "dur": 4.575,
+   "voice_at": 46.898,
+   "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_06.wav",
+   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/03.jpg",
+   "imgk": 5,
+   "scene": "cta"
+  }
+ ],
+ "total": 51.823
+}
