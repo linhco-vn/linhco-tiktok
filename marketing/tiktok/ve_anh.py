@@ -21,7 +21,7 @@ API = f"https://api.cloudflare.com/client/v4/accounts/{ACC}/ai/run/"
 BAT_DAU_CLOUDFLARE = dt.date(2026, 12, 21)
 LLM = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
 IMG = "@cf/black-forest-labs/flux-1-schnell"
-STYLE = ("realistic photography, Vietnam, soft warm natural light, gentle peaceful mood, rich but natural colors, "
+STYLE = ("realistic photography, Vietnam, natural light, warm and peaceful mood, rich but natural colors, fine detail, "
          "vertical composition with the main subject in the center, no text, no letters, no watermark, no flags, no weapons, no close-up faces")
 SYS = ("You write prompts for an image generator. Read one Vietnamese narration line from a daily lunar-calendar video "
        "and describe ONE calm, beautiful photo that fits its mood, set in Vietnam: countryside, rivers, rice fields, pagodas, "
@@ -57,6 +57,32 @@ def mo_ta(cau):
         except Exception as e:
             print("  LLM lỗi", m, e, flush=True)
     return "peaceful Vietnamese countryside at dawn, rice fields, mist, a small pagoda roof in the distance"
+
+
+SYS_NGAY = ("You plan the photos for one short daily lunar-calendar video set in Vietnam. You get the numbered Vietnamese "
+    "narration lines. Write ONE photo description per line (same count, same order), each matching its own line. Rules: "
+    "every photo must show a DIFFERENT subject and place; use concrete details: e.g. a clay teapot on a wooden tray, an oil lamp, "
+    "a conical hat on a bamboo fence, an altar with fruit and incense, a market stall, a ferry boat, a temple gate, an old banyan tree, "
+    "farmers seen from a distance, a family meal, Tet peach blossoms, a kite over a field. Lotus may appear at most once, the moon at most once. "
+    "Vary time of day and framing (close-up object, medium scene, wide landscape). Use symbolic scenery for historical or political "
+    "events, never soldiers, flags or weapons. Each description 20-35 English words. "
+    "Answer ONLY a JSON array of strings.")
+
+
+def mo_ta_ngay(cau):
+    noi = "\n".join(f"{i + 1}. {c}" for i, c in enumerate(cau))
+    for m in LLM:
+        try:
+            r = call(m, {"messages": [{"role": "system", "content": SYS_NGAY}, {"role": "user", "content": noi}], "max_tokens": 900})
+            txt = r.get("response")
+            arr = txt if isinstance(txt, list) else json.loads(re.search(r"\[.*\]", txt, re.S).group(0))
+            arr = [str(x).strip() for x in arr if str(x).strip()]
+            if len(arr) >= len(cau):
+                return arr[:len(cau)]
+            print("  LLM trả thiếu cảnh", len(arr), "/", len(cau), flush=True)
+        except Exception as e:
+            print("  LLM (cả ngày) lỗi", m, e, flush=True)
+    return [mo_ta(c) for c in cau]
 
 
 def ve(prompt):
@@ -101,8 +127,8 @@ def main():
             print(iso, "không có kịch bản – bỏ qua"); continue
         os.makedirs(thu_muc, exist_ok=True)
         ghi = []
-        for k, c in enumerate(cau, 1):
-            p = mo_ta(c)
+        cac_mo_ta = mo_ta_ngay(cau)
+        for k, (c, p) in enumerate(zip(cau, cac_mo_ta), 1):
             ve(p).save(os.path.join(thu_muc, f"{k:02d}.jpg"), quality=86)
             ghi.append({"anh": f"{k:02d}.jpg", "loi_doc": c, "mo_ta": p})
             print(f"{iso} {k:02d}: {p}", flush=True)
