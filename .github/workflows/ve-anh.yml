@@ -1,0 +1,45 @@
+name: Vẽ ảnh video lịch (Cloudflare)
+# Tự vẽ ảnh cho các ngày sắp tới còn thiếu ảnh, đưa vào marketing/tiktok/assets/days/<ngày>/.
+# KHÔNG đụng job video hằng ngày (tiktok.yml) – job đó chỉ đọc ảnh có sẵn.
+on:
+  schedule:
+    - cron: "40 1 * * 0"        # 8:40 sáng Chủ nhật giờ VN, vẽ trước 14 ngày
+  workflow_dispatch:
+    inputs:
+      tu: {description: "Từ ngày (YYYY-MM-DD), bỏ trống = ngày mai", required: false}
+      den: {description: "Đến ngày (YYYY-MM-DD), bỏ trống = 14 ngày tới", required: false}
+  push:
+    branches: [ve-anh-cloudflare]
+    paths: ["marketing/tiktok/ve_anh.py", ".github/workflows/ve-anh.yml"]
+permissions:
+  contents: write
+concurrency:
+  group: ve-anh
+  cancel-in-progress: false
+jobs:
+  ve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q pillow
+      - name: Vẽ
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          TU: ${{ inputs.tu }}
+          DEN: ${{ inputs.den }}
+        run: |
+          cd marketing/tiktok
+          if [ "${{ github.event_name }}" = "push" ]; then
+            python ve_anh.py --thu 2026-12-20 && python ve_anh.py --thu 2026-12-19
+          else
+            python ve_anh.py ${TU:+--tu $TU} ${DEN:+--den $DEN}
+          fi
+      - name: Lưu ảnh
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marketing/tiktok/assets/days marketing/tiktok/out-thu 2>/dev/null || true
+          git commit -m "Ảnh video lịch vẽ bằng Cloudflare" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin "${GITHUB_REF_NAME}" && git push origin "HEAD:${GITHUB_REF_NAME}" && break; sleep 5; done

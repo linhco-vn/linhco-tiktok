@@ -1,0 +1,114 @@
+"""Tự vẽ ảnh nền cho video lịch hằng ngày bằng Cloudflare Workers AI (thay cho làm tay trên ChatGPT).
+
+- Đọc kịch bản trong stories/*.txt, ngày nào có kịch bản mà CHƯA có thư mục assets/days/<ngày> thì vẽ.
+- Mỗi ngày: 1 ảnh cho câu mở đầu + 1 ảnh cho mỗi câu "chuyện" (tối đa 6 ảnh).
+- Lời đọc tiếng Việt được mô hình ngôn ngữ của Workers AI đổi thành mô tả cảnh tiếng Anh, rồi FLUX.1 schnell vẽ.
+- Không ghi đè ảnh đã có (ảnh làm tay vẫn giữ nguyên).
+
+Dùng:
+  python ve_anh.py                      # vẽ cho 14 ngày tới còn thiếu ảnh
+  python ve_anh.py --tu 2026-12-21 --den 2026-12-31
+  python ve_anh.py --thu 2026-12-20     # vẽ thử vào out-thu/, không đụng assets/
+Cần biến môi trường CF_ACCOUNT_ID, CF_AI_TOKEN (GitHub Secrets).
+"""
+import argparse, base64, datetime as dt, glob, io, json, os, re, sys, time, urllib.error, urllib.request
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ACC, TOK = os.environ["CF_ACCOUNT_ID"], os.environ["CF_AI_TOKEN"]
+API = f"https://api.cloudflare.com/client/v4/accounts/{ACC}/ai/run/"
+LLM = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
+IMG = "@cf/black-forest-labs/flux-1-schnell"
+STYLE = ("realistic photography, Vietnam, soft warm natural light, gentle peaceful mood, rich but natural colors, "
+         "vertical composition with the main subject in the center, no text, no letters, no watermark, no flags, no weapons, no close-up faces")
+SYS = ("You write prompts for an image generator. Read one Vietnamese narration line from a daily lunar-calendar video "
+       "and describe ONE calm, beautiful photo that fits its mood, set in Vietnam: countryside, rivers, rice fields, pagodas, "
+       "temples, traditional houses, lotus, Tet flowers, sky, seasons, everyday village life seen from a distance. "
+       "Use symbolic scenery for historical or political events, never soldiers, flags or weapons. "
+       "Answer with only the English description, 20 to 40 words, no quotes.")
+
+
+def call(model, body):
+    req = urllib.request.Request(API + model, data=json.dumps(body).encode(),
+                                 headers={"Authorization": f"Bearer {TOK}", "Content-Type": "application/json"})
+    for lan in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                d = json.load(r)
+            if d.get("success"):
+                return d["result"]
+            raise RuntimeError(str(d.get("errors"))[:300])
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "replace")[:300]
+            if e.code in (429, 500, 502, 503) and lan < 2:
+                time.sleep(5 * (lan + 1)); continue
+            raise RuntimeError(f"HTTP {e.code}: {msg}")
+
+
+def mo_ta(cau):
+    for m in LLM:
+        try:
+            r = call(m, {"messages": [{"role": "system", "content": SYS}, {"role": "user", "content": cau}], "max_tokens": 120})
+            t = (r.get("response") or "").strip().strip('"')
+            if t:
+                return t
+        except Exception as e:
+            print("  LLM lỗi", m, e, flush=True)
+    return "peaceful Vietnamese countryside at dawn, rice fields, mist, a small pagoda roof in the distance"
+
+
+def ve(prompt):
+    r = call(IMG, {"prompt": f"{prompt}. {STYLE}"[:2000], "steps": 6})
+    im = Image.open(io.BytesIO(base64.b64decode(r["image"]))).convert("RGB")
+    w, h = im.size  # ảnh vuông -> cắt dọc 9:16 ở giữa
+    nw = int(h * 9 / 16)
+    return im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h)).resize((720, 1280), Image.LANCZOS)
+
+
+def kich_ban():
+    out = {}
+    for f in sorted(glob.glob(os.path.join(HERE, "stories", "*.txt"))):
+        txt = open(f, encoding="utf-8").read()
+        for block in re.split(r"^### NGÀY: ", txt, flags=re.M)[1:]:
+            iso = block.split("\n", 1)[0].strip()
+            canh = re.findall(r"^CẢNH \[([^\]]+)\]: (.*)$", block, re.M)
+            out[iso] = [t.strip() for k, t in canh if k.strip() in ("mở đầu", "chuyện")][:6]
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tu"); ap.add_argument("--den"); ap.add_argument("--thu")
+    a = ap.parse_args()
+    kb = kich_ban()
+    if a.thu:
+        ngay, goc = [a.thu], os.path.join(HERE, "out-thu")
+    else:
+        today = dt.date.today()
+        tu = dt.date.fromisoformat(a.tu) if a.tu else today + dt.timedelta(days=1)
+        den = dt.date.fromisoformat(a.den) if a.den else today + dt.timedelta(days=14)
+        ngay = [d for d in sorted(kb) if tu <= dt.date.fromisoformat(d) <= den]
+        goc = os.path.join(HERE, "assets", "days")
+    lam = 0
+    for iso in ngay:
+        thu_muc = os.path.join(goc, iso)
+        if not a.thu and os.path.isdir(thu_muc) and glob.glob(os.path.join(thu_muc, "*.jpg")):
+            print(iso, "đã có ảnh – bỏ qua"); continue
+        cau = kb.get(iso) or []
+        if not cau:
+            print(iso, "không có kịch bản – bỏ qua"); continue
+        os.makedirs(thu_muc, exist_ok=True)
+        ghi = []
+        for k, c in enumerate(cau, 1):
+            p = mo_ta(c)
+            ve(p).save(os.path.join(thu_muc, f"{k:02d}.jpg"), quality=86)
+            ghi.append({"anh": f"{k:02d}.jpg", "loi_doc": c, "mo_ta": p})
+            print(f"{iso} {k:02d}: {p}", flush=True)
+        if a.thu:
+            json.dump(ghi, open(os.path.join(thu_muc, "mo-ta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        lam += 1
+    print("Đã vẽ", lam, "ngày")
+
+
+if __name__ == "__main__":
+    main()
