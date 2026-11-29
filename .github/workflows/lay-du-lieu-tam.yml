@@ -1,0 +1,20 @@
+name: Lấy dữ liệu lịch (tạm, để rà soát kịch bản)
+on:
+  push:
+    branches: [du-lieu-lich-tam]
+    paths: [".github/workflows/lay-du-lieu-tam.yml"]
+permissions:
+  contents: write
+jobs:
+  lay:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p du-lieu/years
+          curl -fsSL -o du-lieu/lookup.json https://linhco.vn/data/lookup.json
+          for y in 2026 2027; do curl -fsSL -o du-lieu/years/$y.json https://linhco.vn/data/years/$y.json; done
+          ls -la du-lieu du-lieu/years
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add du-lieu && git commit -m "Dữ liệu lịch (tạm)" && git push origin HEAD:du-lieu-lich-tam
