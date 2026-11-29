@@ -1,5 +1,6 @@
 name: Vẽ trước ảnh video lịch (Cloudflare)
 # Mỗi sáng vẽ sẵn ảnh còn thiếu cho 7 ngày tới, lưu vào marketing/tiktok/assets/days/<ngày>/ để rà soát trước khi dựng video.
+# Mọi việc của Linh Cơ xong trước 14:00 giờ VN (sau 14:00 dành cho Dạ Truyện).
 # Ảnh đã có (ChatGPT hoặc đã vẽ) giữ nguyên, chỉ vẽ ô còn thiếu. Video ngày lễ không vẽ (ảnh lễ do người dùng tự làm).
 # Muốn vẽ lại một ảnh: xoá tệp đó (và đánh số lại cho liền), lượt sau máy vẽ bù.
 on:

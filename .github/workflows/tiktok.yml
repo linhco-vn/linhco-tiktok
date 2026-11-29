@@ -3,13 +3,14 @@ name: Video TikTok hằng ngày
 run-name: Video ${{ inputs.topic && format('chủ đề {0}', inputs.topic) || inputs.date || 'ngày mai' }}
 
 on:
-  # Chính: tác vụ hẹn giờ của Claude (16:20 giờ VN) bấm chạy workflow này.
-  # Dự phòng: lịch của GitHub 17:15 và 18:15 giờ VN (GitHub hay trễ, đôi khi bỏ lỡ). Lượt dự phòng tự bỏ qua
+  # Mọi việc của Linh Cơ xong trước 14:00 giờ VN (sau 14:00 dành cho Dạ Truyện, dùng chung hạn mức Cloudflare).
+  # Chính: tác vụ hẹn giờ của Claude (11:20 giờ VN) bấm chạy workflow này.
+  # Dự phòng: lịch của GitHub 12:15 và 13:15 giờ VN (GitHub hay trễ). Lượt dự phòng tự bỏ qua
   # nếu hôm nay (giờ VN) đã có lượt "Video ngày mai" thành công, nên không gửi trùng.
   # Có thể bấm Run workflow bằng tay bất cứ lúc nào.
   schedule:
-    - cron: "15 10 * * *"
-    - cron: "15 11 * * *"
+    - cron: "15 5 * * *"
+    - cron: "15 6 * * *"
   workflow_dispatch:
     inputs:
       date:
