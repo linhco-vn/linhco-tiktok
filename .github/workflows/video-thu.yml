@@ -1,0 +1,44 @@
+name: Video thử khung mới (nhánh ve-anh-cloudflare)
+# Chỉ chạy trên nhánh thử: dựng video ngày 21/11 theo kịch bản thử, KHÔNG gửi mail, không đụng job hằng ngày.
+on:
+  push:
+    branches: [ve-anh-cloudflare]
+    paths: ["marketing/tiktok/thu-nghiem/**", "marketing/tiktok/render.py", "marketing/tiktok/script.py", ".github/workflows/video-thu.yml"]
+permissions:
+  contents: write
+concurrency: {group: video-thu, cancel-in-progress: true}
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      FONT_DIR: ${{ github.workspace }}/marketing/tiktok/fonts
+      OUT_DIR: ${{ github.workspace }}/marketing/tiktok/out
+      TTS_VOICE: Mai Anh
+      STORIES_DIR: ${{ github.workspace }}/marketing/tiktok/thu-nghiem/stories
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12", cache: pip, cache-dependency-path: marketing/tiktok/requirements.txt}
+      - run: |
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null || (sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg)
+          pip install -q -r marketing/tiktok/requirements.txt
+      - uses: actions/cache@v4
+        with: {path: ~/.cache/huggingface, key: vieneu-v3turbo-1}
+      - run: |
+          mkdir -p "$FONT_DIR"; base=https://raw.githubusercontent.com/google/fonts/main/ofl
+          curl -fsSL -o "$FONT_DIR/BeVietnamPro-SemiBold.ttf" $base/bevietnampro/BeVietnamPro-SemiBold.ttf
+          curl -fsSL -o "$FONT_DIR/BeVietnamPro-Bold.ttf" $base/bevietnampro/BeVietnamPro-Bold.ttf
+          curl -fsSL -o "$FONT_DIR/PlayfairDisplay-VF.ttf" "$base/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
+      - run: python marketing/tiktok/build.py 2026-11-21
+      - name: Lưu video thử vào nhánh
+        run: |
+          mkdir -p marketing/tiktok/thu-nghiem/ket-qua
+          cp "$OUT_DIR"/linhco-2026-11-21.mp4 "$OUT_DIR"/kich-ban.txt "$OUT_DIR"/video.plan.json marketing/tiktok/thu-nghiem/ket-qua/
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marketing/tiktok/thu-nghiem/ket-qua
+          git commit -m "Video thử khung mới" || exit 0
+          for i in 1 2 3; do git pull --rebase -q origin ve-anh-cloudflare && git push origin HEAD:ve-anh-cloudflare && break; sleep 5; done

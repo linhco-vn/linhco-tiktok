@@ -12,7 +12,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LABEL = {"mở đầu": "title", "chuyện": "story", "giờ tốt": "hours", "nên làm": "do", "nên tránh": "avoid",
-         "tuổi xung": "xung", "hướng": "dir", "kết": "cta"}
+         "tuổi xung": "xung", "hướng": "dir", "kết": "cta", "tổng kết": "sum"}
 
 # Thay cách đọc cho giọng đọc: tên miền, ký hiệu dễ bị đọc sai.
 SAY = [
@@ -57,7 +57,7 @@ def lower_first(s: str) -> str:
 
 def load_story(iso):
     """Tìm câu chuyện viết sẵn cho ngày iso trong stories/*.txt."""
-    for f in sorted(glob.glob(os.path.join(HERE, "stories", "*.txt"))):
+    for f in sorted(glob.glob(os.path.join(os.environ.get("STORIES_DIR") or os.path.join(HERE, "stories"), "*.txt"))):
         txt = open(f, encoding="utf-8").read()
         for block in re.split(r"^### NGÀY: ", txt, flags=re.M)[1:]:
             if block.split("\n", 1)[0].strip() != iso:
@@ -80,7 +80,7 @@ def build(d: dict) -> dict:
         lines = []
         for kind, text in scenes:
             ln = {"scene": kind, "sub": text, "tts": say(text)}
-            if kind == "title":
+            if kind in ("title", "sum"):
                 ln["title"] = title
             lines.append(ln)
         hours = [h["chi"] for h in d["goodHours"]]

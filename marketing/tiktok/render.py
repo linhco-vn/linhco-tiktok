@@ -24,7 +24,7 @@ GREEN, BAD = (30, 123, 52), (183, 28, 28)
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_DIR = os.environ.get("FONT_DIR", os.path.join(HERE, "fonts"))
 GAP, LEAD = 0.35, 0.25        # nghỉ giữa các câu; giọng vào sau khi cảnh hiện 0.25 s
-MIN_DUR = {"hook": 3.0, "title": 2.6, "hours": 3.6, "cta": 3.6, "xung": 2.6}
+MIN_DUR = {"hook": 3.0, "title": 2.6, "hours": 3.6, "cta": 3.6, "xung": 2.6, "sum": 11.0}
 
 
 @lru_cache(maxsize=64)
@@ -438,9 +438,43 @@ def s_title(base, d, ln, tl, dur):
     paste(base, lay, W / 2, 760, 1.0, 1.0 + 0.04 * ease(tl / 3.0))
 
 
+def s_sum(base, d, ln, tl, dur):
+    """Thẻ TÓM TẮT cuối video: lời thường, cùng một mẫu mỗi ngày để người xem quen tìm."""
+    s, l = d["solar"], d["lunar"]
+    chi = d["dayCanChi"].split()[-1]
+    xung = CHI12[(CHI12.index(chi) + 6) % 12]
+    rows = [("Hôm nay", ln.get("title") or "", INK),
+            ("Giờ đẹp", ", ".join(h["range"] for h in d["goodHours"][:3]), INK),
+            ("Nên", ", ".join(items_of(d["shouldDo"])[:3]), GREEN),
+            ("Tránh", ", ".join(items_of(d["shouldAvoid"])[:3]), BAD),
+            ("Lưu ý", f"Người tuổi {xung} nên cẩn thận", INK)]
+    tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
+    fv, fk = font("semi", 44), font("bold", 44)
+    blocks = []
+    for k, v, col in rows:
+        lines = wrap(tmp, v, fv, 560) or [""]
+        blocks.append((k, lines, col))
+    h = 250 + sum(64 * len(b[1]) + 26 for b in blocks) + 150
+    lay = card(900, h, fill=(255, 250, 238))
+    g = ImageDraw.Draw(lay)
+    cx = lay.width / 2
+    ctext(g, 44, f"TÓM TẮT NGÀY {s['day']}/{s['month']}", font("serif", 64), RED, cx)
+    ctext(g, 130, f"{l['day']}/{l['month']} âm lịch · {d['weekday']}", font("semi", 38), (110, 98, 90), cx)
+    y = 210
+    for k, lines, col in blocks:
+        g.text((60, y), k + ":", font=fk, fill=RED)
+        for i, t in enumerate(lines):
+            g.text((290, y + i * 64), t, font=fv, fill=col)
+        y += 64 * len(lines) + 26
+    sao = f"{d['dayGod']} {'hoàng đạo' if d['hoangDao'] else 'hắc đạo'} · trực {d['truc']}"
+    ctext(g, y + 6, sao, font("semi", 34), (140, 128, 118), cx)
+    ctext(g, y + 60, "linhco.vn", font("serif", 56), RED, cx)
+    paste(base, lay, CX, 800, min(1, tl / 0.3), 0.9 + 0.1 * back(tl / 0.6))
+
+
 SCENES = {"hook": s_hook, "date": s_date, "god": s_god, "hours": s_hours, "do": s_do, "avoid": s_avoid, "dir": s_dir,
-          "cta": s_cta, "xung": s_xung, "story": s_story, "title": s_title}
-CARD_SCENES = {"date", "god", "hours", "do", "avoid", "dir", "cta", "xung"}
+          "cta": s_cta, "xung": s_xung, "story": s_story, "title": s_title, "sum": s_sum}
+CARD_SCENES = {"date", "god", "hours", "do", "avoid", "dir", "cta", "xung", "sum"}
 
 
 # ——— Ảnh nền theo ngày, chuyển động chậm (zoom/trôi) ———
