@@ -64,7 +64,10 @@ def load_story(iso):
                 continue
             title = (re.search(r"^TIÊU ĐỀ: (.*)$", block, re.M) or [None, ""])[1].strip()
             scenes = [(LABEL[a.strip()], b.strip()) for a, b in re.findall(r"^CẢNH \[([^\]]+)\]: (.*)$", block, re.M)]
-            return title, scenes
+            # Thẻ tóm tắt: kịch bản được ghi đè dòng Nên/Tránh khi lời khuyên khác dữ liệu lịch (vd ngày Tam Nương).
+            extra = {k: (re.search(rf"^{lab}: (.*)$", block, re.M) or [None, ""])[1].strip()
+                     for k, lab in (("nen", "NÊN"), ("tranh", "TRÁNH"))}
+            return title, scenes, extra
     return None
 
 
@@ -76,12 +79,14 @@ def images_for(iso):
 def build(d: dict) -> dict:
     st = load_story(d["iso"])
     if st:
-        title, scenes = st
+        title, scenes, extra = st
         lines = []
         for kind, text in scenes:
             ln = {"scene": kind, "sub": text, "tts": say(text)}
             if kind in ("title", "sum"):
                 ln["title"] = title
+            if kind == "sum":
+                ln.update({k: v for k, v in extra.items() if v})
             lines.append(ln)
         hours = [h["chi"] for h in d["goodHours"]]
         do = [x.strip() for x in d["shouldDo"].split(",") if x.strip()]

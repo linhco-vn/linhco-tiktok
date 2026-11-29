@@ -438,15 +438,25 @@ def s_title(base, d, ln, tl, dur):
     paste(base, lay, W / 2, 760, 1.0, 1.0 + 0.04 * ease(tl / 3.0))
 
 
+def gio_ban_ngay(d, n=3):
+    """Giờ đẹp ưu tiên ban ngày (5h–21h) – người xem không cần giờ lúc đang ngủ."""
+    import re as _re
+    def bat_dau(h):
+        m = _re.match(r"\s*(\d+)", h["range"]); return int(m.group(1)) if m else 0
+    hs = d["goodHours"]
+    ngay = [h for h in hs if 5 <= bat_dau(h) < 21]
+    return [h["range"] for h in (ngay or hs)[:n]]
+
+
 def s_sum(base, d, ln, tl, dur):
     """Thẻ TÓM TẮT cuối video: lời thường, cùng một mẫu mỗi ngày để người xem quen tìm."""
     s, l = d["solar"], d["lunar"]
     chi = d["dayCanChi"].split()[-1]
     xung = CHI12[(CHI12.index(chi) + 6) % 12]
     rows = [("Hôm nay", ln.get("title") or "", INK),
-            ("Giờ đẹp", ", ".join(h["range"] for h in d["goodHours"][:3]), INK),
-            ("Nên", ", ".join(items_of(d["shouldDo"])[:3]), GREEN),
-            ("Tránh", ", ".join(items_of(d["shouldAvoid"])[:3]), BAD),
+            ("Giờ đẹp", ", ".join(gio_ban_ngay(d)), INK),
+            ("Nên", ln.get("nen") or ", ".join(items_of(d["shouldDo"])[:3]), GREEN),
+            ("Tránh", ln.get("tranh") or ", ".join(items_of(d["shouldAvoid"])[:3]), BAD),
             ("Lưu ý", f"Người tuổi {xung} nên cẩn thận", INK)]
     tmp = ImageDraw.Draw(Image.new("RGBA", (10, 10)))
     fv, fk = font("semi", 44), font("bold", 44)
