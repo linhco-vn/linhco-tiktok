@@ -61,19 +61,32 @@ def mo_ta(cau):
 
 SYS_NGAY = ("You plan the photos for one short daily lunar-calendar video set in Vietnam. You get the numbered Vietnamese "
     "narration lines. Write ONE photo description per line (same count, same order), each matching its own line. Rules: "
-    "every photo must show a DIFFERENT subject and place; use concrete details: e.g. a clay teapot on a wooden tray, an oil lamp, "
-    "a conical hat on a bamboo fence, an altar with fruit and incense, a market stall, a ferry boat, a temple gate, an old banyan tree, "
-    "farmers seen from a distance, a family meal, Tet peach blossoms, a kite over a field. Lotus may appear at most once, the moon at most once. "
+    "every photo must show a DIFFERENT subject and place, with concrete visible details that fit the meaning and time of day of its line. "
+    "You may take inspiration from the idea list given, but do not use every idea and invent your own too. "
+    "Lotus may appear at most once, the moon at most once. "
     "Vary time of day and framing (close-up object, medium scene, wide landscape). Use symbolic scenery for historical or political "
     "events, never soldiers, flags or weapons. Never include objects that usually carry writing (radios, newspapers, "
-    "signboards, banners, books, calligraphy, gates with inscriptions). People only from behind or far away, no faces. "
+    "signboards, banners, books, calligraphy, temple or pagoda gates, shrines with inscriptions). People only from behind or far away, no faces. "
     "Describe only what is visible; no abstract words like resistance, unity, symbolizing. "
     "Each description 20-35 English words. "
     "Answer ONLY a JSON array of strings.")
 
 
-def mo_ta_ngay(cau):
-    noi = "\n".join(f"{i + 1}. {c}" for i, c in enumerate(cau))
+Y_TUONG = ["a clay teapot on a wooden tray", "an oil lamp on a windowsill", "a conical hat on a bamboo fence", "a bowl of rice on a straw mat",
+    "a market stall with vegetables", "a wooden ferry boat on a river", "an old banyan tree by a village pond", "farmers far away in a rice field",
+    "a family meal tray on a wooden bed", "Tet peach blossom branch", "a kite over a harvested field", "a bamboo-lined village lane",
+    "terraced rice fields in the mountains", "a tiled-roof house in morning mist", "a water buffalo grazing at sunset", "fishing nets drying on a beach",
+    "a well in a brick courtyard", "a bicycle loaded with flowers", "a basket of ripe fruit", "a stone bridge over a stream",
+    "chrysanthemums in a clay pot", "a wood fire in a rural kitchen", "rain on banana leaves", "a misty limestone bay with boats",
+    "a hammock under coconut palms", "steaming sticky rice in a bamboo steamer", "a lone tree on a hill", "lanterns along an old street at night",
+    "ducks crossing a country road", "an incense bundle drying in the sun", "a winding river seen from above", "pine forest on a highland hill",
+    "a mother's hands weaving bamboo", "a calm lake at dawn", "red chillies drying on a tray", "a candle flame in the dark"]
+
+
+def mo_ta_ngay(cau, ngay=""):
+    import random
+    goi_y = random.Random(ngay).sample(Y_TUONG, 8)
+    noi = "\n".join(f"{i + 1}. {c}" for i, c in enumerate(cau)) + "\n\nIdeas: " + "; ".join(goi_y)
     for m in LLM:
         try:
             r = call(m, {"messages": [{"role": "system", "content": SYS_NGAY}, {"role": "user", "content": noi}], "max_tokens": 900})
@@ -130,7 +143,7 @@ def main():
             print(iso, "không có kịch bản – bỏ qua"); continue
         os.makedirs(thu_muc, exist_ok=True)
         ghi = []
-        cac_mo_ta = mo_ta_ngay(cau)
+        cac_mo_ta = mo_ta_ngay(cau, iso)
         for k, (c, p) in enumerate(zip(cau, cac_mo_ta), 1):
             ve(p).save(os.path.join(thu_muc, f"{k:02d}.jpg"), quality=86)
             ghi.append({"anh": f"{k:02d}.jpg", "loi_doc": c, "mo_ta": p})
