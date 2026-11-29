@@ -1,16 +1,16 @@
 name: Vẽ ảnh video lịch (Cloudflare)
 # Tự vẽ ảnh cho các ngày sắp tới còn thiếu ảnh, đưa vào marketing/tiktok/assets/days/<ngày>/.
-# KHÔNG đụng job video hằng ngày (tiktok.yml) – job đó chỉ đọc ảnh có sẵn.
+# Job video hằng ngày (tiktok.yml) cũng tự vẽ bù trước khi dựng nếu ngày đó còn thiếu ảnh (không lưu lại).
 on:
   schedule:
-    - cron: "40 1 * * 0"        # 8:40 sáng Chủ nhật giờ VN, vẽ trước 14 ngày
+    - cron: "40 1 * * *"        # 8:40 sáng hằng ngày giờ VN, vẽ trước 14 ngày (ngày đủ ảnh tự bỏ qua)
   workflow_dispatch:
     inputs:
       tu: {description: "Từ ngày (YYYY-MM-DD), bỏ trống = ngày mai", required: false}
       den: {description: "Đến ngày (YYYY-MM-DD), bỏ trống = 14 ngày tới", required: false}
   push:
     branches: [ve-anh-cloudflare]
-    paths: ["marketing/tiktok/ve_anh.py", ".github/workflows/ve-anh.yml"]
+    paths: [".github/workflows/ve-anh.yml"]
 permissions:
   contents: write
 concurrency:

@@ -1,13 +1,14 @@
 """Tự vẽ ảnh nền cho video lịch hằng ngày bằng Cloudflare Workers AI (thay cho làm tay trên ChatGPT).
 
-- Đọc kịch bản trong stories/*.txt, ngày nào có kịch bản mà CHƯA có thư mục assets/days/<ngày> thì vẽ.
-- Mỗi ngày: 1 ảnh cho câu mở đầu + 1 ảnh cho mỗi câu "chuyện" (tối đa 6 ảnh).
+- Đọc kịch bản trong stories/*.txt. Số ảnh một ngày = 1 (mở đầu) + số cảnh [chuyện] + 1 (cả phần lịch dùng chung),
+  đúng cách render.py đổi ảnh. Ngày đã có đủ ảnh thì bỏ qua; có thiếu (vd tự làm 01, 02 cho ngày lễ) thì vẽ bù phần còn lại.
 - Lời đọc tiếng Việt được mô hình ngôn ngữ của Workers AI đổi thành mô tả cảnh tiếng Anh, rồi FLUX.1 schnell vẽ.
 - Không ghi đè ảnh đã có (ảnh làm tay vẫn giữ nguyên).
 
 Dùng:
   python ve_anh.py                      # vẽ cho 14 ngày tới còn thiếu ảnh
   python ve_anh.py --tu 2026-12-21 --den 2026-12-31
+  python ve_anh.py --ngay 2026-12-21    # chỉ một ngày (job video gọi trước khi dựng)
   python ve_anh.py --thu 2026-12-20     # vẽ thử vào out-thu/, không đụng assets/
 Cần biến môi trường CF_ACCOUNT_ID, CF_AI_TOKEN (GitHub Secrets).
 """
@@ -15,7 +16,8 @@ import argparse, base64, datetime as dt, glob, io, json, os, re, sys, time, urll
 from PIL import Image
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ACC, TOK = os.environ["CF_ACCOUNT_ID"], os.environ["CF_AI_TOKEN"]
+ACC = os.environ.get("CF_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
+TOK = os.environ.get("CF_AI_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN", "")
 API = f"https://api.cloudflare.com/client/v4/accounts/{ACC}/ai/run/"
 # Ảnh làm tay trên ChatGPT có đến hết 20/12/2026; từ 21/12 mới chuyển sang Cloudflare.
 BAT_DAU_CLOUDFLARE = dt.date(2026, 12, 21)
@@ -109,43 +111,62 @@ def ve(prompt):
     return im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h)).resize((720, 1280), Image.LANCZOS)
 
 
+LICH = "Phần lịch cuối video: giờ tốt, việc nên làm, nên tránh trong ngày. Cảnh tĩnh lặng, ấm áp, nhẹ nhàng."
+TOI_DA = 14
+
+
 def kich_ban():
+    """{ngày: [lời cho từng ảnh]} theo đúng thứ tự render.py đổi ảnh."""
     out = {}
     for f in sorted(glob.glob(os.path.join(HERE, "stories", "*.txt"))):
         txt = open(f, encoding="utf-8").read()
         for block in re.split(r"^### NGÀY: ", txt, flags=re.M)[1:]:
             iso = block.split("\n", 1)[0].strip()
-            canh = re.findall(r"^CẢNH \[([^\]]+)\]: (.*)$", block, re.M)
-            out[iso] = [t.strip() for k, t in canh if k.strip() in ("mở đầu", "chuyện")][:6]
+            canh = [(k.strip(), t.strip()) for k, t in re.findall(r"^CẢNH \[([^\]]+)\]: (.*)$", block, re.M)]
+            dau = [t for k, t in canh[:1] if k in ("mở đầu", "tiêu đề")] or [(re.search(r"^TIÊU ĐỀ: (.*)$", block, re.M) or [None, ""])[1]]
+            chuyen = [t for k, t in canh if k == "chuyện"]
+            the = [k for k, _ in canh if k not in ("mở đầu", "tiêu đề", "chuyện")]
+            out[iso] = (dau + chuyen + ([LICH] if the else []))[:TOI_DA]
     return out
 
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("--tu"); ap.add_argument("--den"); ap.add_argument("--thu")
+    ap.add_argument("--tu"); ap.add_argument("--den"); ap.add_argument("--thu"); ap.add_argument("--ngay")
     a = ap.parse_args()
+    if not ACC or not TOK:
+        print("Chưa có khóa Cloudflare (CF_ACCOUNT_ID / CF_AI_TOKEN) – bỏ qua vẽ ảnh"); return
     kb = kich_ban()
     if a.thu:
         ngay, goc = [a.thu], os.path.join(HERE, "out-thu")
     else:
         today = dt.date.today()
-        tu = max(dt.date.fromisoformat(a.tu) if a.tu else today + dt.timedelta(days=1), BAT_DAU_CLOUDFLARE)
-        den = dt.date.fromisoformat(a.den) if a.den else today + dt.timedelta(days=14)
+        if a.ngay:
+            tu = den = dt.date.fromisoformat(a.ngay)
+        else:
+            tu = dt.date.fromisoformat(a.tu) if a.tu else today + dt.timedelta(days=1)
+            den = dt.date.fromisoformat(a.den) if a.den else today + dt.timedelta(days=14)
+        tu = max(tu, BAT_DAU_CLOUDFLARE)  # trước 21/12 dùng ảnh ChatGPT, không vẽ bù
         ngay = [d for d in sorted(kb) if tu <= dt.date.fromisoformat(d) <= den]
         goc = os.path.join(HERE, "assets", "days")
     lam = 0
     for iso in ngay:
         thu_muc = os.path.join(goc, iso)
-        if not a.thu and os.path.isdir(thu_muc) and glob.glob(os.path.join(thu_muc, "*.jpg")):
-            print(iso, "đã có ảnh – bỏ qua"); continue
         cau = kb.get(iso) or []
         if not cau:
             print(iso, "không có kịch bản – bỏ qua"); continue
+        co = [] if a.thu else sorted(glob.glob(os.path.join(thu_muc, "*.jpg")))
+        if len(co) >= len(cau):
+            print(iso, f"đã đủ {len(co)} ảnh – bỏ qua"); continue
         os.makedirs(thu_muc, exist_ok=True)
         ghi = []
         cac_mo_ta = mo_ta_ngay(cau, iso)
-        for k, (c, p) in enumerate(zip(cau, cac_mo_ta), 1):
-            ve(p).save(os.path.join(thu_muc, f"{k:02d}.jpg"), quality=86)
+        for k in range(len(co) + 1, len(cau) + 1):  # ảnh tự làm giữ nguyên, chỉ vẽ phần còn thiếu
+            c, p = cau[k - 1], cac_mo_ta[k - 1]
+            try:
+                ve(p).save(os.path.join(thu_muc, f"{k:02d}.jpg"), quality=86)
+            except Exception as e:
+                print(f"{iso} {k:02d}: lỗi vẽ {e}", flush=True); break
             ghi.append({"anh": f"{k:02d}.jpg", "loi_doc": c, "mo_ta": p})
             print(f"{iso} {k:02d}: {p}", flush=True)
         if a.thu:

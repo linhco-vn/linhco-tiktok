@@ -1,9 +1,9 @@
 name: Video thử khung mới (nhánh ve-anh-cloudflare)
-# Chỉ chạy trên nhánh thử: dựng video ngày 21/11 theo kịch bản thử, KHÔNG gửi mail, không đụng job hằng ngày.
+# Chỉ chạy trên nhánh thử: vẽ ảnh Cloudflare cho 21/12 rồi dựng video ngày đó, KHÔNG gửi mail, không đụng job hằng ngày.
 on:
   push:
     branches: [ve-anh-cloudflare]
-    paths: ["marketing/tiktok/thu-nghiem/**", "marketing/tiktok/render.py", "marketing/tiktok/script.py", ".github/workflows/video-thu.yml"]
+    paths: ["marketing/tiktok/ve_anh.py", "marketing/tiktok/render.py", "marketing/tiktok/script.py", ".github/workflows/video-thu.yml"]
 permissions:
   contents: write
 concurrency: {group: video-thu, cancel-in-progress: true}
@@ -15,7 +15,6 @@ jobs:
       FONT_DIR: ${{ github.workspace }}/marketing/tiktok/fonts
       OUT_DIR: ${{ github.workspace }}/marketing/tiktok/out
       TTS_VOICE: Mai Anh
-      STORIES_DIR: ${{ github.workspace }}/marketing/tiktok/thu-nghiem/stories
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -32,11 +31,18 @@ jobs:
           curl -fsSL -o "$FONT_DIR/BeVietnamPro-SemiBold.ttf" $base/bevietnampro/BeVietnamPro-SemiBold.ttf
           curl -fsSL -o "$FONT_DIR/BeVietnamPro-Bold.ttf" $base/bevietnampro/BeVietnamPro-Bold.ttf
           curl -fsSL -o "$FONT_DIR/PlayfairDisplay-VF.ttf" "$base/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
-      - run: python marketing/tiktok/build.py 2026-11-21
+      - name: Vẽ ảnh 21/12
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+        run: python marketing/tiktok/ve_anh.py --ngay 2026-12-21
+      - run: python marketing/tiktok/build.py 2026-12-21
       - name: Lưu video thử vào nhánh
         run: |
           mkdir -p marketing/tiktok/thu-nghiem/ket-qua
-          cp "$OUT_DIR"/linhco-2026-11-21.mp4 "$OUT_DIR"/kich-ban.txt "$OUT_DIR"/video.plan.json marketing/tiktok/thu-nghiem/ket-qua/
+          rm -f marketing/tiktok/thu-nghiem/ket-qua/*
+          cp "$OUT_DIR"/linhco-2026-12-21.mp4 "$OUT_DIR"/kich-ban.txt "$OUT_DIR"/video.plan.json marketing/tiktok/thu-nghiem/ket-qua/
+          git add -A marketing/tiktok/thu-nghiem/ket-qua
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add marketing/tiktok/thu-nghiem/ket-qua
