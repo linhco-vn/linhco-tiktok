@@ -555,8 +555,9 @@ def frame(script, scenes, t):
     else:
         base = background(t)
     base.alpha_composite(header(d.get("group") or "Lịch âm hôm nay"), (0, 150))
-    if scenes[idx]["img"]:
-        base.alpha_composite(ai_label(), (0, 300))
+    if scenes[idx]["img"]:  # ảnh tên có "tu-lieu" là ảnh tư liệu thật, không phải ảnh AI
+        tu_lieu = "tu-lieu" in os.path.basename(scenes[idx]["img"])
+        base.alpha_composite(ai_label("Ảnh tư liệu" if tu_lieu else "Hình ảnh tái hiện bằng AI"), (0, 300))
     for i, sc in enumerate(scenes):
         tl = t - sc["start"]
         last = i == len(scenes) - 1
@@ -589,11 +590,10 @@ def frame(script, scenes, t):
     return base.convert("RGB")
 
 
-@lru_cache(maxsize=1)
-def ai_label():
-    """Nhãn nhỏ báo ảnh nền do AI tạo (hiện khi cảnh có ảnh)."""
+@lru_cache(maxsize=4)
+def ai_label(txt="Hình ảnh tái hiện bằng AI"):
+    """Nhãn nhỏ dưới thanh tiêu đề: ảnh AI hay ảnh tư liệu (hiện khi cảnh có ảnh)."""
     f = font("semi", 24)
-    txt = "Hình ảnh tái hiện bằng AI"
     tmp = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     w = int(tw(tmp, txt, f)) + 36
     lay = Image.new("RGBA", (W, 44), (0, 0, 0, 0))
