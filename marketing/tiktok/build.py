@@ -30,12 +30,18 @@ def main():
         day_json = os.path.join(OUT, "day.json")
         with open(day_json, "w", encoding="utf-8") as f:
             run(["node", "--experimental-strip-types", os.path.join(HERE, "day.mjs")] + args[:1], stdout=f)
+        le = "--le" in sys.argv  # video ngày lễ: kịch bản stories/dac-biet-*.txt, ảnh assets/le/
         with open(script_json, "w", encoding="utf-8") as f:
-            run([sys.executable, os.path.join(HERE, "script.py"), day_json], stdout=f)
+            r = subprocess.run([sys.executable, os.path.join(HERE, "script.py"), day_json] + (["--le"] if le else []), stdout=f)
+        if le and r.returncode == 3:
+            print("Ngày này không có video lễ – bỏ qua", file=sys.stderr)
+            return
+        r.check_returncode()
     script = json.load(open(script_json, encoding="utf-8"))
     iso = script["day"]["iso"]
+    name = ("le-" if script["day"].get("le") else "") + iso
     special = os.path.join(HERE, "special_days.txt")
-    if os.path.exists(special) and iso in open(special, encoding="utf-8").read().split():
+    if not script["day"].get("le") and os.path.exists(special) and iso in open(special, encoding="utf-8").read().split():
         print(f"{iso} là ngày đặc biệt, video làm riêng – bỏ qua", file=sys.stderr)
         return
 
@@ -63,7 +69,7 @@ def main():
         "[m][sc]sidechaincompress=threshold=0.03:ratio=6:attack=20:release=400[md]",
         "[vo][md]amix=inputs=2:normalize=0,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
     ])
-    final = os.path.join(OUT, f"linhco-{iso}.mp4")
+    final = os.path.join(OUT, f"linhco-{name}.mp4")
     run(["ffmpeg", "-v", "error", "-y", "-i", video] + inputs + ["-i", music, "-filter_complex", filt,
          "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-ar", "48000",
          "-t", f"{total:.2f}", "-movflags", "+faststart", final])
@@ -80,7 +86,7 @@ def main():
         print(f"Đã nén còn {os.path.getsize(final) / 1e6:.1f} MB", file=sys.stderr)
 
     with open(os.path.join(OUT, "kich-ban.txt"), "w", encoding="utf-8") as f:
-        f.write((f"VIDEO CHỦ ĐỀ {topic}: {script['title']}" if topic else f"VIDEO LỊCH NGÀY {iso}") + "\n\nLỜI ĐỌC:\n")
+        f.write((f"VIDEO CHỦ ĐỀ {topic}: {script['title']}" if topic else (f"VIDEO NGÀY LỄ {iso}: {script['title']}" if script["day"].get("le") else f"VIDEO LỊCH NGÀY {iso}")) + "\n\nLỜI ĐỌC:\n")
         for ln in script["lines"]:
             f.write(f"- {ln['sub']}\n")
         f.write("\n========== TIKTOK ==========\nMÔ TẢ:\n\n" + script["caption"] + "\n")

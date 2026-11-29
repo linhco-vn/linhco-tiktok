@@ -17,7 +17,8 @@ to = os.environ.get("MAIL_TO") or user
 body = open(text_file, encoding="utf-8").read()
 msg = EmailMessage()
 stem = os.path.basename(video).removeprefix("linhco-").removesuffix(".mp4")
-msg["Subject"] = "Linh Cơ – " + (f"video chủ đề {stem.removeprefix('chu-de-')}" if stem.startswith("chu-de") else f"video lịch {stem}")
+msg["Subject"] = "Linh Cơ – " + (f"video chủ đề {stem.removeprefix('chu-de-')}" if stem.startswith("chu-de")
+                                 else f"video ngày lễ {stem.removeprefix('le-')}" if stem.startswith("le-") else f"video lịch {stem}")
 msg["From"] = user
 msg["To"] = to
 msg.set_content(body + "\n\nXem kỹ số liệu trước khi đăng. Thư này gửi tự động từ GitHub Actions.")

@@ -55,9 +55,16 @@ def lower_first(s: str) -> str:
     return s[:1].lower() + s[1:] if s else s
 
 
-def load_story(iso):
-    """Tìm câu chuyện viết sẵn cho ngày iso trong stories/*.txt."""
+def is_le(f):
+    """Kịch bản video ngày lễ nằm trong stories/dac-biet-*.txt; các tệp khác là video lịch hằng ngày."""
+    return os.path.basename(f).startswith("dac-biet")
+
+
+def load_story(iso, le=False):
+    """Tìm câu chuyện viết sẵn cho ngày iso: le=True lấy kịch bản video lễ, le=False lấy kịch bản video hằng ngày."""
     for f in sorted(glob.glob(os.path.join(HERE, "stories", "*.txt"))):
+        if is_le(f) != le:
+            continue
         txt = open(f, encoding="utf-8").read()
         for block in re.split(r"^### NGÀY: ", txt, flags=re.M)[1:]:
             if block.split("\n", 1)[0].strip() != iso:
@@ -68,13 +75,17 @@ def load_story(iso):
     return None
 
 
-def images_for(iso):
-    d = os.path.join(HERE, "assets", "days", iso)
+def images_for(iso, le=False):
+    d = os.path.join(HERE, "assets", "le" if le else "days", iso)
     return sorted(glob.glob(os.path.join(d, "*.jpg")))
 
 
-def build(d: dict) -> dict:
-    st = load_story(d["iso"])
+def build(d: dict, le=False) -> dict:
+    st = load_story(d["iso"], le)
+    if le:
+        if not st:
+            return None
+        d = dict(d, le=True, group="Ngày lễ – kỷ niệm")
     if st:
         title, scenes = st
         lines = []
@@ -86,7 +97,7 @@ def build(d: dict) -> dict:
         hours = [h["chi"] for h in d["goodHours"]]
         do = [x.strip() for x in d["shouldDo"].split(",") if x.strip()]
         avoid = [x.strip() for x in d["shouldAvoid"].split(",") if x.strip()]
-        return {"day": d, "lines": lines, "images": images_for(d["iso"]), "title": title,
+        return {"day": d, "lines": lines, "images": images_for(d["iso"], le), "title": title,
                 "caption": caption(d, title + ("" if title[-1:] in ".!?…" else ".") + " " + scenes[0][1], hours, do, avoid)}
     return build_template(d)
 
@@ -257,6 +268,8 @@ if __name__ == "__main__":
     if sys.argv[1] == "--topic":
         res = build_topic(sys.argv[2])
     else:
-        res = build(json.load(open(sys.argv[1], encoding="utf-8")))
+        res = build(json.load(open(sys.argv[1], encoding="utf-8")), le="--le" in sys.argv)
+        if res is None:
+            sys.exit(3)  # không có kịch bản video lễ cho ngày này
     res["youtube"] = youtube(res)
     json.dump(res, sys.stdout, ensure_ascii=False, indent=1)

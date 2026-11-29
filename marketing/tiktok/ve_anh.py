@@ -127,10 +127,13 @@ LICH = "Phần lịch cuối video: giờ tốt, việc nên làm, nên tránh t
 TOI_DA = 14
 
 
-def kich_ban():
-    """{ngày: [lời cho từng ảnh]} theo đúng thứ tự render.py đổi ảnh."""
+def kich_ban(le=False):
+    """{ngày: [lời cho từng ảnh]} theo đúng thứ tự render.py đổi ảnh.
+    le=True: kịch bản video ngày lễ (stories/dac-biet-*.txt); le=False: kịch bản video lịch hằng ngày."""
     out = {}
     for f in sorted(glob.glob(os.path.join(HERE, "stories", "*.txt"))):
+        if os.path.basename(f).startswith("dac-biet") != le:
+            continue
         txt = open(f, encoding="utf-8").read()
         for block in re.split(r"^### NGÀY: ", txt, flags=re.M)[1:]:
             iso = block.split("\n", 1)[0].strip()
@@ -148,9 +151,9 @@ def main():
     a = ap.parse_args()
     if not ACC or not TOK:
         print("Chưa có khóa Cloudflare (CF_ACCOUNT_ID / CF_AI_TOKEN) – bỏ qua vẽ ảnh"); return
-    kb = kich_ban()
+    kb, kb_le = kich_ban(), kich_ban(le=True)
     if a.thu:
-        ngay, goc = [a.thu], os.path.join(HERE, "out-thu")
+        ngay, goc, goc_le = [a.thu], os.path.join(HERE, "out-thu"), os.path.join(HERE, "out-thu", "le")
     else:
         today = (dt.datetime.utcnow() + dt.timedelta(hours=7)).date()  # giờ Việt Nam
         if a.ngay:
@@ -164,12 +167,17 @@ def main():
         if os.path.exists(f):
             dac_biet = {x for x in open(f, encoding="utf-8").read().split() if re.match(r"\d{4}-\d{2}-\d{2}$", x)}
         ngay = [(tu + dt.timedelta(days=i)).isoformat() for i in range((den - tu).days + 1)]
-        ngay = [x for x in ngay if x not in dac_biet]  # ngày đặc biệt không làm video tự động
-        goc = os.path.join(HERE, "assets", "days")
-    lam = 0
+        goc, goc_le = os.path.join(HERE, "assets", "days"), os.path.join(HERE, "assets", "le")
+    if a.thu:
+        dac_biet = set()
+    viec = []  # (ngày, thư mục ảnh, lời cho từng ảnh): video hằng ngày, và video lễ nếu ngày đó có
     for iso in ngay:
-        thu_muc = os.path.join(goc, iso)
-        cau = kb.get(iso) or mo_dau_thuong(iso)
+        if iso not in dac_biet:  # special_days.txt: không làm video lịch tự động hôm đó (video lễ vẫn làm)
+            viec.append((iso, os.path.join(goc, iso), kb.get(iso) or mo_dau_thuong(iso)))
+        if iso in kb_le:
+            viec.append((iso + " (lễ)", os.path.join(goc_le, iso), kb_le[iso]))
+    lam = 0
+    for iso, thu_muc, cau in viec:
         if not cau:
             print(iso, "không có kịch bản – bỏ qua"); continue
         co = [] if a.thu else sorted(glob.glob(os.path.join(thu_muc, "*.jpg")))

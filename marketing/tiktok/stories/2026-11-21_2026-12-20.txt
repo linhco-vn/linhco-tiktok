@@ -342,25 +342,6 @@ CẢNH [nên tránh]: Tránh cưới hỏi, khai trương, đi xa.
 CẢNH [tuổi xung]: Ngày Ất Sửu xung tuổi Mùi.
 CẢNH [kết]: Nhà bạn đã bắt đầu dọn Tết chưa? Lưu video để nhắc cả nhà nhé!
 
-### NGÀY: 2026-12-19
-TIÊU ĐỀ: Đêm Hà Nội không ngủ
-CẢNH [mở đầu]: Tám mươi năm trước, đêm nay, Hà Nội không ngủ.
-CẢNH [chuyện]: Tối mười chín tháng Mười Hai năm một nghìn chín trăm bốn mươi sáu, Hà Nội vẫn lên đèn như mọi ngày, nhưng giờ phút quyết định đã đến rất gần.
-CẢNH [chuyện]: Hai mươi giờ ba phút, nhà máy điện Yên Phụ phá máy, cả thành phố chìm vào bóng tối. Pháo đài Láng nổ súng, cuộc kháng chiến toàn quốc bắt đầu.
-CẢNH [chuyện]: Lời kêu gọi Toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh vang lên: Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ.
-CẢNH [chuyện]: Người Hà Nội mang bàn ghế, giường tủ ra đường dựng chiến lũy, giữ từng góc phố.
-CẢNH [chuyện]: Họ đục tường thông nhà, đi từ nhà này sang nhà khác để chiến đấu trong lòng phố cổ.
-CẢNH [chuyện]: Những bà mẹ, những người chị nấu cơm, gói cơm nắm gửi ra chiến lũy.
-CẢNH [chuyện]: Nhiều gia đình rời phố đi tản cư, mang theo niềm tin ngày trở về.
-CẢNH [chuyện]: Sáu mươi ngày đêm, Hà Nội giam chân đối phương, để cả nước có thời gian bước vào cuộc kháng chiến lâu dài.
-CẢNH [chuyện]: Đêm mười bảy tháng Hai năm một nghìn chín trăm bốn mươi bảy, Trung đoàn Thủ đô lặng lẽ vượt sông Hồng qua chân cầu Long Biên, rút ra an toàn.
-CẢNH [chuyện]: Hôm nay là ngày Đinh Mão, Ngọc Đường hoàng đạo, trực Bình. Một ngày bình yên để nhớ về những ngày không bình yên.
-CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
-CẢNH [nên làm]: Hợp với việc thường ngày, giao dịch nhỏ, sửa sang.
-CẢNH [nên tránh]: Việc trọng đại nên chọn ngày khác.
-CẢNH [tuổi xung]: Ngày Đinh Mão xung tuổi Dậu.
-CẢNH [kết]: Tám mươi năm, xin cùng tri ân những thế hệ đã ngã xuống vì độc lập. Lưu lại video này để nhớ ngày mười chín tháng Mười Hai. Lịch âm mỗi ngày có tại linhco.vn.
-
 ### NGÀY: 2026-12-20
 TIÊU ĐỀ: Ngày hai mươi tháng Mười Hai
 CẢNH [mở đầu]: Sáu mươi sáu năm trước, đúng ngày này, một mặt trận ra đời ở miền Nam!

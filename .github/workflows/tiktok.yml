@@ -100,7 +100,7 @@ jobs:
           curl -fsSL -o "$FONT_DIR/PlayfairDisplay-VF.ttf" "$base/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
 
       - name: Vẽ ảnh còn thiếu (Cloudflare)
-        # Ngày chưa đủ ảnh trong assets/days/ thì vẽ bù (chỉ từ 21/12/2026). Lỗi gì cũng bỏ qua: video vẫn dựng bằng nền vẽ mã.
+        # Ngày chưa đủ ảnh (video hằng ngày: assets/days/, video lễ: assets/le/) thì vẽ bù (chỉ từ 21/12/2026). Lỗi gì cũng bỏ qua: video vẫn dựng bằng nền vẽ mã.
         if: ${{ !inputs.topic }}
         continue-on-error: true
         timeout-minutes: 10
@@ -128,16 +128,39 @@ jobs:
             python marketing/tiktok/build.py
           fi
 
+      - name: Dựng video ngày lễ (nếu có)
+        # Ngày có kịch bản trong stories/dac-biet-*.txt thì làm thêm video lễ, gửi thư riêng. Video lịch hằng ngày vẫn làm như thường.
+        # Lỗi ở đây không chặn video hằng ngày; thư video hằng ngày sẽ ghi chú để bạn biết.
+        id: le
+        if: ${{ !inputs.topic }}
+        continue-on-error: true
+        env:
+          IN_DATE: ${{ inputs.date }}
+        run: |
+          args=()
+          [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && args=("$IN_DATE")
+          OUT_DIR="$OUT_DIR/le" python marketing/tiktok/build.py "${args[@]}" --le
+
       - name: Gửi qua Gmail
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
+          LE_OUTCOME: ${{ steps.le.outcome }}
         run: |
           if [ -z "$GMAIL_USER" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
             # Báo lỗi (không báo thành công): video không đến được tay bạn, và lượt dự phòng cần chạy lại.
             echo "::error::Chưa có GMAIL_USER / GMAIL_APP_PASSWORD trong Secrets, video không được gửi"
             exit 1
           fi
-          if ! ls "$OUT_DIR"/linhco-*.mp4 >/dev/null 2>&1; then echo "::notice::Ngày đặc biệt – chủ động không làm video tự động"; exit 0; fi
-          python marketing/tiktok/send_mail.py "$OUT_DIR"/linhco-*.mp4 "$OUT_DIR/kich-ban.txt"
+          if ls "$OUT_DIR"/linhco-*.mp4 >/dev/null 2>&1; then
+            if [ "$LE_OUTCOME" = "failure" ]; then
+              printf '\n⚠️ Video ngày lễ hôm nay bị lỗi, chưa làm được. Xem nhật ký lượt chạy trên GitHub Actions.\n' >> "$OUT_DIR/kich-ban.txt"
+            fi
+            python marketing/tiktok/send_mail.py "$OUT_DIR"/linhco-*.mp4 "$OUT_DIR/kich-ban.txt"
+          else
+            echo "::notice::Ngày đặc biệt – chủ động không làm video lịch tự động"
+          fi
+          if ls "$OUT_DIR"/le/linhco-le-*.mp4 >/dev/null 2>&1; then
+            python marketing/tiktok/send_mail.py "$OUT_DIR"/le/linhco-le-*.mp4 "$OUT_DIR/le/kich-ban.txt"
+          fi
