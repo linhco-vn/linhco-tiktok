@@ -555,6 +555,8 @@ def frame(script, scenes, t):
     else:
         base = background(t)
     base.alpha_composite(header(d.get("group") or "Lịch âm hôm nay"), (0, 150))
+    if scenes[idx]["img"]:
+        base.alpha_composite(ai_label(), (0, 300))
     for i, sc in enumerate(scenes):
         tl = t - sc["start"]
         last = i == len(scenes) - 1
@@ -585,6 +587,21 @@ def frame(script, scenes, t):
                 paste(base, sub, CX, y + sub.height / 2, sa)
     base.alpha_composite(bottom_band(), (0, BAND_Y))
     return base.convert("RGB")
+
+
+@lru_cache(maxsize=1)
+def ai_label():
+    """Nhãn nhỏ báo ảnh nền do AI tạo (hiện khi cảnh có ảnh)."""
+    f = font("semi", 24)
+    txt = "Hình ảnh tái hiện bằng AI"
+    tmp = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    w = int(tw(tmp, txt, f)) + 36
+    lay = Image.new("RGBA", (W, 44), (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    x0 = CX - w / 2
+    g.rounded_rectangle((x0, 2, x0 + w, 42), 20, fill=(0, 0, 0, 120))
+    ctext(g, 6, txt, f, (240, 232, 218), CX)
+    return lay
 
 
 BAND_Y = 1572  # ngay trên vùng TikTok/YouTube che (tên kênh, mô tả)

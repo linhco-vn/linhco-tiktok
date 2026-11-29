@@ -143,7 +143,7 @@ def build_template(d: dict) -> dict:
                                                "Theo dõi kênh và xem thêm tại linhco.vn."], seed)})
     for ln in lines:
         ln["tts"] = say(ln.get("tts") or ln["sub"])
-    return {"day": d, "lines": lines,
+    return {"day": d, "lines": lines, "images": images_for(d["iso"]),
             "caption": caption(d, hook, hours, do, avoid)}
 
 

@@ -1,0 +1,198 @@
+"""Tự vẽ ảnh nền cho video lịch hằng ngày bằng Cloudflare Workers AI (thay cho làm tay trên ChatGPT).
+
+- Đọc kịch bản trong stories/*.txt. Số ảnh một ngày = 1 (mở đầu) + số cảnh [chuyện] + 1 (cả phần lịch dùng chung),
+  đúng cách render.py đổi ảnh. Ngày đã có đủ ảnh thì bỏ qua; có thiếu (vd tự làm 01, 02 cho ngày lễ) thì vẽ bù phần còn lại.
+- Lời đọc tiếng Việt được mô hình ngôn ngữ của Workers AI đổi thành mô tả cảnh tiếng Anh, rồi FLUX.1 schnell vẽ.
+- Không ghi đè ảnh đã có (ảnh làm tay vẫn giữ nguyên).
+
+Dùng:
+  python ve_anh.py                      # vẽ cho 14 ngày tới còn thiếu ảnh
+  python ve_anh.py --tu 2026-12-21 --den 2026-12-31
+  python ve_anh.py --ngay 2026-12-21    # chỉ một ngày (job video gọi trước khi dựng)
+  python ve_anh.py --thu 2026-12-20     # vẽ thử vào out-thu/, không đụng assets/
+Cần biến môi trường CF_ACCOUNT_ID, CF_AI_TOKEN (GitHub Secrets).
+"""
+import argparse, base64, datetime as dt, glob, io, json, os, re, sys, time, urllib.error, urllib.request
+from PIL import Image
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ACC = os.environ.get("CF_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
+TOK = os.environ.get("CF_AI_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN", "")
+API = f"https://api.cloudflare.com/client/v4/accounts/{ACC}/ai/run/"
+# Ảnh làm tay trên ChatGPT có đến hết 20/12/2026; từ 21/12 mới chuyển sang Cloudflare.
+BAT_DAU_CLOUDFLARE = dt.date(2026, 12, 21)
+LLM = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
+IMG = "@cf/black-forest-labs/flux-1-schnell"
+STYLE = ("realistic photography, Vietnam, natural light, warm and peaceful mood, rich but natural colors, fine detail, "
+         "vertical composition with the main subject in the center, absolutely no text, no letters, no writing, no Chinese characters, no signs, no watermark, no flags, no weapons, no faces")
+SYS = ("You write prompts for an image generator. Read one Vietnamese narration line from a daily lunar-calendar video "
+       "and describe ONE calm, beautiful photo that fits its mood, set in Vietnam: countryside, rivers, rice fields, pagodas, "
+       "temples, traditional houses, lotus, Tet flowers, sky, seasons, everyday village life seen from a distance. "
+       "Use symbolic scenery for historical or political events, never soldiers, flags or weapons. "
+       "Answer with only the English description, 20 to 40 words, no quotes.")
+
+
+def call(model, body):
+    req = urllib.request.Request(API + model, data=json.dumps(body).encode(),
+                                 headers={"Authorization": f"Bearer {TOK}", "Content-Type": "application/json"})
+    for lan in range(3):
+        try:
+            with urllib.request.urlopen(req, timeout=120) as r:
+                d = json.load(r)
+            if d.get("success"):
+                return d["result"]
+            raise RuntimeError(str(d.get("errors"))[:300])
+        except urllib.error.HTTPError as e:
+            msg = e.read().decode("utf-8", "replace")[:300]
+            if e.code in (429, 500, 502, 503) and lan < 2:
+                time.sleep(5 * (lan + 1)); continue
+            raise RuntimeError(f"HTTP {e.code}: {msg}")
+
+
+def mo_ta(cau):
+    for m in LLM:
+        try:
+            r = call(m, {"messages": [{"role": "system", "content": SYS}, {"role": "user", "content": cau}], "max_tokens": 120})
+            t = (r.get("response") or "").strip().strip('"')
+            if t:
+                return t
+        except Exception as e:
+            print("  LLM lỗi", m, e, flush=True)
+    return "peaceful Vietnamese countryside at dawn, rice fields, mist, a small pagoda roof in the distance"
+
+
+SYS_NGAY = ("You plan the photos for one short daily lunar-calendar video set in Vietnam. You get the numbered Vietnamese "
+    "narration lines. Write ONE photo description per line (same count, same order), each matching its own line. Rules: "
+    "every photo must show a DIFFERENT subject and place, with concrete visible details that fit the meaning and time of day of its line. "
+    "You may take inspiration from the idea list given, but do not use every idea and invent your own too. "
+    "Lotus may appear at most once, the moon at most once. "
+    "Vary time of day and framing (close-up object, medium scene, wide landscape). Use symbolic scenery for historical or political "
+    "events, never soldiers, flags or weapons. Never include objects that usually carry writing (radios, newspapers, "
+    "signboards, banners, books, calligraphy, temple or pagoda gates, shrines with inscriptions). People only from behind or far away, no faces. "
+    "Describe only what is visible; no abstract words like resistance, unity, symbolizing. "
+    "Each description 20-35 English words. "
+    "Answer ONLY a JSON array of strings.")
+
+
+Y_TUONG = ["a clay teapot on a wooden tray", "an oil lamp on a windowsill", "a conical hat on a bamboo fence", "a bowl of rice on a straw mat",
+    "a market stall with vegetables", "a wooden ferry boat on a river", "an old banyan tree by a village pond", "farmers far away in a rice field",
+    "a family meal tray on a wooden bed", "Tet peach blossom branch", "a kite over a harvested field", "a bamboo-lined village lane",
+    "terraced rice fields in the mountains", "a tiled-roof house in morning mist", "a water buffalo grazing at sunset", "fishing nets drying on a beach",
+    "a well in a brick courtyard", "a bicycle loaded with flowers", "a basket of ripe fruit", "a stone bridge over a stream",
+    "chrysanthemums in a clay pot", "a wood fire in a rural kitchen", "rain on banana leaves", "a misty limestone bay with boats",
+    "a hammock under coconut palms", "steaming sticky rice in a bamboo steamer", "a lone tree on a hill", "lanterns along an old street at night",
+    "ducks crossing a country road", "an incense bundle drying in the sun", "a winding river seen from above", "pine forest on a highland hill",
+    "a mother's hands weaving bamboo", "a calm lake at dawn", "red chillies drying on a tray", "a candle flame in the dark"]
+
+
+def mo_ta_ngay(cau, ngay=""):
+    import random
+    goi_y = random.Random(ngay).sample(Y_TUONG, 8)
+    noi = "\n".join(f"{i + 1}. {c}" for i, c in enumerate(cau)) + "\n\nIdeas: " + "; ".join(goi_y)
+    for m in LLM:
+        try:
+            r = call(m, {"messages": [{"role": "system", "content": SYS_NGAY}, {"role": "user", "content": noi}], "max_tokens": 900})
+            txt = r.get("response")
+            arr = txt if isinstance(txt, list) else json.loads(re.search(r"\[.*\]", txt, re.S).group(0))
+            arr = [str(x).strip() for x in arr if str(x).strip()]
+            if len(arr) >= len(cau):
+                return arr[:len(cau)]
+            print("  LLM trả thiếu cảnh", len(arr), "/", len(cau), flush=True)
+        except Exception as e:
+            print("  LLM (cả ngày) lỗi", m, e, flush=True)
+    return [mo_ta(c) for c in cau]
+
+
+def ve(prompt):
+    r = call(IMG, {"prompt": f"{prompt}. {STYLE}"[:2000], "steps": 6})
+    im = Image.open(io.BytesIO(base64.b64decode(r["image"]))).convert("RGB")
+    w, h = im.size  # ảnh vuông -> cắt dọc 9:16 ở giữa
+    nw = int(h * 9 / 16)
+    return im.crop(((w - nw) // 2, 0, (w - nw) // 2 + nw, h)).resize((720, 1280), Image.LANCZOS)
+
+
+MUA = {12: "mùa đông miền Bắc, trời se lạnh, sương sớm", 1: "cuối đông, không khí chuẩn bị Tết", 2: "mùa xuân, Tết và lễ hội đầu năm",
+       3: "mùa xuân, mưa phùn, cây đâm chồi", 4: "cuối xuân, hoa loa kèn, nắng nhẹ", 5: "đầu hè, hoa phượng, lúa chín",
+       6: "mùa hè, nắng vàng, sen nở", 7: "giữa hè, mưa rào, đồng xanh", 8: "cuối hè, mùa Vu Lan",
+       9: "mùa thu, Trung thu, trời trong xanh", 10: "mùa thu, hoa sữa, lúa chín vàng", 11: "đầu đông, hoa cúc, gió heo may"}
+
+
+def mo_dau_thuong(iso):
+    """Ngày không có kịch bản viết sẵn (video mẫu): 1 ảnh mở đầu theo mùa + 1 ảnh phần lịch, đúng cách render.py đổi ảnh."""
+    d = dt.date.fromisoformat(iso)
+    return [f"Mở đầu video lịch âm ngày {d.day}/{d.month}: một buổi sáng bình yên ở Việt Nam, {MUA[d.month]}.", LICH]
+
+
+LICH = "Phần lịch cuối video: giờ tốt, việc nên làm, nên tránh trong ngày. Cảnh tĩnh lặng, ấm áp, nhẹ nhàng."
+TOI_DA = 14
+
+
+def kich_ban():
+    """{ngày: [lời cho từng ảnh]} theo đúng thứ tự render.py đổi ảnh."""
+    out = {}
+    for f in sorted(glob.glob(os.path.join(HERE, "stories", "*.txt"))):
+        txt = open(f, encoding="utf-8").read()
+        for block in re.split(r"^### NGÀY: ", txt, flags=re.M)[1:]:
+            iso = block.split("\n", 1)[0].strip()
+            canh = [(k.strip(), t.strip()) for k, t in re.findall(r"^CẢNH \[([^\]]+)\]: (.*)$", block, re.M)]
+            dau = [t for k, t in canh[:1] if k in ("mở đầu", "tiêu đề")] or [(re.search(r"^TIÊU ĐỀ: (.*)$", block, re.M) or [None, ""])[1]]
+            chuyen = [t for k, t in canh if k == "chuyện"]
+            the = [k for k, _ in canh if k not in ("mở đầu", "tiêu đề", "chuyện")]
+            out[iso] = (dau + chuyen + ([LICH] if the else []))[:TOI_DA]
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--tu"); ap.add_argument("--den"); ap.add_argument("--thu"); ap.add_argument("--ngay")
+    a = ap.parse_args()
+    if not ACC or not TOK:
+        print("Chưa có khóa Cloudflare (CF_ACCOUNT_ID / CF_AI_TOKEN) – bỏ qua vẽ ảnh"); return
+    kb = kich_ban()
+    if a.thu:
+        ngay, goc = [a.thu], os.path.join(HERE, "out-thu")
+    else:
+        today = (dt.datetime.utcnow() + dt.timedelta(hours=7)).date()  # giờ Việt Nam
+        if a.ngay:
+            tu = den = dt.date.fromisoformat(a.ngay)
+        else:
+            tu = dt.date.fromisoformat(a.tu) if a.tu else today + dt.timedelta(days=1)
+            den = dt.date.fromisoformat(a.den) if a.den else today + dt.timedelta(days=14)
+        tu = max(tu, BAT_DAU_CLOUDFLARE)  # trước 21/12 dùng ảnh ChatGPT, không vẽ bù
+        dac_biet = set()
+        f = os.path.join(HERE, "special_days.txt")
+        if os.path.exists(f):
+            dac_biet = {x for x in open(f, encoding="utf-8").read().split() if re.match(r"\d{4}-\d{2}-\d{2}$", x)}
+        ngay = [(tu + dt.timedelta(days=i)).isoformat() for i in range((den - tu).days + 1)]
+        ngay = [x for x in ngay if x not in dac_biet]  # ngày đặc biệt không làm video tự động
+        goc = os.path.join(HERE, "assets", "days")
+    lam = 0
+    for iso in ngay:
+        thu_muc = os.path.join(goc, iso)
+        cau = kb.get(iso) or mo_dau_thuong(iso)
+        if not cau:
+            print(iso, "không có kịch bản – bỏ qua"); continue
+        co = [] if a.thu else sorted(glob.glob(os.path.join(thu_muc, "*.jpg")))
+        if len(co) >= len(cau):
+            print(iso, f"đã đủ {len(co)} ảnh – bỏ qua"); continue
+        os.makedirs(thu_muc, exist_ok=True)
+        ghi = []
+        cac_mo_ta = mo_ta_ngay(cau, iso)
+        for k in range(len(co) + 1, len(cau) + 1):  # ảnh tự làm giữ nguyên, chỉ vẽ phần còn thiếu
+            c, p = cau[k - 1], cac_mo_ta[k - 1]
+            try:
+                ve(p).save(os.path.join(thu_muc, f"{k:02d}.jpg"), quality=86)
+            except Exception as e:
+                print(f"{iso} {k:02d}: lỗi vẽ {e}", flush=True); break
+            ghi.append({"anh": f"{k:02d}.jpg", "loi_doc": c, "mo_ta": p})
+            print(f"{iso} {k:02d}: {p}", flush=True)
+        if a.thu:
+            json.dump(ghi, open(os.path.join(thu_muc, "mo-ta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        lam += 1
+    print("Đã vẽ", lam, "ngày")
+
+
+if __name__ == "__main__":
+    main()
+
+# chạy thử sau khi thêm khóa Cloudflare

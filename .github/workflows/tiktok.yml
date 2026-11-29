@@ -99,6 +99,19 @@ jobs:
           curl -fsSL -o "$FONT_DIR/BeVietnamPro-Bold.ttf" $base/bevietnampro/BeVietnamPro-Bold.ttf
           curl -fsSL -o "$FONT_DIR/PlayfairDisplay-VF.ttf" "$base/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
 
+      - name: Vẽ ảnh còn thiếu (Cloudflare)
+        # Ngày chưa đủ ảnh trong assets/days/ thì vẽ bù (chỉ từ 21/12/2026). Lỗi gì cũng bỏ qua: video vẫn dựng bằng nền vẽ mã.
+        if: ${{ !inputs.topic }}
+        continue-on-error: true
+        timeout-minutes: 10
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          IN_DATE: ${{ inputs.date }}
+        run: |
+          if [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then d="$IN_DATE"; else d=$(TZ=Asia/Ho_Chi_Minh date -d tomorrow +%Y-%m-%d); fi
+          python marketing/tiktok/ve_anh.py --ngay "$d"
+
       - name: Dựng video
         # Ô nhập được truyền qua biến môi trường và kiểm tra định dạng, không chèn thẳng vào lệnh shell.
         env:
