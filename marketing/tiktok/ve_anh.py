@@ -17,6 +17,8 @@ from PIL import Image
 HERE = os.path.dirname(os.path.abspath(__file__))
 ACC, TOK = os.environ["CF_ACCOUNT_ID"], os.environ["CF_AI_TOKEN"]
 API = f"https://api.cloudflare.com/client/v4/accounts/{ACC}/ai/run/"
+# Ảnh làm tay trên ChatGPT có đến hết 20/12/2026; từ 21/12 mới chuyển sang Cloudflare.
+BAT_DAU_CLOUDFLARE = dt.date(2026, 12, 21)
 LLM = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
 IMG = "@cf/black-forest-labs/flux-1-schnell"
 STYLE = ("realistic photography, Vietnam, soft warm natural light, gentle peaceful mood, rich but natural colors, "
@@ -85,7 +87,7 @@ def main():
         ngay, goc = [a.thu], os.path.join(HERE, "out-thu")
     else:
         today = dt.date.today()
-        tu = dt.date.fromisoformat(a.tu) if a.tu else today + dt.timedelta(days=1)
+        tu = max(dt.date.fromisoformat(a.tu) if a.tu else today + dt.timedelta(days=1), BAT_DAU_CLOUDFLARE)
         den = dt.date.fromisoformat(a.den) if a.den else today + dt.timedelta(days=14)
         ngay = [d for d in sorted(kb) if tu <= dt.date.fromisoformat(d) <= den]
         goc = os.path.join(HERE, "assets", "days")
