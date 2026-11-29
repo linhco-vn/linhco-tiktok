@@ -29,10 +29,46 @@ SAY = [
 ]
 
 
+DV = "không một hai ba bốn năm sáu bảy tám chín".split()
+
+
+def so_chu(n: int) -> str:
+    """Đọc số nguyên thành chữ (kiểu nói thường: 2002 = hai nghìn lẻ hai, 2026 = hai nghìn hai mươi sáu)."""
+    if n < 10:
+        return DV[n]
+    if n < 20:
+        return "mười" + ("" if n == 10 else " " + ("lăm" if n % 10 == 5 else DV[n % 10]))
+    if n < 100:
+        c, d = divmod(n, 10)
+        tail = {0: "", 1: " mốt", 4: " tư", 5: " lăm"}.get(d, " " + DV[d])
+        return DV[c] + " mươi" + tail
+    if n < 1000:
+        c, r = divmod(n, 100)
+        return DV[c] + " trăm" + ("" if r == 0 else " lẻ " + DV[r] if r < 10 else " " + so_chu(r))
+    if n < 1_000_000:
+        c, r = divmod(n, 1000)
+        return so_chu(c) + " nghìn" + ("" if r == 0 else " lẻ " + DV[r] if r < 10 else " " + so_chu(r))
+    c, r = divmod(n, 1_000_000)
+    return so_chu(c) + " triệu" + ("" if r == 0 else " " + so_chu(r))
+
+
+def doc_so(text: str) -> str:
+    """Phụ đề viết số (19/12/1946, 20 giờ 03 phút, 89%), giọng đọc đọc thành chữ."""
+    n = lambda x: so_chu(int(x))
+    text = re.sub(r"\b(\d{1,2})/(\d{1,2})/(\d{4})\b", lambda m: f"{n(m[1])} tháng {n(m[2])} năm {n(m[3])}", text)
+    text = re.sub(r"\b(\d{1,2})/(\d{1,2})\b", lambda m: f"{n(m[1])} tháng {n(m[2])}", text)
+    text = re.sub(r"\b(\d+)\s?%", lambda m: f"{n(m[1])} phần trăm", text)
+    text = re.sub(r"\b(\d+)h(\d{2})?\b", lambda m: f"{n(m[1])} giờ" + (f" {n(m[2])} phút" if m[2] and int(m[2]) else ""), text)
+    text = re.sub(r"\d+(?:\.\d{3})+", lambda m: n(m[0].replace(".", "")), text)
+    return re.sub(r"\d+", lambda m: n(m[0]), text)
+
+
 def say(text: str) -> str:
     for a, b in SAY:
+        if a == "/":
+            text = doc_so(text)  # ngày tháng dạng số đọc trước, "/" còn lại (nếu có) mới đọc là "tháng"
         text = text.replace(a, b)
-    return " ".join(text.split())
+    return " ".join(doc_so(text).split())
 
 
 def lunar_month(m: int, leap: bool) -> str:

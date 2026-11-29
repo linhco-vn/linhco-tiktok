@@ -122,7 +122,7 @@ CẢNH [kết]: Có ai còn nợ bạn một lời hứa không? Hôm nay là ng
 
 ### NGÀY: 2026-12-01
 TIÊU ĐỀ: Mở cửa đúng ngày Nguyệt Kỵ
-CẢNH [mở đầu]: Ngày đầu tiên của tháng Mười Hai, lịch vừa ghi mở cửa, vừa ghi kiêng kỵ!
+CẢNH [mở đầu]: Ngày đầu tiên của tháng 12, lịch vừa ghi mở cửa, vừa ghi kiêng kỵ!
 CẢNH [chuyện]: Trực Khai là chữ mở: mở cửa hàng, mở đầu công việc mới.
 CẢNH [chuyện]: Nhưng hôm nay là hai mươi ba âm lịch, ngày Nguyệt Kỵ cuối của tháng, lại gặp sao Chu Tước hắc đạo.
 CẢNH [chuyện]: Chu Tước là chim lửa phương Nam, dân gian gắn với chuyện thị phi, lời qua tiếng lại.
@@ -202,10 +202,10 @@ CẢNH [kết]: Chủ Nhật của bạn thường dành cho việc gì? Bình l
 ### NGÀY: 2026-12-07
 TIÊU ĐỀ: Đại Tuyết mà không có tuyết
 CẢNH [mở đầu]: Hôm nay bắt đầu tiết Đại Tuyết, tức tuyết lớn, nhưng nhìn ra ngoài chẳng thấy bông tuyết nào!
-CẢNH [chuyện]: Hai mươi bốn tiết khí được đặt tên theo khí hậu vùng sông Hoàng Hà từ hàng nghìn năm trước.
+CẢNH [chuyện]: 24 tiết khí được đặt tên theo khí hậu vùng sông Hoàng Hà từ hàng nghìn năm trước.
 CẢNH [chuyện]: Ở đó, khoảng thời gian này tuyết thường bắt đầu rơi dày, nên mới gọi là Đại Tuyết.
 CẢNH [chuyện]: Ông cha ta mượn tên tiết khí để biết mùa: Đại Tuyết là lúc rét đậm hơn, ngày ngắn lại, đêm dài thêm.
-CẢNH [chuyện]: Chỉ mười lăm ngày nữa là đến Đông Chí, đêm dài nhất trong năm.
+CẢNH [chuyện]: Chỉ 15 ngày nữa là đến Đông Chí, đêm dài nhất trong năm.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Hôm nay là trực Bình, hợp với việc thường ngày, giao dịch nhỏ, sửa sang.
 CẢNH [nên tránh]: Ngày Huyền Vũ hắc đạo, việc trọng đại nên chọn ngày khác.
@@ -215,7 +215,7 @@ CẢNH [kết]: Nơi bạn ở hôm nay lạnh chưa? Bình luận tỉnh thành
 ### NGÀY: 2026-12-08
 TIÊU ĐỀ: Ngày cuối cùng của tháng Mười
 CẢNH [mở đầu]: Hôm nay là ba mươi tháng Mười âm lịch, ngày cuối cùng của tháng!
-CẢNH [chuyện]: Tháng Mười năm nay là tháng đủ, có ba mươi ngày. Ngày mai đã sang mùng một tháng Một.
+CẢNH [chuyện]: Tháng Mười năm nay là tháng đủ, có 30 ngày. Ngày mai đã sang mùng một tháng Một.
 CẢNH [chuyện]: Ngày cuối tháng, nhiều nhà có thói quen lau dọn bàn thờ, chuẩn bị hương hoa cho ngày mùng một.
 CẢNH [chuyện]: Hôm nay lại là Tư Mệnh hoàng đạo, trực Định, một ngày khá đẹp để chốt lại việc còn dở.
 CẢNH [chuyện]: Ký một hợp đồng, chốt một đơn hàng, hay đơn giản là làm xong việc của tháng.
@@ -228,9 +228,9 @@ CẢNH [kết]: Tháng này bạn đã làm xong điều mình định chưa? L�
 ### NGÀY: 2026-12-09
 TIÊU ĐỀ: Mùng một và tranh Đông Hồ
 CẢNH [mở đầu]: Mùng một tháng Một âm lịch, và tròn một năm tranh Đông Hồ được UNESCO ghi danh!
-CẢNH [chuyện]: Ngày chín tháng Mười Hai năm ngoái, nghề làm tranh dân gian Đông Hồ được đưa vào danh sách di sản văn hóa phi vật thể cần bảo vệ khẩn cấp.
+CẢNH [chuyện]: Ngày 9/12 năm ngoái, nghề làm tranh dân gian Đông Hồ được đưa vào danh sách di sản văn hóa phi vật thể cần bảo vệ khẩn cấp.
 CẢNH [chuyện]: Những bức Đám cưới chuột, Lợn đàn từng treo trong nhà mỗi dịp Tết, in từ ván khắc gỗ lên giấy điệp.
-CẢNH [chuyện]: Hôm nay cũng là ngày mất của nhà thơ Tố Hữu, năm hai nghìn lẻ hai.
+CẢNH [chuyện]: Hôm nay cũng là ngày mất của nhà thơ Tố Hữu, năm 2002.
 CẢNH [chuyện]: Còn với nhiều gia đình, mùng một là ngày thắp nén hương đầu tháng, mong một tháng bình an.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Ngày Huyền Vũ hắc đạo, trực Chấp, hợp với xây dựng, trồng cây, tuyển người, sửa nhà.
@@ -253,8 +253,8 @@ CẢNH [kết]: Bạn có món đồ nào giữ mãi mà không dùng? Hôm nay 
 
 ### NGÀY: 2026-12-11
 TIÊU ĐỀ: Ngày Huế thành di sản thế giới
-CẢNH [mở đầu]: Ba mươi ba năm trước, đúng ngày này, Huế trở thành di sản thế giới đầu tiên của Việt Nam!
-CẢNH [chuyện]: Ngày mười một tháng Mười Hai năm một nghìn chín trăm chín mươi ba, UNESCO ghi danh Quần thể di tích Cố đô Huế.
+CẢNH [mở đầu]: 33 năm trước, đúng ngày này, Huế trở thành di sản thế giới đầu tiên của Việt Nam!
+CẢNH [chuyện]: Ngày 11/12/1993, UNESCO ghi danh Quần thể di tích Cố đô Huế.
 CẢNH [chuyện]: Kinh thành, lăng tẩm, đàn Nam Giao của đất cố đô từng là trung tâm của triều Nguyễn suốt hơn một thế kỷ.
 CẢNH [chuyện]: Từ dấu mốc ấy, Việt Nam lần lượt có thêm những di sản thế giới khác.
 CẢNH [chuyện]: Về lịch, hôm nay là mùng ba âm lịch, ngày Tam Nương đầu tiên của tháng Một, gặp trực Nguy.
@@ -318,16 +318,16 @@ CẢNH [kết]: Hôm nay có câu nào bạn định nói mà nên giữ lại k
 
 ### NGÀY: 2026-12-16
 TIÊU ĐỀ: Giáp Tý, ngày đầu vòng can chi
-CẢNH [mở đầu]: Hôm nay là ngày Giáp Tý, ngày đứng đầu cả vòng sáu mươi can chi!
-CẢNH [chuyện]: Người xưa đếm ngày bằng mười thiên can ghép với mười hai địa chi, thành một vòng sáu mươi.
-CẢNH [chuyện]: Giáp là can đầu, Tý là chi đầu. Cứ sáu mươi ngày mới gặp lại một ngày Giáp Tý.
+CẢNH [mở đầu]: Hôm nay là ngày Giáp Tý, ngày đứng đầu cả vòng 60 can chi!
+CẢNH [chuyện]: Người xưa đếm ngày bằng mười thiên can ghép với mười hai địa chi, thành một vòng 60.
+CẢNH [chuyện]: Giáp là can đầu, Tý là chi đầu. Cứ 60 ngày mới gặp lại một ngày Giáp Tý.
 CẢNH [chuyện]: Ngày Giáp Tý lần này lại gặp Kim Quỹ hoàng đạo và trực Kiến, chữ của khởi đầu.
 CẢNH [chuyện]: Đầu vòng can chi, đầu vòng trực, quả là một ngày hợp để bắt đầu.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Nên xuất hành, khai trương, cưới hỏi, nhậm chức.
 CẢNH [nên tránh]: Tránh động thổ, đào giếng, an táng.
 CẢNH [tuổi xung]: Ngày Giáp Tý xung tuổi Ngọ.
-CẢNH [kết]: Sáu mươi ngày nữa mới có Giáp Tý tiếp theo. Bạn muốn bắt đầu điều gì hôm nay? Bình luận nhé!
+CẢNH [kết]: 60 ngày nữa mới có Giáp Tý tiếp theo. Bạn muốn bắt đầu điều gì hôm nay? Bình luận nhé!
 
 ### NGÀY: 2026-12-17
 TIÊU ĐỀ: Dọn nhà đón Tết sớm
@@ -343,9 +343,9 @@ CẢNH [tuổi xung]: Ngày Ất Sửu xung tuổi Mùi.
 CẢNH [kết]: Nhà bạn đã bắt đầu dọn Tết chưa? Lưu video để nhắc cả nhà nhé!
 
 ### NGÀY: 2026-12-20
-TIÊU ĐỀ: Ngày hai mươi tháng Mười Hai
-CẢNH [mở đầu]: Sáu mươi sáu năm trước, đúng ngày này, một mặt trận ra đời ở miền Nam!
-CẢNH [chuyện]: Ngày hai mươi tháng Mười Hai năm một nghìn chín trăm sáu mươi, Mặt trận Dân tộc Giải phóng miền Nam Việt Nam được thành lập.
+TIÊU ĐỀ: Ngày 20/12
+CẢNH [mở đầu]: 66 năm trước, đúng ngày này, một mặt trận ra đời ở miền Nam!
+CẢNH [chuyện]: Ngày 20/12/1960, Mặt trận Dân tộc Giải phóng miền Nam Việt Nam được thành lập.
 CẢNH [chuyện]: Mặt trận tập hợp nhiều tầng lớp nhân dân miền Nam trong cuộc đấu tranh vì độc lập, thống nhất đất nước.
 CẢNH [chuyện]: Về lịch, hôm nay là ngày Mậu Thìn, Thiên Lao hắc đạo, nhưng gặp trực Định, chữ của sự vững vàng.
 CẢNH [chuyện]: Đây là Chủ Nhật cuối cùng trước Đông Chí. Những ngày cuối năm đang đến rất gần.

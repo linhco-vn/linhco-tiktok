@@ -84,7 +84,7 @@ CẢNH [kết]: Lâu rồi bạn chưa gọi cho ai? Hôm nay nhắn cho họ m�
 
 ### NGÀY: 2026-12-27
 TIÊU ĐỀ: Chủ Nhật khép sổ cuối năm
-CẢNH [mở đầu]: Chủ Nhật cuối cùng của năm hai nghìn hai mươi sáu, và lịch ghi một chữ rất hợp: Bế, đóng lại!
+CẢNH [mở đầu]: Chủ Nhật cuối cùng của năm 2026, và lịch ghi một chữ rất hợp: Bế, đóng lại!
 CẢNH [chuyện]: Trực Bế là chữ cuối trong vòng mười hai trực, hợp với việc kết thúc, khép lại.
 CẢNH [chuyện]: Ngày gặp sao Chu Tước, chim lửa phương Nam, dân gian gắn với thị phi, lời qua tiếng lại.
 CẢNH [chuyện]: Nên hôm nay hợp để ngồi xuống, nhìn lại một năm đã qua, hơn là mở thêm việc mới.
@@ -93,7 +93,7 @@ CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sá
 CẢNH [nên làm]: Nên đắp đê, lấp hố, sửa tường, làm cho xong việc dang dở.
 CẢNH [nên tránh]: Tránh khai trương, xuất hành, nhậm chức.
 CẢNH [tuổi xung]: Ngày Ất Hợi xung tuổi Tỵ.
-CẢNH [kết]: Năm hai nghìn hai mươi sáu của bạn, gói gọn trong một chữ là gì? Bình luận nhé!
+CẢNH [kết]: Năm 2026 của bạn, gói gọn trong một chữ là gì? Bình luận nhé!
 
 ### NGÀY: 2026-12-28
 TIÊU ĐỀ: Tuần cuối năm mở bằng chữ Kiến
@@ -114,7 +114,7 @@ TIÊU ĐỀ: Ngày Trừ, dọn nhà cuối năm
 CẢNH [mở đầu]: Năm cũ chỉ còn ba ngày, và hôm nay là ngày đẹp để dọn nhà!
 CẢNH [chuyện]: Trực Trừ là chữ trừ bỏ, gạt đi cái cũ, cái không còn cần.
 CẢNH [chuyện]: Lại gặp Kim Đường hoàng đạo, nhà vàng, một ngày sáng sủa.
-CẢNH [chuyện]: Năm mươi tư năm trước, cũng ngày này, mười hai ngày đêm trên bầu trời Hà Nội khép lại.
+CẢNH [chuyện]: 54 năm trước, cũng ngày này, 12 ngày đêm trên bầu trời Hà Nội khép lại.
 CẢNH [chuyện]: Dọn một ngăn tủ, xoá bớt ảnh trong điện thoại, bỏ một thói quen cũ: năm mới sẽ nhẹ hơn nhiều.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Tỵ, chín đến mười một giờ trưa.
 CẢNH [nên làm]: Nên dọn dẹp, chữa bệnh, cúng giải hạn, bỏ thói xấu.
@@ -150,8 +150,8 @@ CẢNH [kết]: Khoảnh khắc giao thừa bạn sẽ ở đâu? Chúc bạn m�
 
 ### NGÀY: 2027-01-01
 TIÊU ĐỀ: Năm mới dương lịch, vẫn là năm Ngọ
-CẢNH [mở đầu]: Chúc mừng năm mới hai nghìn hai mươi bảy! Nhưng theo âm lịch, mình vẫn đang ở năm Bính Ngọ đấy.
-CẢNH [chuyện]: Năm Đinh Mùi chỉ bắt đầu từ mùng một Tết, tức ngày sáu tháng Hai năm hai nghìn hai mươi bảy.
+CẢNH [mở đầu]: Chúc mừng năm mới 2027! Nhưng theo âm lịch, mình vẫn đang ở năm Bính Ngọ đấy.
+CẢNH [chuyện]: Năm Đinh Mùi chỉ bắt đầu từ mùng một Tết, tức ngày 6/2/2027.
 CẢNH [chuyện]: Hôm nay là hai mươi bốn tháng Một âm lịch, ngày Canh Thìn, sao Thiên Lao hắc đạo.
 CẢNH [chuyện]: May là gặp trực Định, chữ của sự vững vàng, hợp để đặt mục tiêu cho cả năm.
 CẢNH [chuyện]: Lịch dặn tránh đi xa, nên ngày nghỉ đầu năm cứ vui chơi gần nhà là đẹp.
@@ -160,7 +160,7 @@ CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sá
 CẢNH [nên làm]: Nên cưới hỏi, ký kết, nhập học, mua bán.
 CẢNH [nên tránh]: Tránh kiện tụng, xuất hành xa.
 CẢNH [tuổi xung]: Ngày Canh Thìn xung tuổi Tuất.
-CẢNH [kết]: Mục tiêu số một năm hai nghìn hai mươi bảy của bạn là gì? Viết vào bình luận để giữ lời nhé!
+CẢNH [kết]: Mục tiêu số một năm 2027 của bạn là gì? Viết vào bình luận để giữ lời nhé!
 
 ### NGÀY: 2027-01-02
 TIÊU ĐỀ: Ngày Chấp, giữ lời hứa đầu năm
@@ -204,7 +204,7 @@ CẢNH [kết]: Tuần này bạn định làm một việc tốt nào? Bình lu
 ### NGÀY: 2027-01-05
 TIÊU ĐỀ: Tiểu Hàn và hai ngày Nguy liền nhau
 CẢNH [mở đầu]: Hôm nay bắt đầu tiết Tiểu Hàn, rét nhỏ, mà lịch lại lặp trực Nguy hai ngày liền!
-CẢNH [chuyện]: Tiểu Hàn là tiết khí thứ hai mươi ba trong năm, lúc gió mùa đông bắc về mạnh, miền Bắc rét đậm.
+CẢNH [chuyện]: Tiểu Hàn là tiết khí thứ 23 trong năm, lúc gió mùa đông bắc về mạnh, miền Bắc rét đậm.
 CẢNH [chuyện]: Còn chuyện trực lặp lại: mười hai trực đi theo vòng, nhưng cứ sang một tiết mới, lịch giữ nguyên trực của hôm trước.
 CẢNH [chuyện]: Vì vậy hôm qua là trực Nguy, hôm nay vẫn là trực Nguy. Hôm sang tiết Đại Tuyết đầu tháng Mười Hai cũng có hai ngày trực Bình liền nhau.
 CẢNH [chuyện]: Ngày Giáp Thân, Thanh Long hoàng đạo, hợp với cúng lễ, cầu an.
@@ -216,9 +216,9 @@ CẢNH [kết]: Trời rét rồi, nhớ giữ ấm cho ông bà, cha mẹ nhé.
 
 ### NGÀY: 2027-01-06
 TIÊU ĐỀ: Ngày cả nước đi bầu lần đầu
-CẢNH [mở đầu]: Tám mươi mốt năm trước, đúng ngày này, cả nước lần đầu đi bầu Quốc hội!
-CẢNH [chuyện]: Ngày sáu tháng Một năm một nghìn chín trăm bốn mươi sáu, cuộc Tổng tuyển cử đầu tiên diễn ra trên cả nước.
-CẢNH [chuyện]: Hơn tám mươi chín phần trăm cử tri đi bầu, chọn ra ba trăm ba mươi ba đại biểu Quốc hội khóa đầu tiên.
+CẢNH [mở đầu]: 81 năm trước, đúng ngày này, cả nước lần đầu đi bầu Quốc hội!
+CẢNH [chuyện]: Ngày 6/1/1946, cuộc Tổng tuyển cử đầu tiên diễn ra trên cả nước.
+CẢNH [chuyện]: Hơn 89% cử tri đi bầu, chọn ra 333 đại biểu Quốc hội khóa đầu tiên.
 CẢNH [chuyện]: Về lịch, hôm nay là ngày Ất Dậu, Minh Đường hoàng đạo, trực Thành, chữ của thành công.
 CẢNH [chuyện]: Một ngày đẹp cho ký kết, cưới hỏi, nhập trạch.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
@@ -229,8 +229,8 @@ CẢNH [kết]: Lá phiếu đầu tiên của bạn là năm nào? Kể cho mì
 
 ### NGÀY: 2027-01-07
 TIÊU ĐỀ: Mai đã sang tháng Chạp
-CẢNH [mở đầu]: Hôm nay ba mươi tháng Một, ngày cuối cùng trước khi sang tháng Chạp!
-CẢNH [chuyện]: Tháng Một năm nay là tháng đủ, có ba mươi ngày.
+CẢNH [mở đầu]: Hôm nay 30 tháng Một âm lịch, ngày cuối cùng trước khi sang tháng Chạp!
+CẢNH [chuyện]: Tháng Một năm nay là tháng đủ, có 30 ngày.
 CẢNH [chuyện]: Ngày cuối tháng, nhiều nhà lau dọn bàn thờ, chuẩn bị hương hoa cho ngày mùng một.
 CẢNH [chuyện]: Lịch hôm nay ghi Thiên Hình hắc đạo, trực Thu, chữ của thu về, cất giữ.
 CẢNH [chuyện]: Một ngày hợp để thu nợ, chốt sổ, cất gọn những gì của tháng cũ.
@@ -245,21 +245,21 @@ TIÊU ĐỀ: Mùng một tháng Chạp
 CẢNH [mở đầu]: Mùng một tháng Chạp, tháng cuối cùng của năm Bính Ngọ!
 CẢNH [chuyện]: Chữ Chạp được cho là đọc trại từ chữ Lạp, tên lễ tế tổ tiên, thần linh vào cuối năm.
 CẢNH [chuyện]: Tháng Chạp là tháng của giỗ chạp, tảo mộ, sửa sang nhà cửa đón Tết.
-CẢNH [chuyện]: Năm nay tháng Chạp chỉ có hai mươi chín ngày, nên sẽ không có ngày ba mươi Tết.
+CẢNH [chuyện]: Năm nay tháng Chạp chỉ có 29 ngày, nên sẽ không có ngày 30 Tết.
 CẢNH [chuyện]: Mở tháng bằng Minh Đường hoàng đạo và trực Khai, chữ mở cửa: một khởi đầu đẹp.
 CẢNH [hướng]: Hôm nay Hỷ Thần ở hướng Chính Nam, Tài Thần ở hướng Chính Đông.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Nên khai trương, nhậm chức, cưới hỏi, xây dựng.
 CẢNH [nên tránh]: Tránh an táng, chặt cây.
 CẢNH [tuổi xung]: Ngày Đinh Hợi xung tuổi Tỵ.
-CẢNH [kết]: Còn hai mươi chín ngày nữa là Tết. Nhà bạn bắt đầu chuẩn bị chưa?
+CẢNH [kết]: Còn 29 ngày nữa là Tết. Nhà bạn bắt đầu chuẩn bị chưa?
 
 ### NGÀY: 2027-01-09
 TIÊU ĐỀ: Ngày truyền thống học sinh, sinh viên
-CẢNH [mở đầu]: Chín tháng Một, ngày truyền thống học sinh, sinh viên Việt Nam!
-CẢNH [chuyện]: Ngày chín tháng Một năm một nghìn chín trăm năm mươi, học sinh, sinh viên Sài Gòn xuống đường đấu tranh.
+CẢNH [mở đầu]: Ngày 9/1, ngày truyền thống học sinh, sinh viên Việt Nam!
+CẢNH [chuyện]: Ngày 9/1/1950, học sinh, sinh viên Sài Gòn xuống đường đấu tranh.
 CẢNH [chuyện]: Trong cuộc biểu tình ấy, anh Trần Văn Ơn, học sinh trường Pétrus Ký, đã hy sinh.
-CẢNH [chuyện]: Từ đó, ngày chín tháng Một trở thành ngày truyền thống của học sinh, sinh viên cả nước.
+CẢNH [chuyện]: Từ đó, ngày 9/1 trở thành ngày truyền thống của học sinh, sinh viên cả nước.
 CẢNH [chuyện]: Về lịch, hôm nay là ngày Mậu Tý, Thiên Hình hắc đạo, trực Bế, hợp với việc khép lại, làm cho xong.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Thân, ba đến năm giờ chiều.
 CẢNH [nên làm]: Nên đắp đê, lấp hố, sửa tường, làm cho xong việc dang dở.
@@ -281,9 +281,9 @@ CẢNH [tuổi xung]: Ngày Kỷ Sửu xung tuổi Mùi.
 CẢNH [kết]: Danh sách việc trước Tết của bạn có bao nhiêu việc? Bình luận nhé!
 
 ### NGÀY: 2027-01-11
-TIÊU ĐỀ: Hai mươi năm gia nhập WTO
-CẢNH [mở đầu]: Hai mươi năm trước, đúng ngày này, Việt Nam chính thức trở thành thành viên WTO!
-CẢNH [chuyện]: Ngày mười một tháng Một năm hai nghìn lẻ bảy, Việt Nam là thành viên thứ một trăm năm mươi của Tổ chức Thương mại Thế giới.
+TIÊU ĐỀ: 20 năm gia nhập WTO
+CẢNH [mở đầu]: 20 năm trước, đúng ngày này, Việt Nam chính thức trở thành thành viên WTO!
+CẢNH [chuyện]: Ngày 11/1/2007, Việt Nam là thành viên thứ 150 của Tổ chức Thương mại Thế giới.
 CẢNH [chuyện]: Hàng Việt từ đó đi xa hơn, còn hàng ngoại cũng vào chợ Việt nhiều hơn.
 CẢNH [chuyện]: Về lịch, hôm nay Kim Quỹ hoàng đạo, rương vàng, gặp trực Trừ, chữ trừ bỏ cái cũ.
 CẢNH [chuyện]: Một ngày hợp để dọn dẹp, chuẩn bị nhà cửa đón Tết.
@@ -333,9 +333,9 @@ CẢNH [tuổi xung]: Ngày Quý Tỵ xung tuổi Hợi.
 CẢNH [kết]: Nhà bạn xem ngày cưới theo cách nào? Kể cho mình nghe nhé!
 
 ### NGÀY: 2027-01-15
-TIÊU ĐỀ: Mười lăm ngày nữa tiễn Táo quân
-CẢNH [mở đầu]: Mùng tám tháng Chạp: còn đúng mười lăm ngày nữa là tiễn ông Công ông Táo!
-CẢNH [chuyện]: Hai mươi ba tháng Chạp năm nay rơi vào ngày ba mươi tháng Một dương lịch.
+TIÊU ĐỀ: 15 ngày nữa tiễn Táo quân
+CẢNH [mở đầu]: Mùng tám tháng Chạp: còn đúng 15 ngày nữa là tiễn ông Công ông Táo!
+CẢNH [chuyện]: Hai mươi ba tháng Chạp năm nay rơi vào ngày 30/1 dương lịch.
 CẢNH [chuyện]: Theo tục xưa, Táo quân cưỡi cá chép về trời, báo chuyện một năm của gia đình.
 CẢNH [chuyện]: Hôm nay lịch ghi Thiên Lao hắc đạo, nhưng trực Chấp, chữ của nắm giữ, vun trồng.
 CẢNH [chuyện]: Hợp để sửa sang bếp núc, trồng thêm chậu cây, chuẩn bị dần cho ngày tiễn Táo.
@@ -348,7 +348,7 @@ CẢNH [kết]: Nhà bạn thường thả cá chép ở đâu? Kể cho mình n
 ### NGÀY: 2027-01-16
 TIÊU ĐỀ: Ngày Mùi báo trước năm Mùi
 CẢNH [mở đầu]: Ngày Ất Mùi hôm nay như lời chào sớm: năm tới là năm Đinh Mùi!
-CẢNH [chuyện]: Còn hai mươi mốt ngày nữa là bước sang năm Đinh Mùi.
+CẢNH [chuyện]: Còn 21 ngày nữa là bước sang năm Đinh Mùi.
 CẢNH [chuyện]: Người Việt quen gọi năm Mùi là năm con Dê, con vật hiền lành, gần gũi.
 CẢNH [chuyện]: Về lịch, hôm nay là sao Huyền Vũ hắc đạo, trực Phá, không hợp cưới hỏi, ký kết.
 CẢNH [chuyện]: Ngày Phá lại hợp để dọn bỏ đồ hỏng, nhường chỗ cho đồ mới đón Tết.
@@ -399,7 +399,7 @@ CẢNH [kết]: Thưởng Tết năm nay của bạn thế nào? Bình luận m�
 
 ### NGÀY: 2027-01-20
 TIÊU ĐỀ: Đại Hàn, tiết khí cuối cùng
-CẢNH [mở đầu]: Hôm nay bắt đầu tiết Đại Hàn, rét lớn, tiết khí cuối cùng trong vòng hai mươi bốn tiết!
+CẢNH [mở đầu]: Hôm nay bắt đầu tiết Đại Hàn, rét lớn, tiết khí cuối cùng trong vòng 24 tiết!
 CẢNH [chuyện]: Sau Đại Hàn là Lập Xuân, khởi đầu một vòng tiết khí mới.
 CẢNH [chuyện]: Ở miền Bắc, những ngày này thường có rét đậm, rét hại. Nhớ giữ ấm cho người già và trẻ nhỏ.
 CẢNH [chuyện]: Hôm nay còn là mười ba tháng Chạp, ngày Tam Nương thứ ba của tháng.
