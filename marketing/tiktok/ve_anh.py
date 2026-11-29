@@ -22,7 +22,7 @@ BAT_DAU_CLOUDFLARE = dt.date(2026, 12, 21)
 LLM = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
 IMG = "@cf/black-forest-labs/flux-1-schnell"
 STYLE = ("realistic photography, Vietnam, natural light, warm and peaceful mood, rich but natural colors, fine detail, "
-         "vertical composition with the main subject in the center, no text, no letters, no watermark, no flags, no weapons, no close-up faces")
+         "vertical composition with the main subject in the center, absolutely no text, no letters, no writing, no Chinese characters, no signs, no watermark, no flags, no weapons, no faces")
 SYS = ("You write prompts for an image generator. Read one Vietnamese narration line from a daily lunar-calendar video "
        "and describe ONE calm, beautiful photo that fits its mood, set in Vietnam: countryside, rivers, rice fields, pagodas, "
        "temples, traditional houses, lotus, Tet flowers, sky, seasons, everyday village life seen from a distance. "
@@ -65,7 +65,10 @@ SYS_NGAY = ("You plan the photos for one short daily lunar-calendar video set in
     "a conical hat on a bamboo fence, an altar with fruit and incense, a market stall, a ferry boat, a temple gate, an old banyan tree, "
     "farmers seen from a distance, a family meal, Tet peach blossoms, a kite over a field. Lotus may appear at most once, the moon at most once. "
     "Vary time of day and framing (close-up object, medium scene, wide landscape). Use symbolic scenery for historical or political "
-    "events, never soldiers, flags or weapons. Each description 20-35 English words. "
+    "events, never soldiers, flags or weapons. Never include objects that usually carry writing (radios, newspapers, "
+    "signboards, banners, books, calligraphy, gates with inscriptions). People only from behind or far away, no faces. "
+    "Describe only what is visible; no abstract words like resistance, unity, symbolizing. "
+    "Each description 20-35 English words. "
     "Answer ONLY a JSON array of strings.")
 
 
