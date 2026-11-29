@@ -6,7 +6,7 @@
 - Không ghi đè ảnh đã có (ảnh làm tay vẫn giữ nguyên).
 
 Dùng:
-  python ve_anh.py                      # vẽ cho 14 ngày tới còn thiếu ảnh
+  python ve_anh.py                      # vẽ trước cho 7 ngày tới còn thiếu ảnh (lưu vào assets/days để rà)
   python ve_anh.py --tu 2026-12-21 --den 2026-12-31
   python ve_anh.py --ngay 2026-12-21    # chỉ một ngày (job video gọi trước khi dựng)
   python ve_anh.py --thu 2026-12-20     # vẽ thử vào out-thu/, không đụng assets/
@@ -160,7 +160,7 @@ def main():
             tu = den = dt.date.fromisoformat(a.ngay)
         else:
             tu = dt.date.fromisoformat(a.tu) if a.tu else today + dt.timedelta(days=1)
-            den = dt.date.fromisoformat(a.den) if a.den else today + dt.timedelta(days=14)
+            den = dt.date.fromisoformat(a.den) if a.den else today + dt.timedelta(days=7)
         tu = max(tu, BAT_DAU_CLOUDFLARE)  # trước mốc này không vẽ bù
         dac_biet = set()
         f = os.path.join(HERE, "special_days.txt")
@@ -174,8 +174,7 @@ def main():
     for iso in ngay:
         if iso not in dac_biet:  # special_days.txt: không làm video lịch tự động hôm đó (video lễ vẫn làm)
             viec.append((iso, os.path.join(goc, iso), kb.get(iso) or mo_dau_thuong(iso)))
-        if iso in kb_le:
-            viec.append((iso + " (lễ)", os.path.join(goc_le, iso), kb_le[iso]))
+        # Video ngày lễ: ảnh do người dùng tự làm bằng công cụ khác, máy KHÔNG vẽ.
     lam = 0
     for iso, thu_muc, cau in viec:
         if not cau:
@@ -194,8 +193,10 @@ def main():
                 print(f"{iso} {k:02d}: lỗi vẽ {e}", flush=True); break
             ghi.append({"anh": f"{k:02d}.jpg", "loi_doc": c, "mo_ta": p})
             print(f"{iso} {k:02d}: {p}", flush=True)
-        if a.thu:
-            json.dump(ghi, open(os.path.join(thu_muc, "mo-ta.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+        # Ghi lại lời đọc + mô tả đã dùng cho từng ảnh vẽ, để rà soát (render chỉ đọc *.jpg nên tệp này không ảnh hưởng video).
+        f_mt = os.path.join(thu_muc, "mo-ta.json")
+        cu = json.load(open(f_mt, encoding="utf-8")) if os.path.exists(f_mt) and not a.thu else []
+        json.dump(cu + ghi, open(f_mt, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
         lam += 1
     print("Đã vẽ", lam, "ngày")
 

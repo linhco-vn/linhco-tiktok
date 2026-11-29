@@ -119,8 +119,8 @@ def images_for(iso, le=False):
 def build(d: dict, le=False) -> dict:
     st = load_story(d["iso"], le)
     if le:
-        if not st:
-            return None
+        if not st or not images_for(d["iso"], True):
+            return None  # không có kịch bản lễ, hoặc chưa có ảnh lễ (ảnh lễ do người dùng tự làm) → không làm video lễ
         d = dict(d, le=True, group="Ngày lễ – kỷ niệm")
     if st:
         title, scenes = st

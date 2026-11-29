@@ -1,0 +1,44 @@
+name: Vẽ trước ảnh video lịch (Cloudflare)
+# Mỗi sáng vẽ sẵn ảnh còn thiếu cho 7 ngày tới, lưu vào marketing/tiktok/assets/days/<ngày>/ để rà soát trước khi dựng video.
+# Ảnh đã có (ChatGPT hoặc đã vẽ) giữ nguyên, chỉ vẽ ô còn thiếu. Video ngày lễ không vẽ (ảnh lễ do người dùng tự làm).
+# Muốn vẽ lại một ảnh: xoá tệp đó (và đánh số lại cho liền), lượt sau máy vẽ bù.
+on:
+  schedule:
+    - cron: "40 1 * * *"   # 8:40 sáng giờ VN, sau khi hạn mức miễn phí Cloudflare làm mới (7:00 giờ VN)
+  workflow_dispatch:
+    inputs:
+      tu: {description: "Từ ngày (YYYY-MM-DD), bỏ trống = ngày mai", required: false}
+      den: {description: "Đến ngày (YYYY-MM-DD), bỏ trống = 7 ngày tới", required: false}
+permissions:
+  contents: write
+concurrency:
+  group: ve-anh
+  cancel-in-progress: false
+jobs:
+  ve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - name: Vẽ
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          TU: ${{ inputs.tu }}
+          DEN: ${{ inputs.den }}
+        run: |
+          args=()
+          [[ "$TU" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && args+=(--tu "$TU")
+          [[ "$DEN" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && args+=(--den "$DEN")
+          python marketing/tiktok/ve_anh.py "${args[@]}"
+      - name: Lưu ảnh vào repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marketing/tiktok/assets/days
+          git diff --cached --quiet && { echo "Không có ảnh mới"; exit 0; }
+          git commit -q -m "Ảnh video lịch vẽ trước bằng Cloudflare"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
