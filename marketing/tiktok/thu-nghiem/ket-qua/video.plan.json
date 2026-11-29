@@ -2,67 +2,103 @@
  "scenes": [
   {
    "start": 0.0,
-   "dur": 8.288,
+   "dur": 4.734,
    "voice_at": 0.25,
    "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_00.wav",
-   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/01.jpg",
+   "img": null,
    "imgk": 0,
    "scene": "title"
   },
   {
-   "start": 8.288,
-   "dur": 8.32,
-   "voice_at": 8.538,
+   "start": 4.734,
+   "dur": 3.775,
+   "voice_at": 4.984,
    "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_01.wav",
-   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/02.jpg",
-   "imgk": 1,
+   "img": null,
+   "imgk": 0,
    "scene": "story"
   },
   {
-   "start": 16.608,
-   "dur": 7.787,
-   "voice_at": 16.858,
+   "start": 8.509,
+   "dur": 4.708,
+   "voice_at": 8.759,
    "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_02.wav",
-   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/03.jpg",
-   "imgk": 2,
+   "img": null,
+   "imgk": 0,
    "scene": "story"
   },
   {
-   "start": 24.395,
-   "dur": 5.085,
-   "voice_at": 24.645,
+   "start": 13.217,
+   "dur": 4.866,
+   "voice_at": 13.467,
    "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_03.wav",
-   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/01.jpg",
-   "imgk": 3,
+   "img": null,
+   "imgk": 0,
    "scene": "story"
   },
   {
-   "start": 29.48,
-   "dur": 6.168,
-   "voice_at": 29.73,
+   "start": 18.083,
+   "dur": 4.587,
+   "voice_at": 18.333,
    "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_04.wav",
-   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/02.jpg",
-   "imgk": 4,
+   "img": null,
+   "imgk": 0,
    "scene": "story"
   },
   {
-   "start": 35.648,
-   "dur": 11.0,
-   "voice_at": 35.898,
+   "start": 22.67,
+   "dur": 4.37,
+   "voice_at": 22.92,
    "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_05.wav",
-   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/03.jpg",
-   "imgk": 5,
-   "scene": "sum"
+   "img": null,
+   "imgk": 0,
+   "scene": "story"
   },
   {
-   "start": 46.648,
-   "dur": 4.575,
-   "voice_at": 46.898,
+   "start": 27.04,
+   "dur": 5.774,
+   "voice_at": 27.29,
    "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_06.wav",
-   "img": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/assets/days/2026-11-21/03.jpg",
-   "imgk": 5,
+   "img": null,
+   "imgk": 0,
+   "scene": "hours"
+  },
+  {
+   "start": 32.814,
+   "dur": 3.144,
+   "voice_at": 33.064,
+   "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_07.wav",
+   "img": null,
+   "imgk": 0,
+   "scene": "do"
+  },
+  {
+   "start": 35.958,
+   "dur": 2.5,
+   "voice_at": 36.208,
+   "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_08.wav",
+   "img": null,
+   "imgk": 0,
+   "scene": "avoid"
+  },
+  {
+   "start": 38.458,
+   "dur": 2.6,
+   "voice_at": 38.708,
+   "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_09.wav",
+   "img": null,
+   "imgk": 0,
+   "scene": "xung"
+  },
+  {
+   "start": 41.058,
+   "dur": 6.043,
+   "voice_at": 41.308,
+   "file": "/home/runner/work/linhco-tiktok/linhco-tiktok/marketing/tiktok/out/voice/line_10.wav",
+   "img": null,
+   "imgk": 0,
    "scene": "cta"
   }
  ],
- "total": 51.823
+ "total": 47.701
 }
