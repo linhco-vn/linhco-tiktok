@@ -19,8 +19,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 ACC = os.environ.get("CF_ACCOUNT_ID") or os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
 TOK = os.environ.get("CF_AI_TOKEN") or os.environ.get("CLOUDFLARE_API_TOKEN", "")
 API = f"https://api.cloudflare.com/client/v4/accounts/{ACC}/ai/run/"
-# Ảnh làm tay trên ChatGPT có đến hết 20/12/2026; từ 21/12 mới chuyển sang Cloudflare.
-BAT_DAU_CLOUDFLARE = dt.date(2026, 12, 21)
+# Từ 1/12/2026: ngày nào thiếu ảnh (kể cả ngày đã có ảnh ChatGPT nhưng chưa đủ số cảnh) thì máy vẽ bù phần còn thiếu.
+BAT_DAU_CLOUDFLARE = dt.date(2026, 12, 1)
 LLM = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
 IMG = "@cf/black-forest-labs/flux-1-schnell"
 STYLE = ("realistic photography, Vietnam, natural light, warm and peaceful mood, rich but natural colors, fine detail, "
@@ -161,7 +161,7 @@ def main():
         else:
             tu = dt.date.fromisoformat(a.tu) if a.tu else today + dt.timedelta(days=1)
             den = dt.date.fromisoformat(a.den) if a.den else today + dt.timedelta(days=14)
-        tu = max(tu, BAT_DAU_CLOUDFLARE)  # trước 21/12 dùng ảnh ChatGPT, không vẽ bù
+        tu = max(tu, BAT_DAU_CLOUDFLARE)  # trước mốc này không vẽ bù
         dac_biet = set()
         f = os.path.join(HERE, "special_days.txt")
         if os.path.exists(f):

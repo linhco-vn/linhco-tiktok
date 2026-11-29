@@ -100,7 +100,7 @@ jobs:
           curl -fsSL -o "$FONT_DIR/PlayfairDisplay-VF.ttf" "$base/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
 
       - name: Vẽ ảnh còn thiếu (Cloudflare)
-        # Ngày chưa đủ ảnh (video hằng ngày: assets/days/, video lễ: assets/le/) thì vẽ bù (chỉ từ 21/12/2026). Lỗi gì cũng bỏ qua: video vẫn dựng bằng nền vẽ mã.
+        # Ngày chưa đủ ảnh (video hằng ngày: assets/days/, video lễ: assets/le/) thì vẽ bù phần thiếu (từ 1/12/2026). Lỗi gì cũng bỏ qua: video vẫn dựng bằng nền vẽ mã.
         if: ${{ !inputs.topic }}
         continue-on-error: true
         timeout-minutes: 10
