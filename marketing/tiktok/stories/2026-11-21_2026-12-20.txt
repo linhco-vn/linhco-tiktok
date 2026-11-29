@@ -152,8 +152,8 @@ TIÊU ĐỀ: Ngày đẹp để lên đường
 CẢNH [mở đầu]: Hoàng đạo, trực Kiến, lại không vướng Tam Nương: ngày đẹp để lên đường!
 CẢNH [chuyện]: Kim Đường nghĩa là nhà vàng, một sao hoàng đạo sáng sủa.
 CẢNH [chuyện]: Trực Kiến là chữ đầu tiên trong mười hai trực, nghĩa là dựng lên, khởi đầu.
-CẢNH [hướng]: Hôm nay Hỷ Thần và Tài Thần cùng ở hướng Tây Nam. Ai cần xuất hành, người xưa chọn hướng này.
 CẢNH [chuyện]: Chỉ có việc đào đất, động thổ là lịch dặn để dịp khác.
+CẢNH [hướng]: Hôm nay Hỷ Thần và Tài Thần cùng ở hướng Tây Nam. Ai cần xuất hành, người xưa chọn hướng này.
 CẢNH [giờ tốt]: Giờ đẹp để xuất phát là giờ Thìn, bảy đến chín giờ sáng, hoặc giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Nên xuất hành, khai trương, cưới hỏi, nhậm chức.
 CẢNH [nên tránh]: Tránh động thổ, đào giếng, an táng.
