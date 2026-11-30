@@ -32,6 +32,10 @@ SYS = ("You write prompts for an image generator. Read one Vietnamese narration 
        "Answer with only the English description, 20 to 40 words, no quotes.")
 
 
+class HetHanMuc(Exception):
+    """Cloudflare báo hết hạn mức miễn phí trong ngày: dừng cả lượt, không thử tiếp."""
+
+
 def call(model, body):
     req = urllib.request.Request(API + model, data=json.dumps(body).encode(),
                                  headers={"Authorization": f"Bearer {TOK}", "Content-Type": "application/json"})
@@ -44,6 +48,8 @@ def call(model, body):
             raise RuntimeError(str(d.get("errors"))[:300])
         except urllib.error.HTTPError as e:
             msg = e.read().decode("utf-8", "replace")[:300]
+            if "daily free allocation" in msg or "neurons" in msg:
+                raise HetHanMuc(msg)
             if e.code in (429, 500, 502, 503) and lan < 2:
                 time.sleep(5 * (lan + 1)); continue
             raise RuntimeError(f"HTTP {e.code}: {msg}")
@@ -56,6 +62,8 @@ def mo_ta(cau):
             t = (r.get("response") or "").strip().strip('"')
             if t:
                 return t
+        except HetHanMuc:
+            raise
         except Exception as e:
             print("  LLM lỗi", m, e, flush=True)
     return "peaceful Vietnamese countryside at dawn, rice fields, mist, a small pagoda roof in the distance"
@@ -98,6 +106,8 @@ def mo_ta_ngay(cau, ngay=""):
             if len(arr) >= len(cau):
                 return arr[:len(cau)]
             print("  LLM trả thiếu cảnh", len(arr), "/", len(cau), flush=True)
+        except HetHanMuc:
+            raise
         except Exception as e:
             print("  LLM (cả ngày) lỗi", m, e, flush=True)
     return [mo_ta(c) for c in cau]
@@ -176,7 +186,10 @@ def main():
             viec.append((iso, os.path.join(goc, iso), kb.get(iso) or mo_dau_thuong(iso)))
         # Video ngày lễ: ảnh do người dùng tự làm bằng công cụ khác, máy KHÔNG vẽ.
     lam = 0
+    het = False
     for iso, thu_muc, cau in viec:
+        if het:
+            break
         if not cau:
             print(iso, "không có kịch bản – bỏ qua"); continue
         co = [] if a.thu else sorted(glob.glob(os.path.join(thu_muc, "*.jpg")))
@@ -184,20 +197,26 @@ def main():
             print(iso, f"đã đủ {len(co)} ảnh – bỏ qua"); continue
         os.makedirs(thu_muc, exist_ok=True)
         ghi = []
-        cac_mo_ta = mo_ta_ngay(cau, iso)
+        try:
+            cac_mo_ta = mo_ta_ngay(cau, iso)
+        except HetHanMuc as e:
+            print("HẾT HẠN MỨC CLOUDFLARE – dừng lượt vẽ:", str(e)[:160], flush=True); break
         for k in range(len(co) + 1, len(cau) + 1):  # ảnh tự làm giữ nguyên, chỉ vẽ phần còn thiếu
             c, p = cau[k - 1], cac_mo_ta[k - 1]
             try:
                 ve(p).save(os.path.join(thu_muc, f"{k:02d}.jpg"), quality=86)
+            except HetHanMuc as e:
+                print("HẾT HẠN MỨC CLOUDFLARE – dừng lượt vẽ:", str(e)[:160], flush=True); het = True; break
             except Exception as e:
                 print(f"{iso} {k:02d}: lỗi vẽ {e}", flush=True); break
             ghi.append({"anh": f"{k:02d}.jpg", "loi_doc": c, "mo_ta": p})
             print(f"{iso} {k:02d}: {p}", flush=True)
         # Ghi lại lời đọc + mô tả đã dùng cho từng ảnh vẽ, để rà soát (render chỉ đọc *.jpg nên tệp này không ảnh hưởng video).
-        f_mt = os.path.join(thu_muc, "mo-ta.json")
-        cu = json.load(open(f_mt, encoding="utf-8")) if os.path.exists(f_mt) and not a.thu else []
-        json.dump(cu + ghi, open(f_mt, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
-        lam += 1
+        if ghi:
+            f_mt = os.path.join(thu_muc, "mo-ta.json")
+            cu = json.load(open(f_mt, encoding="utf-8")) if os.path.exists(f_mt) and not a.thu else []
+            json.dump(cu + ghi, open(f_mt, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+            lam += 1
     print("Đã vẽ", lam, "ngày")
 
 
