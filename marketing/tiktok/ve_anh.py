@@ -24,7 +24,7 @@ BAT_DAU_CLOUDFLARE = dt.date(2026, 12, 1)
 LLM = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
 IMG = "@cf/black-forest-labs/flux-1-schnell"
 STYLE = ("realistic photography, Vietnam, natural light, warm and peaceful mood, rich but natural colors, fine detail, "
-         "vertical composition with the main subject in the center, absolutely no text, no letters, no writing, no Chinese characters, no signs, no shop signboards, no watermark, no flags, no weapons, no faces")
+         "vertical composition with the main subject in the center, absolutely no text, no letters, no writing, no Chinese characters, no signs, no shop signboards, no lanterns, no watermark, no flags, no weapons, no faces")
 SYS = ("You write prompts for an image generator. Read one Vietnamese narration line from a daily lunar-calendar video "
        "and describe ONE calm, beautiful photo that fits its mood, set in Vietnam: countryside, rivers, rice fields, pagodas, "
        "temples, traditional houses, lotus, Tet flowers, sky, seasons, everyday village life seen from a distance. "
@@ -77,7 +77,7 @@ SYS_NGAY = ("You plan the photos for one short daily lunar-calendar video set in
     "Vary time of day and framing (close-up object, medium scene, wide landscape). Use symbolic scenery for historical or political "
     "events, never soldiers, flags or weapons. Never include objects that usually carry writing (radios, newspapers, "
     "signboards, banners, books, calligraphy, temple or pagoda gates, shrines with inscriptions, shop fronts, "
-    "market stalls with price boards, menus, street scenes, town or city streets, alleys with shops). Prefer countryside, nature, homes and still-life. People only from behind or far away, no faces. "
+    "market stalls with price boards, menus, street scenes, town or city streets, alleys with shops, lanterns of any kind). Prefer countryside, nature, homes and still-life. People only from behind or far away, no faces. "
     "Describe only what is visible; no abstract words like resistance, unity, symbolizing. "
     "Each description 20-35 English words. "
     "Answer ONLY a JSON array of strings.")
@@ -89,7 +89,7 @@ Y_TUONG = ["a clay teapot on a wooden tray", "an oil lamp on a windowsill", "a c
     "terraced rice fields in the mountains", "a tiled-roof house in morning mist", "a water buffalo grazing at sunset", "fishing nets drying on a beach",
     "a well in a brick courtyard", "a bicycle loaded with flowers", "a basket of ripe fruit", "a stone bridge over a stream",
     "chrysanthemums in a clay pot", "a wood fire in a rural kitchen", "rain on banana leaves", "a misty limestone bay with boats",
-    "a hammock under coconut palms", "steaming sticky rice in a bamboo steamer", "a lone tree on a hill", "paper lanterns hanging under a village house eave",
+    "a hammock under coconut palms", "steaming sticky rice in a bamboo steamer", "a lone tree on a hill", "a bowl of oranges on an old wooden table by a window",
     "ducks crossing a country road", "an incense bundle drying in the sun", "a winding river seen from above", "pine forest on a highland hill",
     "a mother's hands weaving bamboo", "a calm lake at dawn", "red chillies drying on a tray", "a candle flame in the dark"]
 
