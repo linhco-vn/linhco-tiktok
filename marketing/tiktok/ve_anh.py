@@ -77,7 +77,7 @@ SYS_NGAY = ("You plan the photos for one short daily lunar-calendar video set in
     "Vary time of day and framing (close-up object, medium scene, wide landscape). Use symbolic scenery for historical or political "
     "events, never soldiers, flags or weapons. Never include objects that usually carry writing (radios, newspapers, "
     "signboards, banners, books, calligraphy, temple or pagoda gates, shrines with inscriptions, shop fronts, "
-    "market stalls with price boards, menus, street scenes with shops or lantern-lined shopping streets). People only from behind or far away, no faces. "
+    "market stalls with price boards, menus, street scenes, town or city streets, alleys with shops). Prefer countryside, nature, homes and still-life. People only from behind or far away, no faces. "
     "Describe only what is visible; no abstract words like resistance, unity, symbolizing. "
     "Each description 20-35 English words. "
     "Answer ONLY a JSON array of strings.")
@@ -89,7 +89,7 @@ Y_TUONG = ["a clay teapot on a wooden tray", "an oil lamp on a windowsill", "a c
     "terraced rice fields in the mountains", "a tiled-roof house in morning mist", "a water buffalo grazing at sunset", "fishing nets drying on a beach",
     "a well in a brick courtyard", "a bicycle loaded with flowers", "a basket of ripe fruit", "a stone bridge over a stream",
     "chrysanthemums in a clay pot", "a wood fire in a rural kitchen", "rain on banana leaves", "a misty limestone bay with boats",
-    "a hammock under coconut palms", "steaming sticky rice in a bamboo steamer", "a lone tree on a hill", "lanterns along an old street at night",
+    "a hammock under coconut palms", "steaming sticky rice in a bamboo steamer", "a lone tree on a hill", "paper lanterns hanging under a village house eave",
     "ducks crossing a country road", "an incense bundle drying in the sun", "a winding river seen from above", "pine forest on a highland hill",
     "a mother's hands weaving bamboo", "a calm lake at dawn", "red chillies drying on a tray", "a candle flame in the dark"]
 
