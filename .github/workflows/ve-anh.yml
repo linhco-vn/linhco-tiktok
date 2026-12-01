@@ -28,12 +28,16 @@ jobs:
         with: {python-version: "3.12"}
       - run: pip install -q pillow
       - name: Vẽ
+        # Lịch GitHub hay trễ hàng giờ: lượt theo lịch mà chạy sau 14:00 giờ VN thì bỏ qua (sau 14:00 là giờ của Dạ Truyện).
         env:
           CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
           TU: ${{ inputs.tu }}
           DEN: ${{ inputs.den }}
         run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(TZ=Asia/Ho_Chi_Minh date +%H)" -ge 14 ]; then
+            echo "Đã quá 14:00 giờ VN – bỏ qua lượt vẽ theo lịch"; exit 0
+          fi
           args=()
           [[ "$TU" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && args+=(--tu "$TU")
           [[ "$DEN" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && args+=(--den "$DEN")

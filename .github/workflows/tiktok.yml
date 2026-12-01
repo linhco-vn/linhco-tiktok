@@ -110,6 +110,8 @@ jobs:
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
           IN_DATE: ${{ inputs.date }}
         run: |
+          # Sau 14:00 giờ VN (lượt dự phòng trễ) không gọi Cloudflare: video vẫn làm bằng ảnh đã có.
+          if [ "$(TZ=Asia/Ho_Chi_Minh date +%H)" -ge 14 ]; then echo "Đã quá 14:00 giờ VN – không vẽ bù"; exit 0; fi
           if [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then d="$IN_DATE"; else d=$(TZ=Asia/Ho_Chi_Minh date -d tomorrow +%Y-%m-%d); fi
           python marketing/tiktok/ve_anh.py --ngay "$d"
 
