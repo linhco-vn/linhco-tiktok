@@ -4,13 +4,9 @@ run-name: Video ${{ inputs.topic && format('chủ đề {0}', inputs.topic) || i
 
 on:
   # Mọi việc của Linh Cơ xong trước 14:00 giờ VN (sau 14:00 dành cho Dạ Truyện, dùng chung hạn mức Cloudflare).
-  # Chính: tác vụ hẹn giờ của Claude (11:20 giờ VN) bấm chạy workflow này.
-  # Dự phòng: lịch của GitHub 12:15 và 13:15 giờ VN (GitHub hay trễ). Lượt dự phòng tự bỏ qua
-  # nếu hôm nay (giờ VN) đã có lượt "Video ngày mai" thành công, nên không gửi trùng.
+  # Từ 12/2026: gửi theo tuần. Sáng thứ 7, tác vụ hẹn giờ của Claude bấm chạy workflow này 7 lần
+  # (lần lượt, mỗi lần một ngày, ô "date" = thứ 2 → chủ nhật tuần sau). Không còn lịch hằng ngày của GitHub.
   # Có thể bấm Run workflow bằng tay bất cứ lúc nào.
-  schedule:
-    - cron: "15 5 * * *"
-    - cron: "15 6 * * *"
   workflow_dispatch:
     inputs:
       date:
