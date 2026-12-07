@@ -535,7 +535,12 @@ def plan(script, timing):
     for ln, tm in zip(script["lines"], timing["lines"]):
         sc = ln["scene"]
         dur = max(MIN_DUR.get(sc, 2.0 if sc == "story" else 2.4), LEAD + tm["dur"] + GAP)
-        if imgs:
+        if imgs and "imgi" in ln:  # kịch bản chỉ định ảnh cho từng câu (video lịch: phần lịch lên trước, chuyện sau)
+            nxt = ln["imgi"] % len(imgs)
+            if out and nxt != cur:
+                k += 1
+            cur = nxt
+        elif imgs:
             if sc in ("title", "hook") and not out:
                 cur = 0
             elif sc == "story" or (sc in CARD_SCENES and out and out[-1]["line"]["scene"] not in CARD_SCENES):

@@ -30,7 +30,7 @@ def ngay_viet(s):
     return f"{THU[d.weekday()]}, {d.day:02d}/{d.month:02d}/{d.year}"
 
 
-msg["Subject"] = "Linh Cơ – " + (f"video chủ đề {stem.removeprefix('chu-de-')}" if stem.startswith("chu-de")
+msg["Subject"] = os.environ.get("MAIL_PREFIX", "") + "Linh Cơ – " + (f"video chủ đề {stem.removeprefix('chu-de-')}" if stem.startswith("chu-de")
                                  else f"video ngày lễ {ngay_viet(stem.removeprefix('le-'))}" if stem.startswith("le-")
                                  else f"video lịch {ngay_viet(stem)}")
 msg["From"] = user

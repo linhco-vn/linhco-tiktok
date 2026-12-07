@@ -1,6 +1,6 @@
 name: Video TikTok hằng ngày
 # Tên lượt chạy ghi rõ video gì, để bước kiểm tra nhận ra video "ngày mai" đã làm hôm nay chưa.
-run-name: Video ${{ inputs.topic && format('chủ đề {0}', inputs.topic) || inputs.date || 'ngày mai' }}
+run-name: Video ${{ inputs.topic && format('chủ đề {0}', inputs.topic) || inputs.mau && format('mẫu {0}', inputs.date) || inputs.date || 'ngày mai' }}
 
 on:
   # Từ 12/2026: gửi theo tuần. Sáng thứ 7, tác vụ hẹn giờ của Claude bấm chạy workflow này 7 lần
@@ -14,6 +14,10 @@ on:
       topic:
         description: "Video chủ đề: số video (vd 01). Có số này thì bỏ qua ô ngày"
         required: false
+      mau:
+        description: "Video mẫu để xem thử (thư ghi [MẪU], không tính là đã gửi ngày đó)"
+        type: boolean
+        default: false
       voice:
         description: "Giọng VieNeu (Mai Anh, Ngọc Huyền, Đoan Trang, Trúc Ly, Ngọc Linh)"
         required: false
@@ -143,6 +147,7 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           LE_OUTCOME: ${{ steps.le.outcome }}
+          MAIL_PREFIX: ${{ inputs.mau && '[MẪU] ' || '' }}
         run: |
           if [ -z "$GMAIL_USER" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
             # Báo lỗi (không báo thành công): video không đến được tay bạn, và lượt dự phòng cần chạy lại.

@@ -133,9 +133,90 @@ def build(d: dict, le=False) -> dict:
         hours = [h["chi"] for h in d["goodHours"]]
         do = [x.strip() for x in d["shouldDo"].split(",") if x.strip()]
         avoid = [x.strip() for x in d["shouldAvoid"].split(",") if x.strip()]
-        return {"day": d, "lines": lines, "images": images_for(d["iso"], le), "title": title,
+        imgs = images_for(d["iso"], le)
+        if not le:
+            lines = lich_truoc(d, title, lines, len(imgs), do, avoid)
+        return {"day": d, "lines": lines, "images": imgs, "title": title,
                 "caption": caption(d, title + ("" if title[-1:] in ".!?…" else ".") + " " + scenes[0][1], hours, do, avoid)}
     return build_template(d)
+
+
+# Lời lịch (khai trương, an táng…) nói lại cho gần với việc thường ngày. Chỉ diễn đạt lại, không thêm ý mới;
+# từ nào không có ở đây thì giữ nguyên.
+DE_HIEU = [
+    (("khai trương",), "bắt đầu việc mới"),
+    (("nhậm chức", "tuyển người"), "nhận việc mới"),
+    (("cưới hỏi",), "việc hỷ"),
+    (("ký kết", "giao dịch", "mua bán", "nhập hàng"), "mua bán, ký kết"),
+    (("xuất hành", "đi xa"), "đi xa"),
+    (("xây dựng", "sửa nhà", "sửa sang", "động thổ", "sửa tường"), "sửa sang nhà cửa"),
+    (("an táng",), "việc tang"),
+    (("kiện tụng", "tranh chấp"), "tranh chấp, kiện tụng"),
+    (("chữa bệnh",), "khám chữa bệnh"),
+    (("dọn dẹp", "dọn bỏ"), "dọn dẹp nhà cửa"),
+    (("cầu an", "cúng", "làm việc thiện"), "lễ bái, làm việc thiện"),
+    (("nhập học",), "học hành"),
+    (("việc mạo hiểm", "leo cao", "sông nước"), "việc mạo hiểm"),
+]
+
+
+def de_hieu(items, n):
+    out = []
+    for it in items:
+        low = it.lower()
+        if low.startswith(("việc trọng đại", "hợp với việc thường ngày")):
+            continue  # câu chung, không hợp để gộp vào danh sách
+        txt = next((v for keys, v in DE_HIEU if any(k in low for k in keys)), lower_first(it))
+        if txt == "nhận việc mới" and "bắt đầu việc mới" in out or txt == "bắt đầu việc mới" and "nhận việc mới" in out:
+            continue  # cùng một ý, không nói hai lần
+        if txt not in out:
+            out.append(txt)
+    return out[:n]
+
+
+def cau_mo(d, do, avoid):
+    """Câu mở đầu: thứ, ngày, tốt hay xấu, hôm nay hợp gì, tránh gì (lấy từ dữ liệu lịch)."""
+    s = d["solar"]
+    cau = f"{d['weekday']}, {s['day']}/{s['month']}. "
+    cau += "Ngày hoàng đạo, ngày tốt." if d["hoangDao"] else "Ngày hắc đạo, việc lớn nên thận trọng."
+    if d.get("tamNuong"):
+        cau += " Trùng ngày Tam Nương, việc lớn nên cân nhắc."
+    hop, tranh = de_hieu(do, 2), de_hieu(avoid, 2)
+    if hop:
+        cau += f" Hôm nay hợp {join_vi(hop)}."
+    if tranh:
+        cau += f" Nên tránh {join_vi(tranh)}."
+    for it in do + avoid:  # câu chung của lịch thì đọc nguyên văn
+        if it.lower().startswith(("việc trọng đại", "hợp với việc thường ngày")):
+            cau += f" {it[:1].upper() + it[1:]}."
+    return cau
+
+
+def lich_truoc(d, title, lines, n_img, do, avoid):
+    """Video lịch hằng ngày: phần thực dụng lên trước, chuyện kể sau.
+    Thứ tự: câu mở (ngày, tốt/xấu, hợp gì, tránh gì) → nên làm → nên tránh → giờ tốt → tuổi xung → hướng → chuyện → kết.
+    Ảnh giữ đúng nội dung đã vẽ: ảnh 1 (mở đầu) cho câu mở và câu mở đầu cũ, ảnh cuối (phần lịch) cho các thẻ lịch và câu kết,
+    ảnh 2.. cho từng câu chuyện."""
+    the = {k: [] for k in ("do", "avoid", "hours", "xung", "dir")}
+    chuyen, ket = [], []
+    for ln in lines:
+        sc = ln["scene"]
+        if sc == "title":  # câu mở đầu cũ thành câu chuyện đầu tiên
+            chuyen.append({"scene": "story", "sub": ln["sub"], "tts": ln["tts"], "imgi": 0})
+        elif sc == "story":
+            chuyen.append(dict(ln, imgi=len([c for c in chuyen if c["imgi"]]) + 1))
+        elif sc in the:
+            the[sc].append(ln)
+        else:
+            ket.append(ln)
+    last = max(n_img - 1, 0)
+    mo = cau_mo(d, do, avoid)
+    out = [{"scene": "title", "title": title, "sub": mo, "tts": say(mo), "imgi": 0}]
+    for k in ("do", "avoid", "hours", "xung", "dir"):
+        out += [dict(ln, imgi=last) for ln in the[k]]
+    out += chuyen
+    out += [dict(ln, imgi=last) for ln in ket]
+    return out
 
 
 def build_template(d: dict) -> dict:
