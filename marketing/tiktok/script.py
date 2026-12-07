@@ -136,8 +136,14 @@ def build(d: dict, le=False) -> dict:
         imgs = images_for(d["iso"], le)
         if not le:
             lines = lich_truoc(d, title, lines, len(imgs), do, avoid)
+        if le:
+            hook = title + ("" if title[-1:] in ".!?…" else ".") + " " + scenes[0][1]
+        else:  # dòng đầu mô tả khớp cách người xem gõ tìm: "hôm nay ngày ... nên làm gì"
+            s = d["solar"]
+            hook = (f"Lịch âm hôm nay {d['weekday']} {s['day']}/{s['month']}/{s['year']}: nên làm gì, kiêng gì? "
+                    + title + ("" if title[-1:] in ".!?…" else "."))
         return {"day": d, "lines": lines, "images": imgs, "title": title,
-                "caption": caption(d, title + ("" if title[-1:] in ".!?…" else ".") + " " + scenes[0][1], hours, do, avoid)}
+                "caption": caption(d, hook, hours, do, avoid)}
     return build_template(d)
 
 
@@ -211,11 +217,15 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
             ket.append(ln)
     last = max(n_img - 1, 0)
     mo = cau_mo(d, do, avoid)
-    out = [{"scene": "title", "title": title, "sub": mo, "tts": say(mo), "imgi": 0}]
+    # Chữ lớn khung đầu (TikTok hay lấy làm ảnh bìa): đúng câu người xem hay gõ tìm. Ngày đã có trên nhãn bên dưới.
+    out = [{"scene": "title", "title": "Hôm nay nên làm gì, kiêng gì?", "sub": mo, "tts": say(mo), "imgi": 0}]
     for k in ("do", "avoid", "hours", "xung", "dir"):
         out += [dict(ln, imgi=last) for ln in the[k]]
     out += chuyen
     out += [dict(ln, imgi=last) for ln in ket]
+    # Hẹn người xem quay lại: kênh gần như toàn người xem mới, chưa có người xem thường xuyên.
+    hen = "Sáng nào Linh Cơ cũng có lịch hôm nay. Theo dõi kênh để xem mỗi ngày nhé!"
+    out.append({"scene": "cta", "sub": hen, "tts": say(hen), "imgi": last})
     return out
 
 
@@ -286,7 +296,7 @@ def caption(d, hook, hours, do, avoid):
         "👉 Xem lịch âm mỗi ngày tại linhco.vn",
         "Nội dung tham khảo theo quan niệm dân gian.",
         "",
-        "#lichamhomnay #lichvannien #ngaytot #giohoangdao #xemngaytot #tamlinh #linhco",
+        "#lichamhomnay #homnaynenlamgi #lichvannien #ngaytot #giohoangdao #xemngaytot #tamlinh #linhco",
     ]).replace("\n\n\n", "\n\n")
 
 

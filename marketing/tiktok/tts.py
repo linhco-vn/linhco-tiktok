@@ -14,6 +14,8 @@ import numpy as np
 
 VOICE = os.environ.get("TTS_VOICE", "Mai Anh")  # Nữ · giọng Bắc · phong cách tin tức
 SR = 48_000
+# Đọc chậm lại một chút cho người xem lớn tuổi (hơn nửa người xem YouTube từ 45 tuổi). 1.0 = tốc độ gốc.
+TEMPO = float(os.environ.get("TTS_TEMPO", "0.93"))
 
 
 def write_wav(path, audio, sr):
@@ -21,6 +23,24 @@ def write_wav(path, audio, sr):
     with wave.open(path, "wb") as w:
         w.setnchannels(1); w.setsampwidth(2); w.setframerate(sr)
         w.writeframes((a * 32767).astype("<i2").tobytes())
+
+
+def cham_lai(path):
+    """Giãn giọng đọc bằng ffmpeg atempo (giữ cao độ). Lỗi thì giữ nguyên tốc độ gốc."""
+    if abs(TEMPO - 1.0) < 0.005:
+        return
+    import subprocess
+    tmp = path + ".tmp.wav"
+    try:
+        subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", path, "-filter:a", f"atempo={TEMPO}", tmp], check=True)
+        os.replace(tmp, path)
+    except Exception as e:
+        print("Không giãn được giọng đọc:", e, file=sys.stderr)
+
+
+def do_dai(path):
+    with wave.open(path, "rb") as w:
+        return w.getnframes() / w.getframerate()
 
 
 def trim(audio, sr, thresh=0.012):
@@ -55,7 +75,9 @@ def main():
             sr = tts.sample_rate
             audio = trim(audio, sr)
         write_wav(path, audio, sr)
-        timing.append({"file": path, "dur": round(len(audio) / sr, 3)})
+        if not silent:
+            cham_lai(path)
+        timing.append({"file": path, "dur": round(do_dai(path), 3)})
         print(f"[{i}] {timing[-1]['dur']:.2f}s  {ln['tts']}", file=sys.stderr)
     json.dump({"voice": None if silent else VOICE, "lines": timing}, open(os.path.join(out, "timing.json"), "w"), indent=1)
 

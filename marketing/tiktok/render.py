@@ -512,10 +512,10 @@ def chunks(text, maxw=17):
 
 @lru_cache(maxsize=64)
 def subtitle_img(text, big=False):
-    f = font("bold", 54 if big else 46)
+    f = font("bold", 60 if big else 54)  # chữ to cho người xem lớn tuổi
     tmp = ImageDraw.Draw(Image.new("RGB", (1, 1)))
     lines = balanced(tmp, text, f, 880)
-    lh = 72 if big else 62
+    lh = 80 if big else 70
     w = int(max(tw(tmp, l, f) for l in lines)) + 70
     h = lh * len(lines) + 40
     lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -577,7 +577,7 @@ def frame(script, scenes, t):
             if kind == "hook":
                 continue
             story = kind in ("story", "title")
-            parts = chunks(sc["line"]["sub"]) if story else chunks(sc["line"]["sub"], 11)
+            parts = chunks(sc["line"]["sub"], 14) if story else chunks(sc["line"]["sub"], 9)
             # đoạn phụ đề chạy theo tỉ lệ số ký tự trên thời lượng giọng
             vd = max(0.5, sc["dur"] - LEAD - GAP)
             tot = sum(len(p) for p in parts)
