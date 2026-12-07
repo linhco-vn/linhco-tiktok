@@ -3,7 +3,6 @@ name: Video TikTok hằng ngày
 run-name: Video ${{ inputs.topic && format('chủ đề {0}', inputs.topic) || inputs.date || 'ngày mai' }}
 
 on:
-  # Mọi việc của Linh Cơ xong trước 14:00 giờ VN (sau 14:00 dành cho Dạ Truyện, dùng chung hạn mức Cloudflare).
   # Từ 12/2026: gửi theo tuần. Sáng thứ 7, tác vụ hẹn giờ của Claude bấm chạy workflow này 7 lần
   # (lần lượt, mỗi lần một ngày, ô "date" = thứ 2 → chủ nhật tuần sau). Không còn lịch hằng ngày của GitHub.
   # Có thể bấm Run workflow bằng tay bất cứ lúc nào.
@@ -106,8 +105,6 @@ jobs:
           CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
           IN_DATE: ${{ inputs.date }}
         run: |
-          # Sau 14:00 giờ VN (lượt dự phòng trễ) không gọi Cloudflare: video vẫn làm bằng ảnh đã có.
-          if [ "$(TZ=Asia/Ho_Chi_Minh date +%H)" -ge 14 ]; then echo "Đã quá 14:00 giờ VN – không vẽ bù"; exit 0; fi
           if [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]]; then d="$IN_DATE"; else d=$(TZ=Asia/Ho_Chi_Minh date -d tomorrow +%Y-%m-%d); fi
           python marketing/tiktok/ve_anh.py --ngay "$d"
 
