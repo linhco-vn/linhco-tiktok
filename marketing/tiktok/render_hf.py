@@ -246,6 +246,22 @@ PROJ = "."
 PETAL = "M0,-60 C38,-92 40,-158 0,-194 C-40,-158 -38,-92 0,-60 Z"
 
 
+def tem_src(k):
+    """Chép tem đồng con giáp `k` (đã cắt vuông quanh tem) vào dự án, trả đường dẫn tương đối; không có tem thì trả None."""
+    src = os.path.join(HERE, "assets", "con-giap", "dong", f"dong-{k}.png")
+    if not os.path.exists(src):
+        return None
+    dst = os.path.join(PROJ, "cg", f"{k}.jpg")
+    if not os.path.exists(dst):
+        from PIL import Image as _I
+        os.makedirs(os.path.dirname(dst), exist_ok=True)
+        im = _I.open(src).convert("RGB")
+        bb = im.convert("L").point(lambda v: 255 if v > 70 else 0).getbbox() or (0, 0, im.width, im.height)
+        cx, cy, r = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, max(bb[2] - bb[0], bb[3] - bb[1]) / 2 * 0.97
+        im.crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r))).resize((400, 400), _I.LANCZOS).save(dst, quality=88)
+    return f"cg/{k}.jpg"
+
+
 def hours_moi(p, d, dur, fx):
     """Giờ hoàng đạo: la bàn đồng, 12 cánh sen; cánh giờ tốt nở vàng. Giờ cụ thể ghi ở hàng thẻ bên dưới, không đè lên vòng."""
     import math
@@ -272,20 +288,12 @@ def hours_moi(p, d, dur, fx):
     cg_dir = os.path.join(HERE, "assets", "con-giap", "dong")
     tem = all(os.path.exists(os.path.join(cg_dir, f"dong-{k}.png")) for k in CG_KEYS)
     if tem:  # 12 tem đồng con giáp xếp quanh vòng; giờ tốt thì tem sáng và to lên
-        os.makedirs(os.path.join(PROJ, "cg"), exist_ok=True)
-        from PIL import Image as _I
-        RM, TS = 228, 104
+        RM, TS = 234, 114
         defs = defs.replace("</defs>", f'<clipPath id="tc"><circle cx="0" cy="0" r="{TS / 2}"/></clipPath>'
                             '<filter id="dimf"><feColorMatrix type="saturate" values="0.15"/></filter></defs>')
         g += f'<circle cx="{C}" cy="{C}" r="{RM + TS / 2 + 8}" fill="none" stroke="#c9a24f" stroke-width="1.2" stroke-dasharray="2 7"/>'
         for i, k in enumerate(CG_KEYS):
-            dst = os.path.join(PROJ, "cg", f"{k}.jpg")
-            if not os.path.exists(dst):
-                im = _I.open(os.path.join(cg_dir, f"dong-{k}.png")).convert("RGB")
-                # tìm đúng khung tem (phần sáng trên nền tối) rồi cắt vuông quanh tâm tem
-                bb = im.convert("L").point(lambda v: 255 if v > 70 else 0).getbbox() or (0, 0, im.width, im.height)
-                cx, cy, r = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, max(bb[2] - bb[0], bb[3] - bb[1]) / 2 * 0.97
-                im.crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r))).resize((220, 220), _I.LANCZOS).save(dst, quality=88)
+            tem_src(k)
             a = math.radians(i * 30)
             x, y = C + math.sin(a) * RM, C - math.cos(a) * RM
             img = f'<image href="cg/{k}.jpg" x="{-TS / 2}" y="{-TS / 2}" width="{TS}" height="{TS}" clip-path="url(#tc)"/>'
@@ -295,9 +303,9 @@ def hours_moi(p, d, dur, fx):
                 petals += (f'<g id="{p}pg{i}" opacity="0"><circle r="{TS / 2 + 4}" fill="#f7c45e" filter="url(#glow)"/>{img}'
                            f'<circle r="{TS / 2}" fill="none" stroke="#f6dd95" stroke-width="4"/></g>')
             petals += '</g>'
-            lx, ly = C + math.sin(a) * 140, C - math.cos(a) * 140
+            lx, ly = C + math.sin(a) * 124, C - math.cos(a) * 124
             labels += (f'<text id="{p}lb{i}" x="{lx:.1f}" y="{ly:.1f}" text-anchor="middle" dominant-baseline="central" font-family="Playfair Display" '
-                       f'font-weight="700" font-size="30" fill="#9a8a76">{R.CHI12[i]}</text>')
+                       f'font-weight="700" font-size="28" fill="#9a8a76">{R.CHI12[i]}</text>')
     else:
       for i in range(12):
         rot = f'translate({C} {C}) rotate({i * 30})'
@@ -316,7 +324,7 @@ def hours_moi(p, d, dur, fx):
               f'<g id="{p}moon" opacity="0"><circle cx="{C}" cy="{C}" r="50" fill="#2d3550" stroke="#c9a24f" stroke-width="3"/>'
               f'<circle cx="{C - 4}" cy="{C}" r="36" fill="#f6e7b4"/><circle cx="{C + 12}" cy="{C - 9}" r="31" fill="#2d3550"/>'
               f'<circle cx="{C - 22}" cy="{C + 6}" r="4" fill="#e6d49a"/></g>')
-    NL = 100 if tem else 176
+    NL = 86 if tem else 176
     needle = (f'<g id="{p}hand"><path d="M{C - 6} {C - 58} L{C} {C - NL} L{C + 6} {C - 58} Z" fill="#7e1d1d" stroke="#e8c46a" stroke-width="2"/>'
               f'<circle cx="{C}" cy="{C - NL - 6}" r="9" fill="#e8c46a" stroke="#7e1d1d" stroke-width="3"/></g>')
     DS, DT = 540, 136  # cỡ và vị trí la bàn trong khung
@@ -475,17 +483,30 @@ def scene_html(i, sc, d):
     elif kind == "xung":
         chi = d["dayCanChi"].split()[-1]
         x = R.CHI12[(R.CHI12.index(chi) + 6) % 12]
-        inner = ('<div class="serif ctitle" style="font-size:56px;margin-top:44px">Tuổi xung hôm nay</div>'
-                 f'<div style="margin:30px auto 0;width:300px;height:300px;border-radius:50%;background:#fbe9e7;border:6px solid #b71c1c;'
-                 f'display:flex;align-items:center;justify-content:center"><span class="serif" style="font-size:120px;color:#b71c1c">{E(x)}</span></div>'
-                 f'<div style="text-align:center;font-size:38px;color:#6e625a;margin-top:30px">Ngày {E(d["dayCanChi"])}</div>')
+        tem = tem_src(CG_KEYS[R.CHI12.index(x)]) if MOI else None
+        if tem:  # tem đồng con giáp bị xung trong vòng đỏ
+            inner = ('<div class="serif ctitle" style="font-size:56px;margin-top:44px;line-height:76px">Tuổi xung hôm nay</div>'
+                     f'<div style="margin:24px auto 0;width:300px;height:300px;border-radius:50%;border:6px solid #b71c1c;padding:8px;background:#2a1a12">'
+                     f'<img id="{p}tem" src="{tem}" style="width:100%;height:100%;border-radius:50%;display:block"></div>'
+                     f'<div class="serif" style="text-align:center;font-size:72px;line-height:90px;color:#b71c1c;margin-top:14px">Tuổi {E(x)}</div>'
+                     f'<div style="text-align:center;font-size:38px;line-height:50px;color:#6e625a;margin-top:6px">Ngày {E(d["dayCanChi"])}</div>')
+            ch = 44 + 76 + 24 + 300 + 14 + 90 + 6 + 50 + 44
+        else:
+            inner = ('<div class="serif ctitle" style="font-size:56px;margin-top:44px">Tuổi xung hôm nay</div>'
+                     f'<div style="margin:30px auto 0;width:300px;height:300px;border-radius:50%;background:#fbe9e7;border:6px solid #b71c1c;'
+                     f'display:flex;align-items:center;justify-content:center"><span class="serif" style="font-size:120px;color:#b71c1c">{E(x)}</span></div>'
+                     f'<div style="text-align:center;font-size:38px;color:#6e625a;margin-top:30px">Ngày {E(d["dayCanChi"])}</div>')
+            ch = 560
         rings = ""
         if MOI:  # vòng sóng nằm sau chữ, chỉ lan trong khoảng trống quanh ô tròn
             for k in range(3):
-                rings += (f'<div class="ring" id="{p}rg{k}" style="position:absolute;left:260px;top:149px;width:300px;height:300px;'
+                rings += (f'<div class="ring" id="{p}rg{k}" style="position:absolute;left:260px;top:{144 if tem else 149}px;width:300px;height:300px;'
                           f'border-radius:50%;border:6px solid #b71c1c;opacity:0"></div>')
-                fx.append((f"#{p}rg{k}", {"scale": 1, "opacity": 0.7}, {"scale": 1.28, "opacity": 0, "ease": "power1.out"}, 0.5 + k * 0.7, 1.0))
-        out = card(CX, 800, 820, 560, rings + f'<div style="position:relative;z-index:1">{inner}</div>', warm=True, cid=f"{p}c")
+                fx.append((f"#{p}rg{k}", {"scale": 1, "opacity": 0.7}, {"scale": 1.16 if tem else 1.28, "opacity": 0, "ease": "power1.out"}, 0.5 + k * 0.7, 1.0))
+        body_ = rings + f'<div style="position:relative;z-index:1">{inner}</div>'
+        out = art_frame(f"{p}c", CX, 800, 820, ch, body_) if tem else card(CX, 800, 820, ch, body_, warm=True, cid=f"{p}c")
+        if tem:
+            fx.append((f"#{p}tem", {"scale": 0.6, "rotation": -40, "opacity": 0}, {"scale": 1, "rotation": 0, "opacity": 1, "ease": "back.out(1.8)"}, 0.25, 0.6))
         pop(f"#{p}c", 0, 0.85)
     elif kind == "cta":
         inner = ('<div style="text-align:center;margin-top:60px"><img src="favicon.png" style="width:170px;height:170px"></div>'
