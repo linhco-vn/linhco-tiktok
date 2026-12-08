@@ -247,19 +247,15 @@ PETAL = "M0,-60 C38,-92 40,-158 0,-194 C-40,-158 -38,-92 0,-60 Z"
 
 
 def tem_src(k):
-    """Chép tem đồng con giáp `k` (đã cắt vuông quanh tem) vào dự án, trả đường dẫn tương đối; không có tem thì trả None."""
-    src = os.path.join(HERE, "assets", "con-giap", "dong", f"dong-{k}.png")
+    """Tem đồng con giáp `k` đã cắt tròn đúng tâm (assets/con-giap/tem/<k>.png); chép vào dự án. Không có thì trả None."""
+    src = os.path.join(HERE, "assets", "con-giap", "tem", f"{k}.png")
     if not os.path.exists(src):
         return None
-    dst = os.path.join(PROJ, "cg", f"{k}.jpg")
+    dst = os.path.join(PROJ, "cg", f"{k}.png")
     if not os.path.exists(dst):
-        from PIL import Image as _I
         os.makedirs(os.path.dirname(dst), exist_ok=True)
-        im = _I.open(src).convert("RGB")
-        bb = im.convert("L").point(lambda v: 255 if v > 70 else 0).getbbox() or (0, 0, im.width, im.height)
-        cx, cy, r = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, max(bb[2] - bb[0], bb[3] - bb[1]) / 2 * 0.97
-        im.crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r))).resize((400, 400), _I.LANCZOS).save(dst, quality=88)
-    return f"cg/{k}.jpg"
+        shutil.copy(src, dst)
+    return f"cg/{k}.png"
 
 
 def hours_moi(p, d, dur, fx):
@@ -285,8 +281,7 @@ def hours_moi(p, d, dur, fx):
         a = math.radians(i * 30 + 15)
         g += f'<circle cx="{C + math.sin(a) * RR:.1f}" cy="{C - math.cos(a) * RR:.1f}" r="5" fill="#7a4e17"/>'
     petals, labels = "", ""
-    cg_dir = os.path.join(HERE, "assets", "con-giap", "dong")
-    tem = all(os.path.exists(os.path.join(cg_dir, f"dong-{k}.png")) for k in CG_KEYS)
+    tem = all(os.path.exists(os.path.join(HERE, "assets", "con-giap", "tem", f"{k}.png")) for k in CG_KEYS)
     if tem:  # 12 tem đồng con giáp xếp quanh vòng; giờ tốt thì tem sáng và to lên
         RM, TS = 234, 114
         defs = defs.replace("</defs>", f'<clipPath id="tc"><circle cx="0" cy="0" r="{TS / 2}"/></clipPath>'
@@ -296,7 +291,7 @@ def hours_moi(p, d, dur, fx):
             tem_src(k)
             a = math.radians(i * 30)
             x, y = C + math.sin(a) * RM, C - math.cos(a) * RM
-            img = f'<image href="cg/{k}.jpg" x="{-TS / 2}" y="{-TS / 2}" width="{TS}" height="{TS}" clip-path="url(#tc)"/>'
+            img = f'<image href="cg/{k}.png" x="{-TS / 2}" y="{-TS / 2}" width="{TS}" height="{TS}" clip-path="url(#tc)"/>'
             petals += (f'<g transform="translate({x:.1f} {y:.1f})"><g id="{p}tm{i}" opacity=".55" filter="url(#dimf)">{img}'
                        f'<circle r="{TS / 2}" fill="none" stroke="#8a5a1c" stroke-width="3"/></g>')
             if i in goodi:
