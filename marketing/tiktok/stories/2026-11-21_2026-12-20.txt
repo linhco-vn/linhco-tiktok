@@ -1,4 +1,4 @@
-# Câu chuyện video lịch hằng ngày, 21/11 – 20/12/2026 (23/11, 18/12, 19/12 có video lễ riêng trong dac-biet-2026.txt).
+# Câu chuyện video lịch hằng ngày, 21/11 – 20/12/2026 (ngày lễ có thêm video lễ riêng trong dac-biet-2026.txt; hai video độc lập).
 # Định dạng: "### NGÀY: YYYY-MM-DD", "TIÊU ĐỀ: …", rồi mỗi dòng "CẢNH [nhãn]: lời đọc".
 # Nhãn: mở đầu, chuyện, giờ tốt, nên làm, nên tránh, tuổi xung, hướng, kết.
 # Số liệu lịch trên thẻ lấy tự động từ dữ liệu linhco.vn; lời đọc ở đây đã đối chiếu.
@@ -353,4 +353,4 @@ CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sá
 CẢNH [nên làm]: Nên cưới hỏi, ký kết, nhập học, mua bán.
 CẢNH [nên tránh]: Tránh kiện tụng, xuất hành xa.
 CẢNH [tuổi xung]: Ngày Mậu Thìn xung tuổi Tuất.
-CẢNH [kết]: Còn hai ngày nữa là Đông Chí và ngày thành lập Quân đội. Theo dõi kênh để không bỏ lỡ nhé!
+CẢNH [kết]: Còn hai ngày nữa là Đông Chí, đêm dài nhất năm. Theo dõi kênh để không bỏ lỡ nhé!

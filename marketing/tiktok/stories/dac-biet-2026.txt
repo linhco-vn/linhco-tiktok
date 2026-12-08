@@ -1,5 +1,6 @@
 # Kịch bản VIDEO NGÀY LỄ (video thứ hai, làm thêm bên cạnh video lịch hằng ngày, không thay thế).
-# Ảnh của video lễ để ở assets/le/<ngày>/. Video dài hơn, kể sự kiện là chính.
+# Ảnh của video lễ để ở assets/le/<ngày>/. Video dài hơn, CHỈ kể sự kiện: không có phần lịch (giờ tốt, nên làm, tuổi xung…),
+# vì ngày lễ vẫn có video lịch hằng ngày riêng. Hai video độc lập, không nhắc nhau.
 
 ### NGÀY: 2026-11-23
 TIÊU ĐỀ: Một ngày, ba lễ hội
@@ -29,11 +30,6 @@ CẢNH [chuyện]: Suốt 12 ngày đêm, từ 18 đến 29/12, quân và dân H
 CẢNH [chuyện]: Chiến thắng ấy đi vào lịch sử với tên gọi Hà Nội, Điện Biên Phủ trên không.
 CẢNH [chuyện]: Chưa đầy một tháng sau, ngày 27/1/1973, Hiệp định Paris được ký kết.
 CẢNH [chuyện]: Cũng ngày 18/12, nhưng năm 1985, nhà thơ Xuân Diệu, ông hoàng thơ tình, qua đời.
-CẢNH [chuyện]: Về lịch, hôm nay là ngày Bính Dần, mùng mười tháng Một âm lịch, trực Mãn.
-CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Tỵ, chín đến mười một giờ trưa.
-CẢNH [nên làm]: Nên cầu tài, cúng tế, mở kho, nhập hàng.
-CẢNH [nên tránh]: Tránh kiện tụng, nhậm chức, chữa bệnh.
-CẢNH [tuổi xung]: Ngày Bính Dần xung tuổi Thân.
 CẢNH [kết]: Lưu video này để nhớ 12 ngày đêm tháng 12 năm ấy. Cảm ơn bạn đã xem. Lịch âm mỗi ngày có tại linhco.vn.
 
 ### NGÀY: 2026-12-19
@@ -48,11 +44,6 @@ CẢNH [chuyện]: Những bà mẹ, những người chị nấu cơm, gói cơ
 CẢNH [chuyện]: Nhiều gia đình rời phố đi tản cư, mang theo niềm tin ngày trở về.
 CẢNH [chuyện]: 60 ngày đêm, Hà Nội giam chân đối phương, để cả nước có thời gian bước vào cuộc kháng chiến lâu dài.
 CẢNH [chuyện]: Đêm 17/2/1947, Trung đoàn Thủ đô lặng lẽ vượt sông Hồng qua chân cầu Long Biên, rút ra an toàn.
-CẢNH [chuyện]: Hôm nay là ngày Đinh Mão, Ngọc Đường hoàng đạo, trực Bình. Một ngày bình yên để nhớ về những ngày không bình yên.
-CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
-CẢNH [nên làm]: Hợp với việc thường ngày, giao dịch nhỏ, sửa sang.
-CẢNH [nên tránh]: Việc trọng đại nên chọn ngày khác.
-CẢNH [tuổi xung]: Ngày Đinh Mão xung tuổi Dậu.
 CẢNH [kết]: 80 năm, xin cùng tri ân những thế hệ đã ngã xuống vì độc lập. Lưu lại video này để nhớ ngày 19/12. Lịch âm mỗi ngày có tại linhco.vn.
 
 ### NGÀY: 2026-12-22
@@ -72,8 +63,4 @@ CẢNH [chuyện]: Ngoài khơi xa, ở Trường Sa, người lính hải quân
 CẢNH [chuyện]: Khi bão lũ về, bộ đội lại có mặt, lội nước cứu dân.
 CẢNH [chuyện]: Những người lính năm xưa giờ tóc đã bạc, vẫn kể cho lớp trẻ nghe chuyện ngày ấy.
 CẢNH [chuyện]: Và có những người đã nằm lại mãi mãi, để chúng ta có ngày hôm nay.
-CẢNH [giờ tốt]: Về lịch, hôm nay là ngày Canh Ngọ, mười bốn tháng Một âm lịch. Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
-CẢNH [nên làm]: Nên phá dỡ nhà cũ, dọn bỏ đồ hỏng.
-CẢNH [nên tránh]: Tránh cưới hỏi, khai trương, ký kết, việc lớn.
-CẢNH [tuổi xung]: Ngày Canh Ngọ xung tuổi Tý.
-CẢNH [kết]: Hôm nay cũng là Ngày hội Quốc phòng toàn dân và tiết Đông Chí. Gửi lời chúc tới những người lính bạn biết trong phần bình luận nhé!
+CẢNH [kết]: Ngày 22/12 cũng là Ngày hội Quốc phòng toàn dân. Gửi lời chúc tới những người lính bạn biết trong phần bình luận nhé!

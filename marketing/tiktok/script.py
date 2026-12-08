@@ -138,6 +138,11 @@ def build(d: dict, le=False) -> dict:
             lines = lich_truoc(d, title, lines, len(imgs), do, avoid)
         if le:
             hook = title + ("" if title[-1:] in ".!?…" else ".") + " " + scenes[0][1]
+            s = d["solar"]
+            cap = "\n".join([f"{hook} 🙏", "", f"📅 {d['weekday']} {s['day']}/{s['month']}/{s['year']}",
+                              "👉 Lịch âm mỗi ngày tại linhco.vn", "",
+                              "#ngayle #lichsuvietnam #vanhoaviet #tuhaoVietNam #linhco"])
+            return {"day": d, "lines": lines, "images": imgs, "title": title, "caption": cap}
         else:  # dòng đầu mô tả khớp cách người xem gõ tìm: "hôm nay ngày ... nên làm gì"
             s = d["solar"]
             hook = (f"Lịch âm hôm nay {d['weekday']} {s['day']}/{s['month']}/{s['year']}: nên làm gì, kiêng gì? "
@@ -340,6 +345,16 @@ def youtube(res):
     """Tiêu đề, mô tả, thẻ riêng cho YouTube Shorts (người xem YouTube hay TÌM theo ngày)."""
     d = res["day"]
     first = res["lines"][0]["sub"]
+    if d.get("le"):  # video lễ: tiêu đề, mô tả theo sự kiện, không kèm phần lịch
+        s = d["solar"]
+        title = f"{res['title']} | {s['day']:02d}/{s['month']:02d}/{s['year']} #shorts"
+        desc = "\n".join([first, "", f"📅 {d['weekday']}, ngày {s['day']}/{s['month']}/{s['year']}", "",
+                          "🔎 Lịch âm, giờ hoàng đạo mỗi ngày: https://linhco.vn",
+                          "🔔 Đăng ký kênh để xem thêm những câu chuyện về ngày lễ, lịch sử Việt Nam.", "",
+                          "Hình ảnh minh họa và giọng đọc do AI tạo; ảnh có nhãn 'Ảnh tư liệu' là ảnh thật.", "",
+                          "#lichsuvietnam #ngayle #shorts"])
+        tags = [res["title"].lower(), f"ngày {s['day']}/{s['month']}", "lịch sử việt nam", "ngày lễ", "linhco.vn"]
+        return {"title": title[:100], "desc": desc[:4900], "tags": ", ".join(tags)}
     if d.get("topic"):
         title = f"{res['title']} | linhco.vn #shorts"
         tags_h = TOPIC_TAGS.get(d["group"], "#vanhoaviet").split()[:2]

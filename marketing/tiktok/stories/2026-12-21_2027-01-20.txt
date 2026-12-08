@@ -15,7 +15,7 @@ CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sá
 CẢNH [nên làm]: Nên xây dựng, trồng cây, tuyển người, sửa nhà.
 CẢNH [nên tránh]: Tránh xuất hành, dời nhà, mở kho.
 CẢNH [tuổi xung]: Ngày Kỷ Tỵ xung tuổi Hợi.
-CẢNH [kết]: Ngày mai là Đông Chí và cũng là ngày thành lập Quân đội. Theo dõi kênh để xem câu chuyện đặc biệt nhé!
+CẢNH [kết]: Ngày mai là Đông Chí, đêm dài nhất năm. Theo dõi kênh để xem lịch ngày mai nhé!
 
 ### NGÀY: 2026-12-22
 TIÊU ĐỀ: Đông Chí trùng Nguyệt Kỵ
@@ -28,7 +28,7 @@ CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng
 CẢNH [nên làm]: Nên phá dỡ nhà cũ, dọn bỏ đồ hỏng.
 CẢNH [nên tránh]: Tránh cưới hỏi, khai trương, ký kết, việc lớn.
 CẢNH [tuổi xung]: Ngày Canh Ngọ xung tuổi Tý.
-CẢNH [kết]: Hôm nay cũng là ngày thành lập Quân đội nhân dân Việt Nam. Xem video riêng trên kênh và gửi lời chúc tới người lính bạn biết nhé!
+CẢNH [kết]: Đêm nay là đêm dài nhất năm. Từ mai, ngày sẽ dài ra từng chút. Chúc bạn một ngày nhẹ nhàng!
 
 ### NGÀY: 2026-12-23
 TIÊU ĐỀ: Rằm tháng Một
