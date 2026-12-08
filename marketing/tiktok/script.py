@@ -188,7 +188,7 @@ def de_hieu(items, n):
 # Ngày lễ lớn trong năm, đọc ở đầu video lịch hằng ngày (chỉ nêu tên, không kể chuyện: chuyện để video lễ riêng).
 LE_DUONG = {
     (1, 1): "Tết Dương lịch", (9, 1): "Ngày Học sinh, Sinh viên Việt Nam", (3, 2): "Ngày thành lập Đảng Cộng sản Việt Nam",
-    (14, 2): "Lễ Tình nhân", (27, 2): "Ngày Thầy thuốc Việt Nam", (8, 3): "Ngày Quốc tế Phụ nữ",
+    (14, 2): "Lễ Tình nhân", (14, 3): "Ngày Valentine Trắng", (27, 2): "Ngày Thầy thuốc Việt Nam", (8, 3): "Ngày Quốc tế Phụ nữ",
     (26, 3): "Ngày thành lập Đoàn Thanh niên Cộng sản Hồ Chí Minh",
     (30, 4): "Ngày Giải phóng miền Nam, thống nhất đất nước", (1, 5): "Ngày Quốc tế Lao động",
     (7, 5): "Ngày chiến thắng Điện Biên Phủ", (19, 5): "Ngày sinh Chủ tịch Hồ Chí Minh", (1, 6): "Ngày Quốc tế Thiếu nhi",
