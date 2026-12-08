@@ -1,0 +1,103 @@
+name: Thử video lịch bằng HyperFrames
+# Bản THỬ: dựng video lịch một ngày bằng HyperFrames (render_hf.py) để so với video hằng ngày.
+# Không đụng tới workflow "Video TikTok hằng ngày". Video gửi Gmail với tiêu đề [THỬ HYPERFRAMES] và lưu ở mục Artifacts.
+run-name: Thử HyperFrames ${{ inputs.date || 'ngày mai' }}
+
+on:
+  workflow_dispatch:
+    inputs:
+      date:
+        description: "Ngày làm video (YYYY-MM-DD), bỏ trống = ngày mai"
+        required: false
+      voice:
+        description: "Giọng VieNeu (Mai Anh, Ngọc Huyền, Đoan Trang, Trúc Ly, Ngọc Linh)"
+        required: false
+        default: "Mai Anh"
+
+permissions:
+  contents: read
+
+jobs:
+  video:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      FONT_DIR: ${{ github.workspace }}/marketing/tiktok/fonts
+      OUT_DIR: ${{ github.workspace }}/marketing/tiktok/out
+      HF_HOME: ${{ github.workspace }}/marketing/tiktok/hf_node
+      TTS_VOICE: ${{ inputs.voice || 'Mai Anh' }}
+      RENDERER: hf
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: marketing/tiktok/requirements.txt
+
+      - name: Cài công cụ
+        timeout-minutes: 16
+        run: |
+          for i in 1 2 3; do
+            timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null && break
+            sudo apt-get update -qq || true
+          done
+          pip install -q -r marketing/tiktok/requirements.txt
+          mkdir -p "$HF_HOME" && cd "$HF_HOME" && npm init -y > /dev/null
+          npm i -s hyperframes@0.10.23 gsap@3.15.0
+          HYPERFRAMES_SKIP_SKILLS=1 npx hyperframes doctor || true
+
+      - name: Bộ nhớ đệm mô hình giọng đọc
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: vieneu-v3turbo-1
+
+      - name: Tải phông chữ (giấy phép OFL)
+        run: |
+          mkdir -p "$FONT_DIR"
+          base=https://raw.githubusercontent.com/google/fonts/main/ofl
+          curl -fsSL -o "$FONT_DIR/BeVietnamPro-SemiBold.ttf" $base/bevietnampro/BeVietnamPro-SemiBold.ttf
+          curl -fsSL -o "$FONT_DIR/BeVietnamPro-Bold.ttf" $base/bevietnampro/BeVietnamPro-Bold.ttf
+          curl -fsSL -o "$FONT_DIR/PlayfairDisplay-VF.ttf" "$base/playfairdisplay/PlayfairDisplay%5Bwght%5D.ttf"
+
+      - name: Dựng video bằng HyperFrames
+        env:
+          IN_DATE: ${{ inputs.date }}
+        run: |
+          if [ -n "$IN_DATE" ]; then
+            [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::Ngày không hợp lệ, cần dạng YYYY-MM-DD"; exit 1; }
+            python marketing/tiktok/build.py "$IN_DATE"
+          else
+            python marketing/tiktok/build.py
+          fi
+
+      - name: Lưu video (Artifacts)
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-hyperframes
+          path: |
+            marketing/tiktok/out/linhco-*.mp4
+            marketing/tiktok/out/kich-ban.txt
+          retention-days: 14
+
+      - name: Gửi qua Gmail
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAIL_PREFIX: "[THỬ HYPERFRAMES] "
+        run: |
+          if [ -z "$GMAIL_USER" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
+            echo "::warning::Chưa có thông tin Gmail, video chỉ có ở mục Artifacts"; exit 0
+          fi
+          if ls "$OUT_DIR"/linhco-*.mp4 >/dev/null 2>&1; then
+            python marketing/tiktok/send_mail.py "$OUT_DIR"/linhco-*.mp4 "$OUT_DIR/kich-ban.txt"
+          else
+            echo "::notice::Ngày đặc biệt – không có video lịch tự động"
+          fi

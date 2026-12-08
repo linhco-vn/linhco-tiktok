@@ -48,7 +48,9 @@ def main():
     voice_dir = os.path.join(OUT, "voice")
     run([sys.executable, os.path.join(HERE, "tts.py"), script_json, voice_dir] + (["--silent"] if silent else []))
     video = os.path.join(OUT, "video.mp4")
-    run([sys.executable, os.path.join(HERE, "render.py"), script_json, os.path.join(voice_dir, "timing.json"), video])
+    # RENDERER=hf: dựng hình bằng HyperFrames (render_hf.py, bản thử). Mặc định vẫn là render.py.
+    renderer = "render_hf.py" if os.environ.get("RENDERER") == "hf" else "render.py"
+    run([sys.executable, os.path.join(HERE, renderer), script_json, os.path.join(voice_dir, "timing.json"), video])
     plan = json.load(open(os.path.join(OUT, "video.plan.json")))
     total = plan["total"]
     music = os.path.join(OUT, "music.wav")
