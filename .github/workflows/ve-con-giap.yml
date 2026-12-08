@@ -1,0 +1,40 @@
+name: Vẽ con giáp (Cloudflare)
+# Vẽ thử các kiểu tranh 12 con giáp để chọn, lưu vào marketing/tiktok/assets/con-giap/<thư mục>/
+on:
+  workflow_dispatch:
+    inputs:
+      kieu: {description: "Kiểu: dongho,dong,mau_nuoc,son_mai", required: false, default: "dongho,dong,mau_nuoc,son_mai"}
+      con: {description: "Con: ty,suu,dan,mao,thin,ty2,ngo,mui,than,dau,tuat,hoi", required: false, default: "suu,mao,ngo"}
+      thu_muc: {description: "Thư mục lưu", required: false, default: "thu"}
+permissions:
+  contents: write
+concurrency:
+  group: ve-anh
+  cancel-in-progress: false
+jobs:
+  ve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - name: Vẽ
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          KIEU: ${{ inputs.kieu }}
+          CON: ${{ inputs.con }}
+          THU_MUC: ${{ inputs.thu_muc }}
+        run: |
+          [[ "$KIEU" =~ ^[a-z_,]+$ && "$CON" =~ ^[a-z0-9,]+$ && "$THU_MUC" =~ ^[a-z0-9_-]+$ ]] || { echo "Tham số không hợp lệ"; exit 1; }
+          python marketing/tiktok/ve_con_giap.py --kieu "$KIEU" --con "$CON" --thu-muc "$THU_MUC"
+      - name: Lưu ảnh vào repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marketing/tiktok/assets/con-giap
+          git diff --cached --quiet && { echo "Không có ảnh mới"; exit 0; }
+          git commit -q -m "Ảnh con giáp vẽ thử bằng Cloudflare"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
