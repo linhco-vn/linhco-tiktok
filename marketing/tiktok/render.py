@@ -75,22 +75,94 @@ def wrap(d, text, f, maxw):
     return lines
 
 
+FUNC = {"là", "và", "có", "không", "rất", "các", "những", "của", "với", "cho", "để", "từ", "đến", "lúc", "thứ", "mùng", "trực",
+        "sao", "hướng", "tuổi", "giờ", "nhà", "ông", "bà", "mỗi", "hôm", "xây", "trồng", "tuyển", "sửa", "dời", "mở", "xem",
+        "trong", "nghề", "ván", "nén", "lên", "được", "cần", "dịp", "thơ", "tranh", "việc", "treo", "thắp", "nhiều", "bức"}
+# từ ghép hai âm tiết hay gặp trong lời đọc: không tách khi xuống dòng
+GHEP = set("""dân gian|danh sách|di sản|văn hóa|phi vật|vật thể|bảo vệ|khẩn cấp|giấy điệp|khắc gỗ|bình an|gia đình|âm lịch|thận trọng|ghi danh
+đầu tháng|xuất hành|khai trương|cưới hỏi|xây dựng|sửa chữa|nhậm chức|nhập trạch|động thổ|an táng|cầu an|hắc đạo|hoàng đạo|lễ hội|truyền thống
+tổ tiên|ông bà|may mắn|tài lộc|sức khỏe|công việc|làm ăn|buôn bán|đi xa|theo dõi|mỗi ngày|năm ngoái|năm nay|hôm nay|ngày mai|trăm năm|nghìn năm
+lịch sử|nhà thơ|nhà văn|chiến thắng|độc lập|quốc khánh|thắp hương|nén hương|cúng bái|văn khấn|tranh Đông|Đông Hồ|bắt đầu|việc mới|việc hỷ|chặt cây""".replace("\n", "|").lower().split("|"))
+TIME = {"tháng", "ngày", "năm"}
+NUMW = {"một", "hai", "ba", "bốn", "năm", "sáu", "bảy", "tám", "chín", "mười", "mươi", "lăm", "mốt", "tư"}
+UNITS = {"giờ", "h", "phút", "tuổi", "năm", "ngày", "tháng", "sáng", "trưa", "chiều", "tối", "đêm", "lần", "%"}
+PUNCT = ".,!?;:…"
+
+
+def _dinh(last, w):
+    """Chữ `w` có phải đi liền chữ `last` đứng trước không."""
+    lo, core = last.lower(), w.rstrip(PUNCT)
+    cl = core.lower()
+    if f"{lo} {cl}" in GHEP:
+        return True
+    if lo in FUNC:
+        return True
+    if lo == "ngày" and cl in ("mất", "sinh", "giỗ"):
+        return True
+    if lo in TIME and (core[:1].isdigit() or core[:1].isupper() or cl in NUMW):
+        return True
+    if lo in NUMW and cl in TIME:  # "mùng Một tháng 11"
+        return True
+    if lo in NUMW and last[:1].islower() and (cl in NUMW or cl in UNITS or cl == "đến"):
+        return True
+    if last[:1].isdigit() and cl in UNITS:
+        return True
+    return core[:1].isupper() and last[:1].isupper() and lo not in ("hôm", "ngày")
+
+
+def _units(text):
+    """Gộp các chữ không được tách khỏi nhau khi xuống dòng: "tháng 11", "giờ Thìn", "năm Bính Ngọ", "bảy đến chín giờ"."""
+    out = []
+    for w in text.split():
+        if out:
+            last = out[-1].split()[-1]
+            if last[-1] not in PUNCT and len(out[-1].split()) < 4 and _dinh(last, w):
+                out[-1] += " " + w
+                continue
+        out.append(w)
+    return out
+
+
 def balanced(d, text, f, maxw):
-    """Ngắt dòng cân đối, không để chữ lẻ một mình ở dòng cuối."""
-    lines = wrap(d, text, f, maxw)
-    if len(lines) < 2:
-        return lines
-    n = len(lines)
-    lo, hi = maxw * 0.5, maxw
-    best = lines
-    for _ in range(14):
-        mid = (lo + hi) / 2
-        t = wrap(d, text, f, mid)
-        if len(t) <= n:
-            best, hi = t, mid
-        else:
-            lo = mid
-    return best
+    """Ngắt dòng tiếng Việt: không tách cụm, ưu tiên ngắt sau dấu câu, các dòng đều nhau, không để chữ lẻ ở dòng cuối."""
+    us = _units(text)
+    n = len(us)
+    if n == 0:
+        return []
+    width = lambda a, b: tw(d, " ".join(us[a:b]), f)
+    if width(0, n) <= maxw:
+        return [" ".join(us)]
+    INF = (10 ** 9, 0.0)
+    best = [INF] * (n + 1)
+    prev = [0] * (n + 1)
+    best[0] = (0, 0.0)
+    for b in range(1, n + 1):
+        for a in range(b - 1, -1, -1):
+            w = width(a, b)
+            if w > maxw and b - a > 1:
+                break
+            if best[a][0] >= 10 ** 9:
+                continue
+            last = b == n
+            c = 0.0 if last else ((maxw - w) / maxw) ** 2
+            if not last and us[b - 1][-1] not in PUNCT:
+                c += 0.35  # ngắt giữa câu: phạt
+            if not last:  # câu mới vừa bắt đầu đã bị cắt xuống dòng ("9/12. Hôm nay | là mùng…")
+                txt = " ".join(us[a:b])
+                k = max(txt.rfind(". "), txt.rfind("! "), txt.rfind("? "))
+                if k > 0 and len(txt) - k < 14 and txt[-1] not in PUNCT:
+                    c += 0.6
+            if last and len(" ".join(us[a:b])) < 10 and a > 0:
+                c += 0.5  # dòng cuối quá ngắn ("dịp Tết,", "hôm nay.")
+            cand = (best[a][0] + 1, best[a][1] + c)
+            if cand < best[b]:
+                best[b], prev[b] = cand, a
+    lines, b = [], n
+    while b > 0:
+        a = prev[b]
+        lines.append(" ".join(us[a:b]))
+        b = a
+    return lines[::-1]
 
 
 # ——— Nền chuyển động ———
@@ -544,10 +616,10 @@ def kara_words(text):
 @lru_cache(maxsize=256)
 def subtitle_kara(text, big, k):
     """Phụ đề, k chữ đầu đã đọc (vàng), chữ thứ k đang đọc (vàng sáng), còn lại trắng."""
-    f = font("bold", 60 if big else 54)
+    f = font("bold", 56 if big else 54)
     tmp = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-    lines = balanced(tmp, text, f, 880)
-    lh = 80 if big else 70
+    lines = balanced(tmp, text, f, 940 if big else 880)
+    lh = 76 if big else 70
     w = int(max(tw(tmp, l, f) for l in lines)) + 70
     h = lh * len(lines) + 40
     lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -616,35 +688,71 @@ def photo_bg(scenes, t, i, tl):
 
 
 def chunks(text, maxw=17):
-    """Chia phụ đề dài thành từng đoạn ngắn theo dấu câu."""
+    """Chia phụ đề dài thành ít đoạn nhất có thể, các đoạn dài gần bằng nhau, chỉ cắt ở dấu câu."""
+    import math
     import re
-    parts = [p.strip() for p in re.split(r"(?<=[.!?:,;])\s+", text) if p.strip()]
-    out, cur = [], ""
-    for p in parts:
-        cand = (cur + " " + p).strip()
-        if cur and len(cand.split()) > maxw:
-            out.append(cur)
-            cur = p
-        else:
-            cur = cand
-    if cur:
-        out.append(cur)
-    res = []
-    for c in out:  # đoạn vẫn quá dài thì cắt đôi theo số chữ
-        w = c.split()
-        while len(w) > maxw + 4:
-            res.append(" ".join(w[:maxw]))
-            w = w[maxw:]
-        res.append(" ".join(w))
-    return res
+    parts = []
+    for p in (p.strip() for p in re.split(r"(?<=[.!?:,;])\s+", text) if p.strip()):
+        us = _units(p)
+        nw = len(p.split())
+        k = math.ceil(nw / maxw) if nw > maxw + 3 else 1
+        if k == 1:
+            parts.append(p)
+            continue
+        # vế quá dài không có dấu câu: cắt thành k đoạn đều nhau, chỉ cắt giữa các cụm, tránh cắt sau chữ nối
+        cnt = [len(u.split()) for u in us]
+        tgt = nw / k
+        BAD = {"được", "và", "của", "là", "những", "các", "một", "cần", "vào", "di", "văn"}
+        memo = {}
+
+        def go(i, left):
+            if left == 1:
+                return ((sum(cnt[i:]) - tgt) ** 2, [len(us)])
+            if (i, left) in memo:
+                return memo[(i, left)]
+            best_ = (1e9, [])
+            run = 0
+            for j in range(i + 1, len(us) - left + 2):
+                run += cnt[j - 1]
+                pen = (run - tgt) ** 2 + (6 if us[j - 1].split()[-1].lower() in BAD else 0)
+                sub = go(j, left - 1)
+                if pen + sub[0] < best_[0]:
+                    best_ = (pen + sub[0], [j] + sub[1])
+            memo[(i, left)] = best_
+            return best_
+        a = 0
+        for b in go(0, k)[1]:
+            parts.append(" ".join(us[a:b]))
+            a = b
+    n = [len(p.split()) for p in parts]
+    m = len(parts)
+    lim = maxw + 3
+    best = {0: (0, 0.0, None)}  # i -> (số đoạn, độ lệch, điểm cắt trước)
+    for b in range(1, m + 1):
+        cands = []
+        for a in range(b - 1, -1, -1):
+            tot = sum(n[a:b])
+            if tot > lim and b - a > 1:
+                break
+            if a in best:
+                k, c, _ = best[a]
+                cands.append((k + 1, c + (max(0, tot - maxw)) ** 2 * 4 + (maxw - min(tot, maxw)) ** 2 * 0.02, a))
+        best[b] = min(cands)
+    # số đoạn ít nhất trước, rồi các đoạn đều nhau: tính lại độ lệch theo trung bình
+    out, b = [], m
+    while b > 0:
+        a = best[b][2]
+        out.append(" ".join(parts[a:b]))
+        b = a
+    return out[::-1]
 
 
 @lru_cache(maxsize=64)
 def subtitle_img(text, big=False):
-    f = font("bold", 60 if big else 54)  # chữ to cho người xem lớn tuổi
+    f = font("bold", 56 if big else 54)  # chữ to cho người xem lớn tuổi
     tmp = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-    lines = balanced(tmp, text, f, 880)
-    lh = 80 if big else 70
+    lines = balanced(tmp, text, f, 940 if big else 880)
+    lh = 76 if big else 70
     w = int(max(tw(tmp, l, f) for l in lines)) + 70
     h = lh * len(lines) + 40
     lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
@@ -681,6 +789,55 @@ def plan(script, timing):
     return out, t + 0.6
 
 
+@lru_cache(maxsize=1)
+def _glint_band():
+    """Vệt sáng chéo (dùng để quét qua thẻ), rộng 260 px, cao bằng khung."""
+    x = np.arange(W + 800)[None, :].astype(np.float32)
+    y = np.arange(H)[:, None].astype(np.float32)
+    dd = (x - 400) + (y - H / 2) * 0.22
+    return np.clip(1 - np.abs(dd) / 130, 0, 1) ** 1.6
+
+
+def glint(layer, u):
+    """Quét ánh vàng qua phần có hình trong layer (thẻ), u: 0→1."""
+    band = _glint_band()
+    off = int(-800 + u * (W + 800))
+    a = np.zeros((H, W), np.float32)
+    x0 = off
+    src0, dst0 = max(0, -x0 + 0), max(0, x0)
+    wdt = min(W - dst0, band.shape[1] - src0)
+    if wdt <= 0:
+        return
+    a[:, dst0:dst0 + wdt] = band[:, src0:src0 + wdt]
+    m = np.asarray(layer.getchannel("A"), np.float32) / 255.0
+    a = (a * m * 150).astype(np.uint8)
+    if a.max() == 0:
+        return
+    sh = Image.new("RGBA", (W, H), (255, 240, 200, 0))
+    sh.putalpha(Image.fromarray(a))
+    layer.alpha_composite(sh)
+
+
+@lru_cache(maxsize=1)
+def _leak():
+    """Đốm sáng ấm (light leak) trôi chậm trên nền."""
+    r = np.hypot(*np.meshgrid(np.linspace(-1, 1, 900), np.linspace(-1, 1, 900)))
+    a = (np.clip(1 - r, 0, 1) ** 2 * 70).astype(np.uint8)
+    im = Image.new("RGBA", (900, 900), (255, 196, 120, 0))
+    im.putalpha(Image.fromarray(a))
+    return im
+
+
+@lru_cache(maxsize=1)
+def _vignette():
+    y, x = np.mgrid[0:H, 0:W].astype(np.float32)
+    r = np.hypot((x - W / 2) / (W * .62), (y - H / 2) / (H * .6))
+    a = (np.clip(r - .55, 0, 1) ** 1.5 * 200).astype(np.uint8)
+    im = Image.new("RGBA", (W, H), (12, 4, 2, 0))
+    im.putalpha(Image.fromarray(a))
+    return im
+
+
 def frame(script, scenes, t):
     d = script["day"]
     idx = max(i for i, sc in enumerate(scenes) if sc["start"] <= t or i == 0)
@@ -688,6 +845,11 @@ def frame(script, scenes, t):
         base = photo_bg(scenes, t, idx, t - scenes[idx]["start"])
     else:
         base = background(t)
+    if MOI:  # bản cổ điển tinh chỉnh: đốm sáng ấm trôi + viền tối điện ảnh
+        lx = int(-300 + 500 * math.sin(t * 0.13))
+        ly = int(200 + 700 * (0.5 + 0.5 * math.sin(t * 0.09 + 1)))
+        base.alpha_composite(_leak(), (max(0, lx), ly)) if lx >= 0 else base.alpha_composite(_leak().crop((-lx, 0, 900, 900)), (0, ly))
+        base.alpha_composite(_vignette())
     base.alpha_composite(header(d.get("group") or "Lịch âm hôm nay"), (0, 150))
     if scenes[idx]["img"]:  # ảnh tên có "tu-lieu" là ảnh tư liệu thật, không phải ảnh AI
         tu_lieu = "tu-lieu" in os.path.basename(scenes[idx]["img"])
@@ -700,13 +862,15 @@ def frame(script, scenes, t):
             kind = sc["line"]["scene"]
             layer = Image.new("RGBA", (W, H), (0, 0, 0, 0))
             SCENES[kind](layer, d, sc["line"], tl, sc["dur"])
+            if MOI and kind in CARD_SCENES and 0.55 < tl < 1.45:
+                glint(layer, (tl - 0.55) / 0.9)
             if fade < 0.999:
                 layer.putalpha(layer.getchannel("A").point(lambda v: int(v * fade)))
             base.alpha_composite(layer)
             if kind == "hook":
                 continue
-            story = kind in ("story", "title")
-            parts = chunks(sc["line"]["sub"], 14) if story else chunks(sc["line"]["sub"], 9)
+            story = kind == "story"
+            parts = chunks(sc["line"]["sub"], 10) if kind == "story" else chunks(sc["line"]["sub"], 9)
             # đoạn phụ đề chạy theo tỉ lệ số ký tự trên thời lượng giọng
             vd = max(0.5, sc["dur"] - LEAD - GAP)
             tot = sum(len(p) for p in parts)

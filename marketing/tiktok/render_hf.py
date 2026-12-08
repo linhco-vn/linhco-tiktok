@@ -87,21 +87,38 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#3a0b0d}
 .li .dot{flex:none;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;font-weight:700}
 .li .t{font-weight:700;white-space:nowrap}
 .sub{position:absolute;left:0;width:1010px;display:flex;justify-content:center}
-.sub div{max-width:950px;background:rgba(28,12,8,.80);border:2px solid rgba(214,172,92,.86);border-radius:26px;padding:16px 35px 20px;color:#fffaf0;font-weight:700;text-align:center;text-wrap:balance}
+.sub div{max-width:1020px;background:rgba(28,12,8,.80);border:2px solid rgba(214,172,92,.86);border-radius:26px;padding:16px 35px 20px;color:#fffaf0;font-weight:700;text-align:center;white-space:nowrap}
 .cal{position:absolute;width:520px;height:470px;background:#fffbf0;border:4px solid #e8c46a;border-radius:26px;box-shadow:0 12px 34px rgba(0,0,0,.45);text-align:center;overflow:visible}
 .cal .band{height:90px;background:#7e1d1d;border-radius:22px 22px 0 0;color:#f3e4b8;font-size:40px;font-weight:700;line-height:90px}
 .cal .ring{position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:#5a4632;border:3px solid #e8c46a}
 .cal .num{font-family:"Playfair Display",serif;font-weight:700;color:#7e1d1d;font-size:220px;line-height:250px}
 .cal .thu{font-size:42px;font-weight:700;margin-top:-6px}.cal .am{font-size:30px;color:#6e625a;margin-top:10px}
-.kw{transition:none}
+.card{overflow:hidden}
+.glint{position:absolute;top:-20%;left:0;width:180px;height:140%;background:linear-gradient(100deg,rgba(255,255,255,0) 0%,rgba(255,244,214,.75) 50%,rgba(255,255,255,0) 100%);transform:translateX(-400px) rotate(12deg);pointer-events:none;mix-blend-mode:screen}
+.sub span{display:inline-block}
+.mist{position:absolute;border-radius:50%;background:radial-gradient(circle,rgba(255,236,200,.22) 0%,rgba(255,236,200,0) 70%);filter:blur(30px)}
+.spark{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 12px 4px rgba(255,214,102,.8)}
+.ring{pointer-events:none}
+.flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 45%,rgba(255,226,160,.55),rgba(255,226,160,0) 60%);opacity:0}
 .stroke{color:#f3e4b8;text-shadow:0 0 2px #280808,3px 3px 0 #280808,-3px 3px 0 #280808,3px -3px 0 #280808,-3px -3px 0 #280808,0 6px 18px rgba(0,0,0,.6)}
 """
+
+
+_MEAS = None
+
+
+def lines_html(text, kind, size, maxw):
+    """Ngắt dòng tiếng Việt giống render.py (đo bằng đúng phông), nối bằng <br>."""
+    global _MEAS
+    from PIL import Image, ImageDraw
+    _MEAS = _MEAS or ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    return "<br>".join(E(x) for x in R.balanced(_MEAS, text, R.font(kind, size), maxw))
 
 
 def card(x, y, w, h, inner, warm=False, cid=""):
     """Thẻ tâm (x, y) rộng w cao h."""
     return (f'<div class="card{" warm" if warm else ""}" id="{cid}" style="left:{x - w / 2}px;top:{y - h / 2}px;width:{w}px;height:{h}px">'
-            f"{inner}</div>")
+            f'{inner}<div class="glint"></div></div>')
 
 
 def cal_html(cid, dd, mm, yy, thu, am, x, y):
@@ -119,10 +136,19 @@ def title_moi(p, ln, d, dur, fx):
     out = cal_html(f"{p}today", s["day"], s["month"], s["year"], d["weekday"], f"Âm lịch {l['day']}/{l['month']} · năm {d['yearCanChi']}", CX, 615)
     out += cal_html(f"{p}yest", yd.day, yd.month, yd.year, R.THU[(wi + 6) % 7], f"Âm lịch {l['day'] - 1}/{l['month']}" if l["day"] > 1 else "", CX, 615)
     out += (f'<div id="{p}t" class="serif stroke" style="position:absolute;left:{CX - 460}px;top:880px;width:920px;text-align:center;'
-            f'font-size:84px;line-height:104px;text-wrap:balance">{E(title)}</div>')
+            f'font-size:84px;line-height:104px;white-space:nowrap">{lines_html(title, "serif", 84, 900)}</div>')
     fx.append((f"#{p}yest", {"rotationX": 0, "opacity": 1, "transformOrigin": "50% 0%", "transformPerspective": 900},
                {"rotationX": -100, "opacity": 0, "ease": "power2.in"}, 0.15, 0.65))
     fx.append((f"#{p}today", {"scale": 1}, {"scale": 1.03, "ease": "none"}, 0.9, 3.0))
+    rnd = random.Random(9)
+    for k in range(16):  # tia vàng bắn ra khi tờ lịch cũ bay lên
+        ang = rnd.uniform(-170, -10)
+        import math
+        dist = rnd.uniform(160, 360)
+        out += f'<div class="spark" id="{p}sp{k}" style="left:{CX + rnd.uniform(-240, 240):.0f}px;top:385px;opacity:0"></div>'
+        fx.append((f"#{p}sp{k}", {"x": 0, "y": 0, "opacity": 1, "scale": rnd.uniform(.6, 1.4)},
+                   {"x": math.cos(math.radians(ang)) * dist, "y": math.sin(math.radians(ang)) * dist, "opacity": 0, "scale": 0.2, "ease": "power2.out"},
+                   0.45 + rnd.uniform(0, 0.2), rnd.uniform(0.7, 1.1)))
     fx.append((f"#{p}t", {"opacity": 0, "scale": 0.9}, {"opacity": 1, "scale": 1, "ease": "back.out(1.6)"}, 0.6, 0.5))
     return out
 
@@ -189,7 +215,7 @@ def scene_html(i, sc, d):
         s, l = d["solar"], d["lunar"]
         chip = d["group"] if d.get("topic") else f"{d['weekday']} {s['day']}/{s['month']}  ·  {l['day']}/{l['month']} âm lịch"
         out = (f'<div id="{p}t" style="position:absolute;left:{CX - 470}px;top:430px;width:940px;text-align:center">'
-               f'<div class="serif stroke" style="font-size:92px;line-height:116px;text-wrap:balance">{E(title)}</div>'
+               f'<div class="serif stroke" style="font-size:92px;line-height:116px;white-space:nowrap">{lines_html(title, "serif", 92, 900)}</div>'
                f'<div style="margin-top:34px"><span class="b" style="display:inline-block;background:rgba(126,29,29,.92);border:3px solid #e8c46a;'
                f'border-radius:41px;padding:14px 35px;font-size:40px;color:#fff6e4">{E(chip)}</span></div></div>')
         fx.append((f"#{p}t", {"scale": 1}, {"scale": 1.04, "ease": "none"}, 0, min(3.0, dur)))
@@ -203,7 +229,7 @@ def scene_html(i, sc, d):
                  f'<div><div style="font-size:32px;color:#6e625a">Âm lịch</div><div class="b" style="font-size:40px">năm {E(d["yearCanChi"])}</div></div></div>')
         out = card(CX, 640, 820, 640, inner, cid=f"{p}c")
         out += (f'<div id="{p}h" class="b stroke" style="position:absolute;left:{CX - 450}px;top:1000px;width:900px;text-align:center;'
-                f'font-size:56px;line-height:74px;text-wrap:balance">{E(ln["sub"])}</div>')
+                f'font-size:56px;line-height:74px;white-space:nowrap">{lines_html(ln["sub"], "bold", 56, 860)}</div>')
         fx.append((f"#{p}c", {"scale": 1}, {"scale": 1.03, "ease": "none"}, 0, 3.0))
     elif kind == "date":
         l = d["lunar"]
@@ -254,7 +280,11 @@ def scene_html(i, sc, d):
         for k, it in enumerate(items):
             t = it[:1].upper() + it[1:]
             size = 50 if len(t) <= 22 else max(32, int(50 * 22 / len(t)))
-            inner += (f'<div class="li" id="{p}i{k}" style="top:{165 + k * 118}px"><span class="dot" style="background:{col}">{"✓" if good else "✕"}</span>'
+            mark = ('<svg width="44" height="44" viewBox="0 0 44 44"><path d="' + ("M9 23 L19 33 L36 12" if good else "M11 11 L33 33 M33 11 L11 33")
+                    + '" fill="none" stroke="#fff" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="70"/></svg>') if MOI else ("✓" if good else "✕")
+            if MOI:
+                fx.append((f"#{p}i{k} path", {"strokeDashoffset": 70}, {"strokeDashoffset": 0, "ease": "power2.out"}, 0.55 + k * step, 0.35))
+            inner += (f'<div class="li" id="{p}i{k}" style="top:{165 + k * 118}px"><span class="dot" style="background:{col}">{mark}</span>'
                       f'<span class="t" style="font-size:{size}px">{E(t)}</span></div>')
             fx.append((f"#{p}i{k}", {"opacity": 0, "x": -80}, {"opacity": 1, "x": 0, "ease": "power2.out"}, 0.4 + k * step, 0.35))
         out = card(CX, 780, 860, h, inner, cid=f"{p}c")
@@ -292,15 +322,29 @@ def scene_html(i, sc, d):
                  f'<div style="text-align:center;font-size:38px;color:#6e625a;margin-top:30px">Ngày {E(d["dayCanChi"])}</div>')
         out = card(CX, 800, 820, 560, inner, warm=True, cid=f"{p}c")
         pop(f"#{p}c", 0, 0.85)
+        if MOI:
+            for k in range(3):
+                out += (f'<div class="ring" id="{p}rg{k}" style="position:absolute;left:{CX - 150}px;top:{800 - 280 + 30 + 130}px;width:300px;height:300px;'
+                        f'border-radius:50%;border:6px solid #b71c1c;opacity:0"></div>')
+                fx.append((f"#{p}rg{k}", {"scale": 1, "opacity": 0.7}, {"scale": 1.45, "opacity": 0, "ease": "power1.out"}, 0.5 + k * 0.7, 1.0))
     elif kind == "cta":
         inner = ('<div style="text-align:center;margin-top:60px"><img src="favicon.png" style="width:170px;height:170px"></div>'
                  '<div class="serif ctitle" style="font-size:104px;line-height:130px">linhco.vn</div>'
                  '<div class="b" style="text-align:center;font-size:50px;margin-top:16px">Lịch âm · Tử vi · Giải mộng</div>'
                  '<div style="text-align:center;font-size:42px;color:#6e625a;margin-top:24px">Lịch âm, giờ tốt mỗi ngày</div>'
-                 '<div class="b" style="text-align:center;font-size:42px;color:#7e1d1d;margin-top:18px">Theo dõi để xem lịch mỗi ngày!</div>')
+                 f'<div class="b" id="{p}fl" style="text-align:center;font-size:42px;color:#7e1d1d;margin-top:18px">Theo dõi để xem lịch mỗi ngày!</div>')
+        if MOI:
+            fx.append((f'tl.to("#{p}fl",{{keyframes:[{{scale:1.1,duration:.25}},{{scale:1,duration:.25}},{{scale:1.1,duration:.25}},{{scale:1,duration:.25}}]}},{{T}});', None, None, 0.9, 0))
         out = card(CX, 780, 860, 700, inner, warm=True, cid=f"{p}c")
         pop(f"#{p}c", 0, 0.88)
     return out, fx
+
+
+def _meas():
+    global _MEAS
+    from PIL import Image, ImageDraw
+    _MEAS = _MEAS or ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    return _MEAS
 
 
 def build_html(script, scenes, total, proj):
@@ -319,6 +363,12 @@ def build_html(script, scenes, total, proj):
         body.append(f'<div class="dust" id="d{k}" style="left:{x:.0f}px;top:{y:.0f}px;width:{2 * r:.1f}px;height:{2 * r:.1f}px;opacity:{rnd.uniform(.25, .85):.2f}"></div>')
         tw(f"#d{k}", {"y": 0}, {"y": round(-sp * total), "ease": "none"}, 0, total)
 
+    if MOI:  # sương khói trôi chậm
+        for k in range(4):
+            sz = rnd.uniform(500, 800)
+            body.append(f'<div class="mist" id="m{k}" style="left:{rnd.uniform(-200, 700):.0f}px;top:{rnd.uniform(200, 1500):.0f}px;width:{sz:.0f}px;height:{sz:.0f}px"></div>')
+            tw(f"#m{k}", {"x": 0, "y": 0}, {"x": rnd.uniform(-160, 160), "y": rnd.uniform(-220, -80), "ease": "sine.inOut"}, 0, total)
+    XF = 0.7 if MOI else 0.45  # thời gian chuyển ảnh
     # Ảnh nền theo đoạn: các cảnh liền nhau cùng ảnh gộp một khung, đổi ảnh thì mờ dần 0,45 s
     os.makedirs(os.path.join(proj, "img"), exist_ok=True)
     segs = []
@@ -332,14 +382,18 @@ def build_html(script, scenes, total, proj):
     for j, sg in enumerate(segs):
         name = f"img/{j:02d}{os.path.splitext(sg['img'])[1]}"
         shutil.copy(sg["img"], os.path.join(proj, name))
-        end = total if j == len(segs) - 1 else segs[j + 1]["start"] + 0.45
+        end = total if j == len(segs) - 1 else segs[j + 1]["start"] + XF
         dur = end - sg["start"]
         body.append(f'<div class="full photo clip" id="p{j}" data-start="{sg["start"]:.3f}" data-duration="{dur:.3f}" data-track-index="1">'
                     f'<img src="{name}" id="pi{j}"></div>')
         z0, z1 = (1.14, 1.24) if sg["k"] % 2 == 0 else (1.24, 1.14)
         pan = 40 if sg["k"] % 3 else -40
         tw(f"#pi{j}", {"scale": z0, "x": -pan}, {"scale": z1, "x": pan, "ease": "none"}, sg["start"], dur)
-        if j > 0:
+        if j > 0 and MOI:  # ảnh mới nở ra từ giữa như cánh sen, kèm chớp sáng vàng
+            tw(f"#p{j}", {"clipPath": "circle(0% at 50% 45%)"}, {"clipPath": "circle(120% at 50% 45%)", "ease": "power2.inOut"}, sg["start"], XF)
+            body.append(f'<div class="flash clip" id="fl{j}" data-start="{sg["start"]:.3f}" data-duration="0.9" data-track-index="2"></div>')
+            js.append(f'tl.to("#fl{j}",{{keyframes:[{{opacity:1,duration:.25}},{{opacity:0,duration:.6}}]}},{sg["start"]:.3f});')
+        elif j > 0:
             tw(f"#p{j}", {"opacity": 0}, {"opacity": 1, "ease": "power1.inOut"}, sg["start"], 0.45)
     if segs:
         body.append(f'<div class="full clip" id="shade" data-start="{segs[0]["start"]:.3f}" data-duration="{total - segs[0]["start"]:.3f}" data-track-index="2"></div>')
@@ -363,14 +417,22 @@ def build_html(script, scenes, total, proj):
         inner, fx = scene_html(i, sc, d)
         body.append(f'<div class="scene clip" id="s{i}" data-start="{sc["start"]:.3f}" data-duration="{dur:.3f}" data-track-index="5">{inner}</div>')
         for sel, frm, to, at, du in fx:
-            tw(sel, frm, to, sc["start"] + at, du)
+            if frm is None:  # lệnh GSAP viết sẵn
+                js.append(sel.replace("{T}", f"{sc['start'] + at:.3f}"))
+            else:
+                tw(sel, frm, to, sc["start"] + at, du)
+        if MOI and f'id="s{i}c"' in inner:  # thẻ hiện từ nhòe sang rõ, rồi một vệt sáng vàng quét qua
+            tw(f"#s{i}c", {"filter": "blur(14px)"}, {"filter": "blur(0px)", "ease": "power2.out"}, sc["start"], 0.45)
+            tw(f"#s{i}c .glint", {"x": -400}, {"x": 1100, "ease": "power2.inOut"}, sc["start"] + 0.5, 0.9)
         if not last:
             tw(f"#s{i}", {"opacity": 1}, {"opacity": 0, "ease": "none"}, sc["start"] + sc["dur"] - 0.22, 0.22)
+            if MOI:
+                tw(f"#s{i}", {"filter": "blur(0px)"}, {"filter": "blur(10px)", "ease": "none"}, sc["start"] + sc["dur"] - 0.22, 0.22)
         kind = sc["line"]["scene"]
         if kind == "hook":
             continue
         story = kind in ("story", "title")
-        parts = R.chunks(sc["line"]["sub"], 14) if story else R.chunks(sc["line"]["sub"], 9)
+        parts = R.chunks(sc["line"]["sub"], 10) if kind == "story" else R.chunks(sc["line"]["sub"], 9)
         vd = max(0.5, sc["dur"] - R.LEAD - R.GAP)
         tot = sum(len(x) for x in parts)
         t0 = sc["start"] + R.LEAD - 0.1
@@ -381,22 +443,27 @@ def build_html(script, scenes, total, proj):
             acc += len(part) / tot * vd
             b = sc["start"] + dur - (0 if last else 0.22) if j == len(parts) - 1 else sc["start"] + R.LEAD + acc
             sid = f"s{i}u{j}"
-            if MOI:  # chữ đang đọc sáng lên (ước theo số ký tự), giống render.py
+            size = 56 if kind == "story" else 54
+            lines = R.balanced(_meas(), part, R.font("bold", size), 940 if kind == "story" else 880)
+            if MOI:  # chữ đang đọc sáng lên và nảy nhẹ (ước theo số ký tự), giống render.py
                 ws = part.split()
                 c0 = sc["start"] + R.LEAD + (acc - len(part) / tot * vd)
                 cd = len(part) / tot * vd
-                totc, run, spans = sum(len(w) + 1 for w in ws), 0, []
-                for kw, wd in enumerate(ws):
-                    t_on = c0 + cd * run / totc
-                    run += len(wd) + 1
-                    spans.append(f'<span id="{sid}w{kw}">{E(wd)}</span>')
-                    # một hiệu ứng duy nhất cho mỗi chữ (tua lùi không bị lẫn màu)
-                    tw(f"#{sid}w{kw}", {"color": "#fffaf0"}, {"color": "#ffd666", "immediateRender": False}, max(a, t_on), 0.08)
-                inner_txt = " ".join(spans)
+                totc, run, kw, rows = sum(len(w) + 1 for w in ws), 0, 0, []
+                for line in lines:
+                    spans = []
+                    for wd in line.split():
+                        t_on = max(a, c0 + cd * run / totc)
+                        run += len(wd) + 1
+                        spans.append(f'<span id="{sid}w{kw}">{E(wd)}</span>')
+                        js.append(f'tl.to("#{sid}w{kw}",{{keyframes:[{{color:"#ffd666",scale:1.14,duration:0.09}},{{scale:1,duration:0.18}}],ease:"power1.out"}},{t_on:.3f});')
+                        kw += 1
+                    rows.append(" ".join(spans))
+                inner_txt = "<br>".join(rows)
             else:
-                inner_txt = E(part)
+                inner_txt = "<br>".join(E(x) for x in lines)
             body.append(f'<div class="sub clip" id="{sid}" data-start="{a:.3f}" data-duration="{max(0.05, b - a):.3f}" data-track-index="6" '
-                        f'style="top:{y}px;transform:translateY(-50%)"><div style="font-size:{60 if story else 54}px;line-height:{80 if story else 70}px">{inner_txt}</div></div>')
+                        f'style="top:{y}px;transform:translateY(-50%)"><div style="font-size:{size}px;line-height:{76 if kind == "story" else 70}px">{inner_txt}</div></div>')
             if j == 0:
                 tw(f"#{sid}", {"opacity": 0}, {"opacity": 1}, a, 0.2)
 
