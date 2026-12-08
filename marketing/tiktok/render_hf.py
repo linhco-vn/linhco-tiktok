@@ -22,6 +22,7 @@ HERE = R.HERE
 HF_HOME = os.environ.get("HF_HOME", os.path.join(HERE, "hf_node"))
 BAND_Y = R.BAND_Y
 E = html.escape
+MOI = R.MOI
 
 
 def font_faces(dst):
@@ -87,6 +88,12 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#3a0b0d}
 .li .t{font-weight:700;white-space:nowrap}
 .sub{position:absolute;left:0;width:1010px;display:flex;justify-content:center}
 .sub div{max-width:950px;background:rgba(28,12,8,.80);border:2px solid rgba(214,172,92,.86);border-radius:26px;padding:16px 35px 20px;color:#fffaf0;font-weight:700;text-align:center;text-wrap:balance}
+.cal{position:absolute;width:520px;height:470px;background:#fffbf0;border:4px solid #e8c46a;border-radius:26px;box-shadow:0 12px 34px rgba(0,0,0,.45);text-align:center;overflow:visible}
+.cal .band{height:90px;background:#7e1d1d;border-radius:22px 22px 0 0;color:#f3e4b8;font-size:40px;font-weight:700;line-height:90px}
+.cal .ring{position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:#5a4632;border:3px solid #e8c46a}
+.cal .num{font-family:"Playfair Display",serif;font-weight:700;color:#7e1d1d;font-size:220px;line-height:250px}
+.cal .thu{font-size:42px;font-weight:700;margin-top:-6px}.cal .am{font-size:30px;color:#6e625a;margin-top:10px}
+.kw{transition:none}
 .stroke{color:#f3e4b8;text-shadow:0 0 2px #280808,3px 3px 0 #280808,-3px 3px 0 #280808,3px -3px 0 #280808,-3px -3px 0 #280808,0 6px 18px rgba(0,0,0,.6)}
 """
 
@@ -97,6 +104,72 @@ def card(x, y, w, h, inner, warm=False, cid=""):
             f"{inner}</div>")
 
 
+def cal_html(cid, dd, mm, yy, thu, am, x, y):
+    return (f'<div class="cal" id="{cid}" style="left:{x - 260}px;top:{y - 235}px"><span class="ring" style="left:110px"></span>'
+            f'<span class="ring" style="right:110px"></span><div class="band">THÁNG {mm} · {yy}</div><div class="num">{dd}</div>'
+            f'<div class="thu">{E(thu)}</div><div class="am">{E(am)}</div></div>')
+
+
+def title_moi(p, ln, d, dur, fx):
+    import datetime as _dt
+    s, l = d["solar"], d["lunar"]
+    wi = d.get("weekdayIndex", 1)
+    yd = _dt.date(s["year"], s["month"], s["day"]) - _dt.timedelta(days=1)
+    title = ln.get("title") or ln["sub"]
+    out = cal_html(f"{p}today", s["day"], s["month"], s["year"], d["weekday"], f"Âm lịch {l['day']}/{l['month']} · năm {d['yearCanChi']}", CX, 615)
+    out += cal_html(f"{p}yest", yd.day, yd.month, yd.year, R.THU[(wi + 6) % 7], f"Âm lịch {l['day'] - 1}/{l['month']}" if l["day"] > 1 else "", CX, 615)
+    out += (f'<div id="{p}t" class="serif stroke" style="position:absolute;left:{CX - 460}px;top:880px;width:920px;text-align:center;'
+            f'font-size:84px;line-height:104px;text-wrap:balance">{E(title)}</div>')
+    fx.append((f"#{p}yest", {"rotationX": 0, "opacity": 1, "transformOrigin": "50% 0%", "transformPerspective": 900},
+               {"rotationX": -100, "opacity": 0, "ease": "power2.in"}, 0.15, 0.65))
+    fx.append((f"#{p}today", {"scale": 1}, {"scale": 1.03, "ease": "none"}, 0.9, 3.0))
+    fx.append((f"#{p}t", {"opacity": 0, "scale": 0.9}, {"opacity": 1, "scale": 1, "ease": "back.out(1.6)"}, 0.6, 0.5))
+    return out
+
+
+def hours_moi(p, d, dur, fx):
+    import math
+    hours = d["goodHours"]
+    R0, ox, oy = 310, 440, 490
+    step = min(0.55, max(0.3, (dur - 1.2) / max(1, len(hours))))
+    goodi = {h["index"]: h for h in hours}
+    sec, lab, lines = "", "", ""
+    for i in range(12):
+        a0, a1 = math.radians(i * 30 - 15), math.radians(i * 30 + 15)
+        r = R0 - 8
+        if i in goodi:
+            sec += (f'<path id="{p}sec{i}" opacity="0" fill="#e8c46a" d="M{ox} {oy} L{ox + math.sin(a0) * r:.1f} {oy - math.cos(a0) * r:.1f} '
+                    f'A{r} {r} 0 0 1 {ox + math.sin(a1) * r:.1f} {oy - math.cos(a1) * r:.1f} Z"/>')
+        lines += (f'<line x1="{ox + math.sin(a0) * 120:.1f}" y1="{oy - math.cos(a0) * 120:.1f}" x2="{ox + math.sin(a0) * (R0 - 6):.1f}" '
+                  f'y2="{oy - math.cos(a0) * (R0 - 6):.1f}" stroke="#e6d2a0" stroke-width="2"/>')
+        a = math.radians(i * 30)
+        x, y = ox + math.sin(a) * 235, oy - math.cos(a) * 235
+        lab += f'<text id="{p}lb{i}" x="{x:.1f}" y="{y + 4:.1f}" text-anchor="middle" font-family="Playfair Display" font-weight="700" font-size="38" fill="#968778">{R.CHI12[i]}</text>'
+        if i in goodi:
+            lab += (f'<text id="{p}rg{i}" opacity="0" x="{x:.1f}" y="{y + 34:.1f}" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="700" '
+                    f'font-size="22" fill="#2b211c">{E(goodi[i]["range"].replace("–", "-"))}</text>')
+    hand = (f'<g id="{p}hand"><line x1="{ox}" y1="{oy}" x2="{ox}" y2="{oy - 112}" stroke="#7e1d1d" stroke-width="12" stroke-linecap="round"/></g>'
+            f'<circle cx="{ox}" cy="{oy}" r="20" fill="#7e1d1d" stroke="#e8c46a" stroke-width="4"/>'
+            f'<text x="{ox}" y="{oy + 70}" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="700" font-size="30" fill="#6e625a">Giờ tốt</text>')
+    svg = (f'<svg width="880" height="860" style="position:absolute;left:0;top:0">'
+           f'<circle cx="{ox}" cy="{oy}" r="{R0}" fill="#fdf4dc" stroke="#e8c46a" stroke-width="6"/>{sec}{lines}'
+           f'<circle cx="{ox}" cy="{oy}" r="118" fill="#fffbf0" stroke="#e8c46a" stroke-width="3"/>{lab}{hand}</svg>')
+    inner = f'<div class="serif ctitle" style="font-size:58px;margin-top:30px;position:relative;z-index:1">Giờ hoàng đạo</div>{svg}'
+    out = card(CX, 800, 880, 860, inner, cid=f"{p}c")
+    fx.append((f"#{p}c", {"opacity": 0, "scale": 0.92}, {"opacity": 1, "scale": 1, "ease": "back.out(1.6)"}, 0, 0.5))
+    if hours:
+        prev = hours[0]["index"] * 30 - 60
+        fx.append((f"#{p}hand", {"rotation": prev, "svgOrigin": f"{ox} {oy}"}, {"rotation": prev, "ease": "none"}, 0, 0.01))
+        for k, h in enumerate(hours):
+            cur = h["index"] * 30
+            fx.append((f"#{p}hand", {"rotation": prev, "svgOrigin": f"{ox} {oy}"}, {"rotation": cur, "ease": "power2.inOut", "immediateRender": False}, 0.3 + k * step, 0.3))
+            fx.append((f"#{p}sec{h['index']}", {"opacity": 0}, {"opacity": 1}, 0.6 + k * step, 0.15))
+            fx.append((f"#{p}rg{h['index']}", {"opacity": 0}, {"opacity": 1}, 0.6 + k * step, 0.15))
+            fx.append((f"#{p}lb{h['index']}", {"fill": "#968778"}, {"fill": "#7e1d1d", "immediateRender": False}, 0.6 + k * step, 0.15))
+            prev = cur
+    return out
+
+
 def scene_html(i, sc, d):
     """HTML của một cảnh + danh sách hiệu ứng (selector, kiểu, thời điểm trong cảnh, thông số)."""
     ln, kind, dur = sc["line"], sc["line"]["scene"], sc["dur"]
@@ -105,6 +178,10 @@ def scene_html(i, sc, d):
     pop = lambda sel, at=0.0, s0=0.9: fx.append((sel, {"opacity": 0, "scale": s0}, {"opacity": 1, "scale": 1, "ease": "back.out(1.6)"}, at, 0.5))
     slide = lambda sel, at, dx=60: fx.append((sel, {"opacity": 0, "x": dx}, {"opacity": 1, "x": 0, "ease": "power2.out"}, at, 0.35))
     out = ""
+    if MOI and kind == "title":
+        return title_moi(p, ln, d, dur, fx), fx
+    if MOI and kind == "hours":
+        return hours_moi(p, d, dur, fx), fx
     if kind == "title":
         title = ln.get("title") or ln["sub"]
         if len(title) < 18:
@@ -304,8 +381,22 @@ def build_html(script, scenes, total, proj):
             acc += len(part) / tot * vd
             b = sc["start"] + dur - (0 if last else 0.22) if j == len(parts) - 1 else sc["start"] + R.LEAD + acc
             sid = f"s{i}u{j}"
+            if MOI:  # chữ đang đọc sáng lên (ước theo số ký tự), giống render.py
+                ws = part.split()
+                c0 = sc["start"] + R.LEAD + (acc - len(part) / tot * vd)
+                cd = len(part) / tot * vd
+                totc, run, spans = sum(len(w) + 1 for w in ws), 0, []
+                for kw, wd in enumerate(ws):
+                    t_on = c0 + cd * run / totc
+                    run += len(wd) + 1
+                    spans.append(f'<span id="{sid}w{kw}">{E(wd)}</span>')
+                    # một hiệu ứng duy nhất cho mỗi chữ (tua lùi không bị lẫn màu)
+                    tw(f"#{sid}w{kw}", {"color": "#fffaf0"}, {"color": "#ffd666", "immediateRender": False}, max(a, t_on), 0.08)
+                inner_txt = " ".join(spans)
+            else:
+                inner_txt = E(part)
             body.append(f'<div class="sub clip" id="{sid}" data-start="{a:.3f}" data-duration="{max(0.05, b - a):.3f}" data-track-index="6" '
-                        f'style="top:{y}px;transform:translateY(-50%)"><div style="font-size:{60 if story else 54}px;line-height:{80 if story else 70}px">{E(part)}</div></div>')
+                        f'style="top:{y}px;transform:translateY(-50%)"><div style="font-size:{60 if story else 54}px;line-height:{80 if story else 70}px">{inner_txt}</div></div>')
             if j == 0:
                 tw(f"#{sid}", {"opacity": 0}, {"opacity": 1}, a, 0.2)
 

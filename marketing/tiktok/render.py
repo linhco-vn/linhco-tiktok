@@ -24,6 +24,7 @@ GREEN, BAD = (30, 123, 52), (183, 28, 28)
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_DIR = os.environ.get("FONT_DIR", os.path.join(HERE, "fonts"))
 GAP, LEAD = 0.35, 0.25        # nghỉ giữa các câu; giọng vào sau khi cảnh hiện 0.25 s
+MOI = os.environ.get("HIEU_UNG") == "moi"  # bản thử 3 hiệu ứng mới: tờ lịch bóc, đồng hồ 12 con giáp, phụ đề sáng từng chữ
 MIN_DUR = {"hook": 3.0, "title": 2.6, "hours": 3.6, "cta": 3.6, "xung": 2.6}
 
 
@@ -438,9 +439,137 @@ def s_title(base, d, ln, tl, dur):
     paste(base, lay, W / 2, 760, 1.0, 1.0 + 0.04 * ease(tl / 3.0))
 
 
+# ——— Hiệu ứng mới (HIEU_UNG=moi) ———
+THU = ["Chủ Nhật", "Thứ Hai", "Thứ Ba", "Thứ Tư", "Thứ Năm", "Thứ Sáu", "Thứ Bảy"]
+PW, PH = 520, 470  # tờ lịch bóc
+
+
+@lru_cache(maxsize=4)
+def lich_page(dd, mm, yy, thu, am):
+    """Một tờ lịch bóc: dải đỏ tháng/năm, số ngày to, thứ, dòng âm lịch."""
+    lay = Image.new("RGBA", (PW + 40, PH + 40), (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    g.rounded_rectangle((20, 28, PW + 20, PH + 28), 26, fill=(0, 0, 0, 110))
+    lay = lay.filter(ImageFilter.GaussianBlur(12))
+    g = ImageDraw.Draw(lay)
+    g.rounded_rectangle((20, 20, PW + 20, PH + 20), 26, fill=(255, 251, 240, 255), outline=GOLD + (255,), width=4)
+    g.rounded_rectangle((20, 20, PW + 20, 110), 26, fill=RED + (255,))
+    g.rectangle((24, 80, PW + 16, 110), fill=RED + (255,))
+    ctext(g, 38, f"THÁNG {mm} · {yy}", font("bold", 40), GOLD_SOFT, PW / 2 + 20)
+    for x in (130, PW - 100):  # khoen gáy lịch
+        g.ellipse((x, 6, x + 28, 34), fill=(90, 70, 50, 255), outline=GOLD + (255,), width=3)
+    ctext(g, 104, str(dd), font("serif", 220), RED, PW / 2 + 20)
+    ctext(g, 352, thu, font("bold", 42), INK, PW / 2 + 20)
+    if am:
+        ctext(g, 412, am, font("semi", 30), (110, 98, 90), PW / 2 + 20)
+    return lay
+
+
+def s_title_moi(base, d, ln, tl, dur):
+    """Mở đầu: tờ lịch hôm qua bị bóc đi, lộ tờ hôm nay; tiêu đề lớn bên dưới."""
+    s, l = d["solar"], d["lunar"]
+    wi = d.get("weekdayIndex", THU.index(d["weekday"]) if d["weekday"] in THU else 1)
+    cy = 615
+    paste(base, lich_page(s["day"], s["month"], s["year"], d["weekday"], f"Âm lịch {l['day']}/{l['month']} · năm {d['yearCanChi']}"), CX, cy,
+          1.0, 1.0 + 0.03 * ease((tl - 0.9) / 3.0))
+    p = ease((tl - 0.15) / 0.65)
+    if p < 1:  # tờ hôm qua lật lên quanh gáy lịch
+        import datetime as _dt
+        y = _dt.date(s["year"], s["month"], s["day"]) - _dt.timedelta(days=1)
+        old = lich_page(y.day, y.month, y.year, THU[(wi + 6) % 7], f"Âm lịch {l['day'] - 1}/{l['month']}" if l["day"] > 1 else "")
+        h = max(1, int(old.height * (1 - p)))
+        sq = old.resize((int(old.width * (1 + 0.06 * p)), h), Image.BICUBIC)
+        if p > 0:
+            sq.putalpha(sq.getchannel("A").point(lambda v: int(v * (1 - 0.5 * p))))
+        base.alpha_composite(sq, (int(CX - sq.width / 2), int(cy - old.height / 2)))
+    title = ln.get("title") or ln["sub"]
+    f = font("serif", 84)
+    lay = Image.new("RGBA", (W, 300), (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    y0 = 20
+    for t in balanced(g, title, f, 900):
+        ctext(g, y0, t, f, GOLD_SOFT, CX, stroke=5, sfill=(40, 8, 8))
+        y0 += 104
+    a = ease((tl - 0.6) / 0.4)
+    paste(base, lay, W / 2, 1015, a, 0.9 + 0.1 * back((tl - 0.6) / 0.5))
+
+
+def s_hours_moi(base, d, ln, tl, dur):
+    """Giờ hoàng đạo trên mặt đồng hồ 12 con giáp: kim quay tới từng giờ tốt, ô giờ tốt sáng lên."""
+    hours = d["goodHours"]
+    lay = card(880, 860)
+    g = ImageDraw.Draw(lay)
+    cx = lay.width / 2
+    ctext(g, 60, "Giờ hoàng đạo", font("serif", 58), RED, cx)
+    ox, oy, R0 = cx, 160 + 330, 310
+    step = min(0.55, max(0.3, (dur - 1.2) / max(1, len(hours))))
+    lit = [h for k, h in enumerate(hours) if tl >= 0.6 + k * step]
+    g.ellipse((ox - R0, oy - R0, ox + R0, oy + R0), fill=(253, 244, 220, 255), outline=GOLD + (255,), width=6)
+    for h in lit:
+        a0 = -90 + h["index"] * 30 - 15
+        g.pieslice((ox - R0 + 8, oy - R0 + 8, ox + R0 - 8, oy + R0 - 8), a0, a0 + 30, fill=(232, 196, 106, 255))
+    for i in range(12):
+        a = math.radians(i * 30 - 15)
+        g.line((ox + math.sin(a) * 120, oy - math.cos(a) * 120, ox + math.sin(a) * (R0 - 6), oy - math.cos(a) * (R0 - 6)), fill=(230, 210, 160, 255), width=2)
+    g.ellipse((ox - 118, oy - 118, ox + 118, oy + 118), fill=(255, 251, 240, 255), outline=GOLD + (255,), width=3)
+    good = {h["index"] for h in lit}
+    for i, chi in enumerate(CHI12):
+        a = math.radians(i * 30)
+        x, y = ox + math.sin(a) * 235, oy - math.cos(a) * 235
+        col = RED if i in good else (150, 135, 120)
+        ctext(g, y - 34, chi, font("serif", 44 if i in good else 38), col, x)
+        rg = next((h["range"] for h in hours if h["index"] == i), None)
+        if rg and i in good:
+            ctext(g, y + 18, rg.replace("–", "-"), font("bold", 22), INK, x)
+    paste(base, lay, CX, 800, min(1, tl / 0.3), 0.92 + 0.08 * back(tl / 0.5))
+    # kim đồng hồ
+    if hours:
+        k = max(0, min(len(hours) - 1, int((tl - 0.6) / step))) if tl >= 0.6 else 0
+        cur = hours[k]["index"] * 30
+        prev = hours[k - 1]["index"] * 30 if k > 0 else cur - 60
+        u = ease((tl - 0.6 - k * step + 0.3) / 0.3) if tl >= 0.3 else 0
+        ang = math.radians(prev + (cur - prev) * u)
+        top = 800 - lay.height / 2
+        cxg, cyg = CX, top + 30 + oy
+        g2 = ImageDraw.Draw(base)
+        g2.line((cxg, cyg, cxg + math.sin(ang) * 112, cyg - math.cos(ang) * 112), fill=RED, width=12)
+        g2.ellipse((cxg - 20, cyg - 20, cxg + 20, cyg + 20), fill=RED, outline=GOLD, width=4)
+        ctext(g2, cyg + 60, "Giờ tốt", font("bold", 30), (110, 98, 90), cxg)
+
+
+def kara_words(text):
+    return text.split()
+
+
+@lru_cache(maxsize=256)
+def subtitle_kara(text, big, k):
+    """Phụ đề, k chữ đầu đã đọc (vàng), chữ thứ k đang đọc (vàng sáng), còn lại trắng."""
+    f = font("bold", 60 if big else 54)
+    tmp = ImageDraw.Draw(Image.new("RGB", (1, 1)))
+    lines = balanced(tmp, text, f, 880)
+    lh = 80 if big else 70
+    w = int(max(tw(tmp, l, f) for l in lines)) + 70
+    h = lh * len(lines) + 40
+    lay = Image.new("RGBA", (w, h), (0, 0, 0, 0))
+    g = ImageDraw.Draw(lay)
+    g.rounded_rectangle((0, 0, w - 1, h - 1), 26, fill=(28, 12, 8, 205), outline=(214, 172, 92, 220), width=2)
+    n = 0
+    sp = tw(g, " ", f)
+    for i, line in enumerate(lines):
+        x = w / 2 - tw(g, line, f) / 2
+        for word in line.split():
+            col = (255, 214, 102) if n == k else ((240, 200, 120) if n < k else (255, 250, 240))
+            g.text((x, 18 + i * lh), word, font=f, fill=col, stroke_width=1 if n == k else 0, stroke_fill=(255, 214, 102))
+            x += tw(g, word, f) + sp
+            n += 1
+    return lay
+
+
 SCENES = {"hook": s_hook, "date": s_date, "god": s_god, "hours": s_hours, "do": s_do, "avoid": s_avoid, "dir": s_dir,
           "cta": s_cta, "xung": s_xung, "story": s_story, "title": s_title}
 CARD_SCENES = {"date", "god", "hours", "do", "avoid", "dir", "cta", "xung"}
+if MOI:
+    SCENES.update(title=s_title_moi, hours=s_hours_moi)
 
 
 # ——— Ảnh nền theo ngày, chuyển động chậm (zoom/trôi) ———
@@ -581,12 +710,23 @@ def frame(script, scenes, t):
             # đoạn phụ đề chạy theo tỉ lệ số ký tự trên thời lượng giọng
             vd = max(0.5, sc["dur"] - LEAD - GAP)
             tot = sum(len(p) for p in parts)
-            acc, j = 0.0, 0
+            acc, j, a0 = 0.0, 0, 0.0
             for j, p in enumerate(parts):
+                a0 = acc
                 acc += len(p) / tot * vd
                 if tl - LEAD < acc:
                     break
-            sub = subtitle_img(parts[j], story)
+            if MOI:  # chữ đang đọc sáng lên, ước theo số ký tự của từng chữ
+                ws = parts[j].split()
+                u = max(0.0, min(0.999, (tl - LEAD - a0) / max(0.05, acc - a0)))
+                tot_c, run, kw = sum(len(x) + 1 for x in ws), 0, 0
+                for kw, wd in enumerate(ws):
+                    run += len(wd) + 1
+                    if u * tot_c < run:
+                        break
+                sub = subtitle_kara(parts[j], story, kw)
+            else:
+                sub = subtitle_img(parts[j], story)
             sa = min(ease((tl - LEAD + 0.1) / 0.2), fade)
             if sa > 0:
                 y = 1240 if kind == "story" else (1270 if kind == "title" else SUB_Y)

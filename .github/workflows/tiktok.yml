@@ -22,6 +22,10 @@ on:
         description: "Giọng VieNeu (Mai Anh, Ngọc Huyền, Đoan Trang, Trúc Ly, Ngọc Linh)"
         required: false
         default: "Mai Anh"
+      hieu_ung:
+        description: "Thử 3 hiệu ứng mới (tờ lịch bóc, đồng hồ con giáp, phụ đề sáng từng chữ)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -62,6 +66,7 @@ jobs:
       FONT_DIR: ${{ github.workspace }}/marketing/tiktok/fonts
       OUT_DIR: ${{ github.workspace }}/marketing/tiktok/out
       TTS_VOICE: ${{ inputs.voice || 'Mai Anh' }}
+      HIEU_UNG: ${{ inputs.hieu_ung && 'moi' || '' }}
     steps:
       - uses: actions/checkout@v4
 
