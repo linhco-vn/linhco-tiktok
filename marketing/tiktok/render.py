@@ -851,9 +851,7 @@ def frame(script, scenes, t):
         base.alpha_composite(_leak(), (max(0, lx), ly)) if lx >= 0 else base.alpha_composite(_leak().crop((-lx, 0, 900, 900)), (0, ly))
         base.alpha_composite(_vignette())
     base.alpha_composite(header(d.get("group") or "Lịch âm hôm nay"), (0, 150))
-    if scenes[idx]["img"]:  # ảnh tên có "tu-lieu" là ảnh tư liệu thật, không phải ảnh AI
-        tu_lieu = "tu-lieu" in os.path.basename(scenes[idx]["img"])
-        base.alpha_composite(ai_label("Ảnh tư liệu" if tu_lieu else "Hình ảnh tái hiện bằng AI"), (0, 300))
+    # Không in nhãn "ảnh AI" lên hình: khai báo AI bằng công tắc lúc đăng (TikTok, YouTube).
     for i, sc in enumerate(scenes):
         tl = t - sc["start"]
         last = i == len(scenes) - 1

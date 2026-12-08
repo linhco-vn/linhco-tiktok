@@ -580,11 +580,7 @@ def build_html(script, scenes, total, proj):
                 body.append(f'<div class="full dim clip" data-start="{sc["start"]:.3f}" data-duration="{sc["dur"]:.3f}" data-track-index="3"></div>')
             if sc["img"] and (i == 0 or not scenes[i - 1]["img"] or scenes[i - 1]["img"] != sc["img"] or i == 0):
                 pass
-        # nhãn ảnh AI / tư liệu: hiện suốt các đoạn có ảnh
-        for j, sg in enumerate(segs):
-            tl_ = "Ảnh tư liệu" if "tu-lieu" in os.path.basename(sg["img"]) else "Hình ảnh tái hiện bằng AI"
-            end = total if j == len(segs) - 1 else segs[j + 1]["start"]
-            body.append(f'<div class="ailabel clip" data-start="{sg["start"]:.3f}" data-duration="{end - sg["start"]:.3f}" data-track-index="4"><span>{E(tl_)}</span></div>')
+        # Không in nhãn "ảnh AI" lên hình: khai báo AI bằng công tắc lúc đăng (TikTok, YouTube).
 
     body.append(f'<div id="header"><img src="favicon.png"><span class="serif brand">linhco.vn</span>'
                 f'<span class="hsub">·&nbsp; {E(d.get("group") or "Lịch âm hôm nay")}</span></div>')
