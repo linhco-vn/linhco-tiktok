@@ -100,6 +100,43 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#3a0b0d}
 .spark{position:absolute;width:10px;height:10px;border-radius:50%;background:#ffe9a8;box-shadow:0 0 12px 4px rgba(255,214,102,.8)}
 .ring{pointer-events:none}
 .flash{position:absolute;left:0;top:0;width:1080px;height:1920px;background:radial-gradient(circle at 50% 45%,rgba(255,226,160,.55),rgba(255,226,160,0) 60%);opacity:0}
+/* lớp trang trí không tính khi kiểm tra chữ bị che */
+.scene,.sub,#shade,.dim,.flash,.dust,.mist,.spark,.glint,.grain,.art .b1,.art .b2,.corner,.orn,#lotus,#bgGrad,.photo,.ailabel,#band,#header,.blk .stack,.page .perf,.head .in{pointer-events:none}
+.scene *:not(.glint):not(.grain):not(.corner):not(.orn):not(.spark):not(.perf):not(.in):not(.stack){pointer-events:auto}
+.sub div,.ailabel span,#band>div,#header *{pointer-events:auto}
+.num-lining{font-variant-numeric:lining-nums}
+/* giấy dó + viền vàng đôi + góc mây */
+.art{position:absolute;overflow:hidden;border-radius:18px;background:radial-gradient(ellipse at 50% 30%,#fffaf0 0%,#f8ecd2 60%,#efdcb6 100%);
+  box-shadow:0 18px 50px rgba(0,0,0,.55),inset 0 0 60px rgba(150,100,40,.18)}
+.art .grain{position:absolute;inset:0;border-radius:18px;opacity:.35;mix-blend-mode:multiply}
+.art .b1{position:absolute;inset:10px;border:3px solid #c9a24f;border-radius:12px}
+.art .b2{position:absolute;inset:20px;border:1.5px solid rgba(201,162,79,.7);border-radius:8px}
+.art .corner{position:absolute;width:86px;height:86px}
+.atitle{position:absolute;left:0;width:100%;text-align:center;font-family:'Playfair Display',serif;font-weight:700;color:#7e1d1d;letter-spacing:1px}
+.orn{position:absolute;left:50%;transform:translateX(-50%)}
+/* lịch bóc */
+.blk{position:absolute}
+.blk .head{position:absolute;left:0;top:0;width:100%;height:118px;border-radius:16px 16px 6px 6px;
+  background:linear-gradient(180deg,#9d2420 0%,#7a1517 55%,#5c0f11 100%);box-shadow:0 8px 18px rgba(0,0,0,.45),inset 0 2px 0 rgba(255,220,160,.35)}
+.blk .head .in{position:absolute;inset:8px;border:2px solid #d9b25c;border-radius:10px}
+.blk .head .mt{position:absolute;left:0;top:0;width:100%;height:118px;line-height:118px;text-align:center;font-family:'Playfair Display',serif;font-weight:700;
+  font-size:44px;letter-spacing:6px;color:#f6dc97;font-variant-numeric:lining-nums;text-shadow:0 2px 0 #3d0808}
+.blk .stack{position:absolute;left:10px;right:10px;border-radius:0 0 10px 10px;background:#eadcbc;box-shadow:0 10px 24px rgba(0,0,0,.5)}
+.page{position:absolute;left:14px;right:14px;top:110px;border-radius:0 0 8px 8px;background:radial-gradient(ellipse at 50% 35%,#fffcf3 0%,#f9efd8 75%,#f1e2c0 100%);
+  box-shadow:0 2px 0 #d7c49b,0 4px 0 #e9dbbb,0 6px 0 #d2bf95;overflow:hidden}
+.page .perf{position:absolute;left:0;top:0;width:100%;height:14px;background:repeating-linear-gradient(90deg,transparent 0 14px,rgba(120,80,40,.25) 14px 20px)}
+.page .wd{position:absolute;left:0;width:100%;text-align:center;font-weight:700;font-size:40px;letter-spacing:8px;color:#7e1d1d}
+.page .dn{position:absolute;left:0;width:100%;text-align:center;font-family:'Playfair Display',serif;font-weight:800;color:#8e1c1c;
+  font-variant-numeric:lining-nums;text-shadow:0 3px 0 rgba(120,40,20,.15)}
+.page .lu{position:absolute;left:0;width:100%;display:flex;justify-content:center;align-items:center;gap:22px}
+.page .lu .tx{text-align:left}
+.page .lu .t1{font-size:34px;font-weight:700;color:#4a3426;line-height:44px}
+.page .lu .t2{font-size:30px;color:#7a6550;line-height:40px}
+.legend{position:absolute;left:0;width:100%;display:grid;grid-template-columns:repeat(3,240px);justify-content:center;gap:12px 14px}
+.chip{display:flex;align-items:center;justify-content:center;gap:10px;height:60px;border-radius:40px;background:linear-gradient(180deg,#fff3d1,#f3d98f);
+  border:2px solid #c9a24f;box-shadow:0 3px 8px rgba(120,80,20,.25)}
+.chip .c1{font-family:'Playfair Display',serif;font-weight:700;font-size:34px;color:#7e1d1d}
+.chip .c2{font-size:27px;font-weight:700;color:#4a3426;font-variant-numeric:lining-nums}
 .stroke{color:#f3e4b8;text-shadow:0 0 2px #280808,3px 3px 0 #280808,-3px 3px 0 #280808,3px -3px 0 #280808,-3px -3px 0 #280808,0 6px 18px rgba(0,0,0,.6)}
 """
 
@@ -121,77 +158,165 @@ def card(x, y, w, h, inner, warm=False, cid=""):
             f'{inner}<div class="glint"></div></div>')
 
 
+GRAIN = ('<svg class="grain" width="100%" height="100%"><filter id="grainF"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" seed="4"/>'
+         '<feColorMatrix values="0 0 0 0 .45  0 0 0 0 .32  0 0 0 0 .18  0 0 0 .55 0"/></filter><rect width="100%" height="100%" filter="url(#grainF)"/></svg>')
+CORNER = ('<svg class="corner" viewBox="0 0 86 86" style="{pos}"><g fill="none" stroke="#c9a24f" stroke-width="3" stroke-linecap="round">'
+          '<path d="M30 8 H78 M8 30 V78"/><path d="M8 8 m14 22 c0-12 8-22 20-22 c9 0 15 6 15 13 c0 6-5 10-10 10 c-5 0-8-4-7-8"/>'
+          '<path d="M8 8 m4 52 c0-8 4-14 10-14 c5 0 8 3 8 7"/><path d="M8 8 m52 4 c-8 0-14 4-14 10 c0 5 3 8 7 8"/></g>'
+          '<circle cx="15" cy="15" r="5" fill="#b0262a"/></svg>')
+ORN = ('<svg class="orn" width="{w}" height="22" viewBox="0 0 {w} 22" style="top:{top}px"><g stroke="#c9a24f" stroke-width="2" fill="none">'
+       '<line x1="0" y1="11" x2="{l1}" y2="11"/><line x1="{l2}" y1="11" x2="{w}" y2="11"/></g>'
+       '<path d="M{c} 1 L{c1} 11 L{c} 21 L{c0} 11 Z" fill="#b0262a" stroke="#c9a24f" stroke-width="2"/>'
+       '<circle cx="{d0}" cy="11" r="3.5" fill="#c9a24f"/><circle cx="{d1}" cy="11" r="3.5" fill="#c9a24f"/></svg>')
+
+
+def orn(w, top):
+    c = w / 2
+    return ORN.format(w=w, top=top, c=c, c0=c - 12, c1=c + 12, l1=c - 30, l2=c + 30, d0=c - 22, d1=c + 22)
+
+
+def art_frame(cid, x, y, w, h, inner):
+    """Khung giấy dó: vân giấy, viền vàng đôi, bốn góc mây."""
+    pos = ["left:14px;top:14px", "right:14px;top:14px;transform:scaleX(-1)", "left:14px;bottom:14px;transform:scaleY(-1)",
+           "right:14px;bottom:14px;transform:scale(-1,-1)"]
+    return (f'<div class="art" id="{cid}" style="left:{x - w / 2:.0f}px;top:{y - h / 2:.0f}px;width:{w}px;height:{h}px">{GRAIN}'
+            f'<div class="b1"></div><div class="b2"></div>{"".join(CORNER.format(pos=q) for q in pos)}{inner}<div class="glint"></div></div>')
+
+
 def cal_html(cid, dd, mm, yy, thu, am, x, y):
     return (f'<div class="cal" id="{cid}" style="left:{x - 260}px;top:{y - 235}px"><span class="ring" style="left:110px"></span>'
             f'<span class="ring" style="right:110px"></span><div class="band">THÁNG {mm} · {yy}</div><div class="num">{dd}</div>'
             f'<div class="thu">{E(thu)}</div><div class="am">{E(am)}</div></div>')
 
 
+MOON = ('<svg width="96" height="96" viewBox="0 0 96 96"><defs><radialGradient id="mg{k}" cx="40%" cy="35%"><stop offset="0" stop-color="#fff6d6"/>'
+        '<stop offset="1" stop-color="#e9c46a"/></radialGradient></defs><circle cx="48" cy="48" r="44" fill="url(#mg{k})" stroke="#c9a24f" stroke-width="3"/>'
+        '<circle cx="34" cy="36" r="6" fill="#e3bb5c" opacity=".5"/><circle cx="62" cy="62" r="4" fill="#e3bb5c" opacity=".5"/>'
+        '<text x="48" y="50" text-anchor="middle" dominant-baseline="central" font-family="Playfair Display" font-weight="700" '
+        'font-size="44" fill="#7e1d1d" style="font-variant-numeric:lining-nums">{n}</text></svg>')
+PAGE_H = 456
+
+
+def page_html(pid, dd, thu, ld, lm, canchi):
+    """Một tờ lịch bóc: thứ / số ngày / hoa văn / trăng âm lịch. Mỗi dòng có ô riêng, không chồng nhau."""
+    skip = ' data-bo-qua="1"' if pid.endswith("yest") else ""
+    return (f'<div class="page" id="{pid}"{skip} style="height:{PAGE_H}px"><div class="perf"></div>'
+            f'<div class="wd" style="top:30px;line-height:50px">{E(thu.upper())}</div>'
+            f'<div class="dn" style="top:86px;font-size:206px;line-height:216px">{dd}</div>'
+            f'{orn(380, 312)}'
+            f'<div class="lu" style="top:346px;height:96px">{MOON.format(k=pid, n=ld)}'
+            f'<div class="tx"><div class="t1">Tháng {lm} âm lịch</div><div class="t2">Năm {E(canchi)}</div></div></div></div>')
+
+
 def title_moi(p, ln, d, dur, fx):
     import datetime as _dt
+    import math
     s, l = d["solar"], d["lunar"]
     wi = d.get("weekdayIndex", 1)
     yd = _dt.date(s["year"], s["month"], s["day"]) - _dt.timedelta(days=1)
     title = ln.get("title") or ln["sub"]
-    out = cal_html(f"{p}today", s["day"], s["month"], s["year"], d["weekday"], f"Âm lịch {l['day']}/{l['month']} · năm {d['yearCanChi']}", CX, 615)
-    out += cal_html(f"{p}yest", yd.day, yd.month, yd.year, R.THU[(wi + 6) % 7], f"Âm lịch {l['day'] - 1}/{l['month']}" if l["day"] > 1 else "", CX, 615)
-    out += (f'<div id="{p}t" class="serif stroke" style="position:absolute;left:{CX - 460}px;top:880px;width:920px;text-align:center;'
-            f'font-size:84px;line-height:104px;white-space:nowrap">{lines_html(title, "serif", 84, 900)}</div>')
-    fx.append((f"#{p}yest", {"rotationX": 0, "opacity": 1, "transformOrigin": "50% 0%", "transformPerspective": 900},
-               {"rotationX": -100, "opacity": 0, "ease": "power2.in"}, 0.15, 0.65))
-    fx.append((f"#{p}today", {"scale": 1}, {"scale": 1.03, "ease": "none"}, 0.9, 3.0))
+    BW, top = 600, 345
+    ld_y = l["day"] - 1 if l["day"] > 1 else 30
+    lm_y = l["month"] if l["day"] > 1 else (l["month"] - 1 or 12)
+    out = (f'<div class="blk" id="{p}blk" style="left:{CX - BW / 2}px;top:{top}px;width:{BW}px;height:{110 + PAGE_H + 10}px">'
+           f'<div class="stack" style="top:118px;height:{PAGE_H + 6}px"></div>'
+           f'{page_html(p + "today", s["day"], d["weekday"], l["day"], l["month"], d["yearCanChi"])}'
+           f'{page_html(p + "yest", yd.day, R.THU[(wi + 6) % 7], ld_y, lm_y, d["yearCanChi"])}'
+           f'<div class="head"><div class="in"></div><div class="mt">THÁNG {s["month"]} · {s["year"]}</div></div></div>')
+    # tờ hôm qua bị bóc: nhấc góc, rồi bay lên và xoay đi
+    fx.append((f'tl.to("#{p}yest",{{keyframes:[{{rotation:-4,y:-6,duration:.18,ease:"power1.out"}},'
+               f'{{rotation:-26,x:160,y:-760,rotationX:-40,opacity:0,duration:.7,ease:"power2.in"}}],transformOrigin:"0% 0%",transformPerspective:900}},{{T}});', None, None, 0.15, 0))
+    fx.append((f"#{p}blk", {"scale": 1}, {"scale": 1.03, "ease": "none", "transformOrigin": "50% 0%"}, 0.9, 3.0))
     rnd = random.Random(9)
     for k in range(16):  # tia vàng bắn ra khi tờ lịch cũ bay lên
         ang = rnd.uniform(-170, -10)
-        import math
         dist = rnd.uniform(160, 360)
-        out += f'<div class="spark" id="{p}sp{k}" style="left:{CX + rnd.uniform(-240, 240):.0f}px;top:385px;opacity:0"></div>'
+        out += f'<div class="spark" id="{p}sp{k}" style="left:{CX + rnd.uniform(-260, 260):.0f}px;top:{top + 120}px;opacity:0"></div>'
         fx.append((f"#{p}sp{k}", {"x": 0, "y": 0, "opacity": 1, "scale": rnd.uniform(.6, 1.4)},
-                   {"x": math.cos(math.radians(ang)) * dist, "y": math.sin(math.radians(ang)) * dist, "opacity": 0, "scale": 0.2, "ease": "power2.out"},
-                   0.45 + rnd.uniform(0, 0.2), rnd.uniform(0.7, 1.1)))
+                   {"x": math.cos(math.radians(ang)) * dist, "y": math.sin(math.radians(ang)) * dist, "opacity": 0, "scale": 0.2, "ease": "power2.out", "immediateRender": False},
+                   0.4 + rnd.uniform(0, 0.2), rnd.uniform(0.7, 1.1)))
+    out += (f'<div id="{p}t" class="serif stroke" style="position:absolute;left:{CX - 460}px;top:932px;width:920px;text-align:center;'
+            f'font-size:84px;line-height:104px;white-space:nowrap">{lines_html(title, "serif", 84, 900)}</div>')
     fx.append((f"#{p}t", {"opacity": 0, "scale": 0.9}, {"opacity": 1, "scale": 1, "ease": "back.out(1.6)"}, 0.6, 0.5))
     return out
 
 
+PETAL = "M0,-60 C38,-92 40,-158 0,-194 C-40,-158 -38,-92 0,-60 Z"
+
+
 def hours_moi(p, d, dur, fx):
+    """Giờ hoàng đạo: la bàn đồng, 12 cánh sen; cánh giờ tốt nở vàng. Giờ cụ thể ghi ở hàng thẻ bên dưới, không đè lên vòng."""
     import math
     hours = d["goodHours"]
-    R0, ox, oy = 310, 440, 490
-    step = min(0.55, max(0.3, (dur - 1.2) / max(1, len(hours))))
     goodi = {h["index"]: h for h in hours}
-    sec, lab, lines = "", "", ""
+    C, RR = 320, 300
+    step = min(0.55, max(0.3, (dur - 1.4) / max(1, len(hours))))
+    defs = ('<defs><linearGradient id="brz" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f6dd95"/><stop offset=".35" stop-color="#b8862f"/>'
+            '<stop offset=".6" stop-color="#f3d58b"/><stop offset="1" stop-color="#8a5a1c"/></linearGradient>'
+            '<radialGradient id="dsk"><stop offset="0" stop-color="#fdf6e3"/><stop offset="1" stop-color="#eedbb2"/></radialGradient>'
+            '<linearGradient id="gp" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#e79a3c"/><stop offset=".55" stop-color="#f7c45e"/>'
+            '<stop offset="1" stop-color="#fff0b8"/></linearGradient>'
+            '<radialGradient id="sun" cx="45%" cy="40%"><stop offset="0" stop-color="#fff6c8"/><stop offset="1" stop-color="#eba53a"/></radialGradient>'
+            '<filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="6" result="b"/>'
+            '<feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>')
+    g = (f'<circle cx="{C}" cy="{C}" r="{RR - 12}" fill="url(#dsk)"/>'
+         f'<circle cx="{C}" cy="{C}" r="{RR}" fill="none" stroke="url(#brz)" stroke-width="18"/>'
+         f'<circle cx="{C}" cy="{C}" r="{RR - 14}" fill="none" stroke="#c9a24f" stroke-width="1.5"/>'
+         f'<circle cx="{C}" cy="{C}" r="218" fill="none" stroke="#d9c08a" stroke-width="1.2" stroke-dasharray="2 7"/>')
     for i in range(12):
-        a0, a1 = math.radians(i * 30 - 15), math.radians(i * 30 + 15)
-        r = R0 - 8
+        a = math.radians(i * 30 + 15)
+        g += f'<circle cx="{C + math.sin(a) * RR:.1f}" cy="{C - math.cos(a) * RR:.1f}" r="5" fill="#7a4e17"/>'
+    petals, labels = "", ""
+    for i in range(12):
+        rot = f'translate({C} {C}) rotate({i * 30})'
+        petals += (f'<g transform="{rot}"><path d="{PETAL}" fill="#f3e5c4" stroke="#d6ba80" stroke-width="1.6"/>'
+                   f'<path d="M0,-72 L0,-180" stroke="#dcc79a" stroke-width="1.4"/></g>')
         if i in goodi:
-            sec += (f'<path id="{p}sec{i}" opacity="0" fill="#e8c46a" d="M{ox} {oy} L{ox + math.sin(a0) * r:.1f} {oy - math.cos(a0) * r:.1f} '
-                    f'A{r} {r} 0 0 1 {ox + math.sin(a1) * r:.1f} {oy - math.cos(a1) * r:.1f} Z"/>')
-        lines += (f'<line x1="{ox + math.sin(a0) * 120:.1f}" y1="{oy - math.cos(a0) * 120:.1f}" x2="{ox + math.sin(a0) * (R0 - 6):.1f}" '
-                  f'y2="{oy - math.cos(a0) * (R0 - 6):.1f}" stroke="#e6d2a0" stroke-width="2"/>')
+            petals += (f'<g transform="{rot}"><g id="{p}pg{i}" opacity="0"><path d="{PETAL}" fill="url(#gp)" stroke="#c07d22" stroke-width="2" filter="url(#glow)"/>'
+                       f'<path d="M0,-72 L0,-180" stroke="#fff3c4" stroke-width="2"/></g></g>')
         a = math.radians(i * 30)
-        x, y = ox + math.sin(a) * 235, oy - math.cos(a) * 235
-        lab += f'<text id="{p}lb{i}" x="{x:.1f}" y="{y + 4:.1f}" text-anchor="middle" font-family="Playfair Display" font-weight="700" font-size="38" fill="#968778">{R.CHI12[i]}</text>'
-        if i in goodi:
-            lab += (f'<text id="{p}rg{i}" opacity="0" x="{x:.1f}" y="{y + 34:.1f}" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="700" '
-                    f'font-size="22" fill="#2b211c">{E(goodi[i]["range"].replace("–", "-"))}</text>')
-    hand = (f'<g id="{p}hand"><line x1="{ox}" y1="{oy}" x2="{ox}" y2="{oy - 112}" stroke="#7e1d1d" stroke-width="12" stroke-linecap="round"/></g>'
-            f'<circle cx="{ox}" cy="{oy}" r="20" fill="#7e1d1d" stroke="#e8c46a" stroke-width="4"/>'
-            f'<text x="{ox}" y="{oy + 70}" text-anchor="middle" font-family="Be Vietnam Pro" font-weight="700" font-size="30" fill="#6e625a">Giờ tốt</text>')
-    svg = (f'<svg width="880" height="860" style="position:absolute;left:0;top:0">'
-           f'<circle cx="{ox}" cy="{oy}" r="{R0}" fill="#fdf4dc" stroke="#e8c46a" stroke-width="6"/>{sec}{lines}'
-           f'<circle cx="{ox}" cy="{oy}" r="118" fill="#fffbf0" stroke="#e8c46a" stroke-width="3"/>{lab}{hand}</svg>')
-    inner = f'<div class="serif ctitle" style="font-size:58px;margin-top:30px;position:relative;z-index:1">Giờ hoàng đạo</div>{svg}'
-    out = card(CX, 800, 880, 860, inner, cid=f"{p}c")
-    fx.append((f"#{p}c", {"opacity": 0, "scale": 0.92}, {"opacity": 1, "scale": 1, "ease": "back.out(1.6)"}, 0, 0.5))
+        x, y = C + math.sin(a) * 246, C - math.cos(a) * 246
+        labels += (f'<text id="{p}lb{i}" x="{x:.1f}" y="{y:.1f}" text-anchor="middle" dominant-baseline="central" font-family="Playfair Display" '
+                   f'font-weight="700" font-size="34" fill="#9a8a76">{R.CHI12[i]}</text>')
+    rays = "".join(f'<line x1="{C}" y1="{C - 60}" x2="{C}" y2="{C - 74}" stroke="#e9a73c" stroke-width="5" stroke-linecap="round" '
+                   f'transform="rotate({k * 30} {C} {C})"/>' for k in range(12))
+    center = (f'<g id="{p}sun"><g id="{p}rays">{rays}</g><circle cx="{C}" cy="{C}" r="50" fill="url(#sun)" stroke="#c9862a" stroke-width="3"/></g>'
+              f'<g id="{p}moon" opacity="0"><circle cx="{C}" cy="{C}" r="50" fill="#2d3550" stroke="#c9a24f" stroke-width="3"/>'
+              f'<circle cx="{C - 4}" cy="{C}" r="36" fill="#f6e7b4"/><circle cx="{C + 12}" cy="{C - 9}" r="31" fill="#2d3550"/>'
+              f'<circle cx="{C - 22}" cy="{C + 6}" r="4" fill="#e6d49a"/></g>')
+    needle = (f'<g id="{p}hand"><path d="M{C - 6} {C - 58} L{C} {C - 176} L{C + 6} {C - 58} Z" fill="#7e1d1d" stroke="#e8c46a" stroke-width="2"/>'
+              f'<circle cx="{C}" cy="{C - 182}" r="9" fill="#e8c46a" stroke="#7e1d1d" stroke-width="3"/></g>')
+    DS, DT = 540, 136  # cỡ và vị trí la bàn trong khung
+    svg = (f'<svg width="{DS}" height="{DS}" viewBox="0 0 640 640" style="position:absolute;left:{(880 - DS) // 2}px;top:{DT}px">{defs}{g}{petals}{needle}{center}{labels}</svg>')
+    chips = "".join(f'<div class="chip" id="{p}ch{h["index"]}"><span class="c1">{E(h["chi"])}</span>'
+                    f'<span class="c2">{E(h["range"].replace("-", "–"))}</span></div>' for h in hours)
+    rows = max(1, (len(hours) + 2) // 3)
+    LT = DT + DS + 18
+    H_ = LT + rows * 60 + (rows - 1) * 12 + 46
+    inner = (f'<div class="atitle" style="top:40px;font-size:56px;line-height:68px">Giờ hoàng đạo</div>{orn(360, 112)}{svg}'
+             f'<div class="legend" style="top:{LT}px">{chips}</div>')
+    out = art_frame(f"{p}c", CX, 790, 880, H_, inner)
+    fx.append((f"#{p}c", {"opacity": 0, "scale": 0.94}, {"opacity": 1, "scale": 1, "ease": "back.out(1.4)"}, 0, 0.5))
+    fx.append((f"#{p}rays", {"rotation": 0, "svgOrigin": f"{C} {C}"}, {"rotation": 60, "ease": "none"}, 0, dur))
+    for h in hours:
+        fx.append((f"#{p}ch{h['index']}", {"opacity": 0, "y": 20}, {"opacity": 1, "y": 0, "ease": "back.out(2)"}, 0.6 + hours.index(h) * step, 0.3))
     if hours:
         prev = hours[0]["index"] * 30 - 60
-        fx.append((f"#{p}hand", {"rotation": prev, "svgOrigin": f"{ox} {oy}"}, {"rotation": prev, "ease": "none"}, 0, 0.01))
+        day = lambda ix: 3 <= ix <= 9  # Mão → Dậu: ban ngày
+        fx.append((f"#{p}hand", {"rotation": prev, "svgOrigin": f"{C} {C}"}, {"rotation": prev, "ease": "none"}, 0, 0.01))
+        cur_day = day(hours[0]["index"])
+        fx.append((f"#{p}sun", {"opacity": 1 if cur_day else 0}, {"opacity": 1 if cur_day else 0}, 0, 0.01))
+        fx.append((f"#{p}moon", {"opacity": 0 if cur_day else 1}, {"opacity": 0 if cur_day else 1}, 0, 0.01))
         for k, h in enumerate(hours):
-            cur = h["index"] * 30
-            fx.append((f"#{p}hand", {"rotation": prev, "svgOrigin": f"{ox} {oy}"}, {"rotation": cur, "ease": "power2.inOut", "immediateRender": False}, 0.3 + k * step, 0.3))
-            fx.append((f"#{p}sec{h['index']}", {"opacity": 0}, {"opacity": 1}, 0.6 + k * step, 0.15))
-            fx.append((f"#{p}rg{h['index']}", {"opacity": 0}, {"opacity": 1}, 0.6 + k * step, 0.15))
-            fx.append((f"#{p}lb{h['index']}", {"fill": "#968778"}, {"fill": "#7e1d1d", "immediateRender": False}, 0.6 + k * step, 0.15))
+            ix, cur = h["index"], h["index"] * 30
+            t = 0.3 + k * step
+            fx.append((f"#{p}hand", {"rotation": prev, "svgOrigin": f"{C} {C}"}, {"rotation": cur, "ease": "power2.inOut", "immediateRender": False}, t, 0.3))
+            fx.append((f"#{p}pg{ix}", {"opacity": 0, "scale": 0.7, "transformOrigin": "50% 100%"}, {"opacity": 1, "scale": 1.08, "ease": "back.out(2.2)"}, t + 0.3, 0.35))
+            fx.append((f"#{p}lb{ix}", {"fill": "#9a8a76"}, {"fill": "#7e1d1d", "immediateRender": False}, t + 0.3, 0.15))
+            if k and day(ix) != cur_day:
+                cur_day = day(ix)
+                fx.append((f"#{p}sun", {"opacity": 0 if cur_day else 1}, {"opacity": 1 if cur_day else 0, "immediateRender": False}, t, 0.3))
+                fx.append((f"#{p}moon", {"opacity": 1 if cur_day else 0}, {"opacity": 0 if cur_day else 1, "immediateRender": False}, t, 0.3))
             prev = cur
     return out
 
@@ -320,13 +445,14 @@ def scene_html(i, sc, d):
                  f'<div style="margin:30px auto 0;width:300px;height:300px;border-radius:50%;background:#fbe9e7;border:6px solid #b71c1c;'
                  f'display:flex;align-items:center;justify-content:center"><span class="serif" style="font-size:120px;color:#b71c1c">{E(x)}</span></div>'
                  f'<div style="text-align:center;font-size:38px;color:#6e625a;margin-top:30px">Ngày {E(d["dayCanChi"])}</div>')
-        out = card(CX, 800, 820, 560, inner, warm=True, cid=f"{p}c")
-        pop(f"#{p}c", 0, 0.85)
-        if MOI:
+        rings = ""
+        if MOI:  # vòng sóng nằm sau chữ, chỉ lan trong khoảng trống quanh ô tròn
             for k in range(3):
-                out += (f'<div class="ring" id="{p}rg{k}" style="position:absolute;left:{CX - 150}px;top:{800 - 280 + 30 + 130}px;width:300px;height:300px;'
-                        f'border-radius:50%;border:6px solid #b71c1c;opacity:0"></div>')
-                fx.append((f"#{p}rg{k}", {"scale": 1, "opacity": 0.7}, {"scale": 1.45, "opacity": 0, "ease": "power1.out"}, 0.5 + k * 0.7, 1.0))
+                rings += (f'<div class="ring" id="{p}rg{k}" style="position:absolute;left:260px;top:149px;width:300px;height:300px;'
+                          f'border-radius:50%;border:6px solid #b71c1c;opacity:0"></div>')
+                fx.append((f"#{p}rg{k}", {"scale": 1, "opacity": 0.7}, {"scale": 1.28, "opacity": 0, "ease": "power1.out"}, 0.5 + k * 0.7, 1.0))
+        out = card(CX, 800, 820, 560, rings + f'<div style="position:relative;z-index:1">{inner}</div>', warm=True, cid=f"{p}c")
+        pop(f"#{p}c", 0, 0.85)
     elif kind == "cta":
         inner = ('<div style="text-align:center;margin-top:60px"><img src="favicon.png" style="width:170px;height:170px"></div>'
                  '<div class="serif ctitle" style="font-size:104px;line-height:130px">linhco.vn</div>'
@@ -501,6 +627,10 @@ def main():
     shutil.copy(os.path.join(HF_HOME, "node_modules", "gsap", "dist", "gsap.min.js"), proj)
     with open(os.path.join(proj, "index.html"), "w", encoding="utf-8") as f:
         f.write(build_html(script, scenes, total, proj))
+    if os.environ.get("KIEM_TRA_DE", "1") != "0":  # chữ bị đè → dừng, không dựng video
+        chk = subprocess.run(["node", os.path.join(HERE, "kiem_tra_de.mjs"), proj, "0.1"], env={**os.environ, "HF_HOME": HF_HOME})
+        if chk.returncode:
+            sys.exit("Dừng: có chữ bị đè (xem danh sách ở trên).")
     if "--html" in sys.argv:  # chỉ dựng HTML để xem thử
         print(proj)
         return
