@@ -56,19 +56,24 @@ CẢNH [tuổi xung]: Ngày Đinh Mão xung tuổi Dậu.
 CẢNH [kết]: 80 năm, xin cùng tri ân những thế hệ đã ngã xuống vì độc lập. Lưu lại video này để nhớ ngày 19/12. Lịch âm mỗi ngày có tại linhco.vn.
 
 ### NGÀY: 2026-12-22
-TIÊU ĐỀ: Một ngày, hai đội quân ra đời
-CẢNH [mở đầu]: Cùng một ngày 22/12, cách nhau 156 năm, hai đội quân đã ra đời trên đất Việt.
-CẢNH [chuyện]: Năm 1788, 29 vạn quân Thanh tràn sang nước ta.
-CẢNH [chuyện]: Ngày hai mươi lăm tháng Một năm Mậu Thân, tức ngày 22/12/1788, tại núi Bân, Nguyễn Huệ lập đàn tế cáo trời đất, lên ngôi Hoàng đế, niên hiệu Quang Trung.
-CẢNH [chuyện]: Ngay sau đó, đoàn quân thần tốc tiến ra Bắc, và mùa xuân Kỷ Dậu năm 1789, đại phá quân Thanh.
-CẢNH [chuyện]: 156 năm sau, ngày 22/12/1944, tại một khu rừng ở Cao Bằng, Đội Việt Nam Tuyên truyền Giải phóng quân được thành lập.
-CẢNH [chuyện]: Đội chỉ có 34 chiến sĩ, do đồng chí Võ Nguyên Giáp trực tiếp tổ chức và chỉ huy. Đó là tiền thân của Quân đội nhân dân Việt Nam hôm nay.
-CẢNH [chuyện]: Ngày 22/12 cũng là Ngày hội Quốc phòng toàn dân.
-CẢNH [chuyện]: Và thêm một điều đặc biệt: hôm nay là Đông Chí, ngày ngắn nhất, đêm dài nhất trong năm.
-CẢNH [chuyện]: Người xưa gọi đó là lúc âm cực dương sinh. Từ đêm dài nhất, ánh sáng bắt đầu trở lại.
-CẢNH [chuyện]: Về lịch, hôm nay là ngày Canh Ngọ, mười bốn tháng Một âm lịch, ngày Nguyệt Kỵ, trực Phá.
-CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
+TIÊU ĐỀ: 34 người lính dưới tán rừng Cao Bằng
+CẢNH [mở đầu]: Ngày 22/12/1944, giữa một khu rừng ở Cao Bằng, 34 người lính đứng dưới lá cờ đỏ sao vàng. 82 năm sau, đội quân ấy đã đi qua những chặng đường nào?
+CẢNH [chuyện]: Họ là Đội Việt Nam Tuyên truyền Giải phóng quân. Hành trang chỉ là chiếc ba lô cói và vài khẩu súng thô sơ.
+CẢNH [chuyện]: Tại khu rừng mang tên Trần Hưng Đạo, đồng chí Võ Nguyên Giáp tuyên bố thành lập đội. Đó là tiền thân của Quân đội nhân dân Việt Nam.
+CẢNH [chuyện]: Căn cứ chỉ là những lán tranh giữa rừng, nhưng chỉ ba ngày sau, đội đã đánh thắng trận đầu ở Phai Khắt và Nà Ngần.
+CẢNH [chuyện]: Đội quân ấy lớn lên trong vòng tay của dân, từ nắm cơm, gói bánh người mẹ vùng cao trao tận tay.
+CẢNH [chuyện]: Mười năm sau, những đoàn xe đạp thồ của dân công cùng bộ đội tiến lên Điện Biên.
+CẢNH [chuyện]: Năm mươi sáu ngày đêm bám trận địa giữa núi rừng Tây Bắc.
+CẢNH [chuyện]: Chiều 7/5/1954, lá cờ Quyết chiến Quyết thắng tung bay trên nóc hầm De Castries.
+CẢNH [chuyện]: Rồi những đoàn xe vượt Trường Sơn, nối hậu phương với tiền tuyến suốt những năm chống Mỹ.
+CẢNH [chuyện]: Mùa xuân năm 1975, đất nước thống nhất. Những người mẹ được ôm con trở về sau bao năm xa cách.
+CẢNH [chuyện]: Hôm nay, người lính vẫn đứng nơi biên giới, giữ gìn từng cột mốc.
+CẢNH [chuyện]: Ngoài khơi xa, ở Trường Sa, người lính hải quân giữ từng hòn đảo của Tổ quốc.
+CẢNH [chuyện]: Khi bão lũ về, bộ đội lại có mặt, lội nước cứu dân.
+CẢNH [chuyện]: Những người lính năm xưa giờ tóc đã bạc, vẫn kể cho lớp trẻ nghe chuyện ngày ấy.
+CẢNH [chuyện]: Và có những người đã nằm lại mãi mãi, để chúng ta có ngày hôm nay.
+CẢNH [giờ tốt]: Về lịch, hôm nay là ngày Canh Ngọ, mười bốn tháng Một âm lịch. Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Nên phá dỡ nhà cũ, dọn bỏ đồ hỏng.
 CẢNH [nên tránh]: Tránh cưới hỏi, khai trương, ký kết, việc lớn.
 CẢNH [tuổi xung]: Ngày Canh Ngọ xung tuổi Tý.
-CẢNH [kết]: Gửi lời chúc tới những người lính bạn biết trong phần bình luận nhé. Chúc mừng ngày 22/12!
+CẢNH [kết]: Hôm nay cũng là Ngày hội Quốc phòng toàn dân và tiết Đông Chí. Gửi lời chúc tới những người lính bạn biết trong phần bình luận nhé!
