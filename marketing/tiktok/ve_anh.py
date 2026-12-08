@@ -24,7 +24,8 @@ BAT_DAU_CLOUDFLARE = dt.date(2026, 12, 1)
 LLM = ["@cf/meta/llama-3.3-70b-instruct-fp8-fast", "@cf/meta/llama-3.1-8b-instruct"]
 IMG = "@cf/black-forest-labs/flux-1-schnell"
 STYLE = ("realistic photography, Vietnam, natural light, warm and peaceful mood, rich but natural colors, fine detail, "
-         "vertical composition with the main subject in the center, absolutely no text, no letters, no writing, no Chinese characters, no signs, no shop signboards, no lanterns, no watermark, no flags, no weapons, no faces")
+         "vertical composition with the main subject in the center, absolutely no text, no letters, no writing, no Chinese characters, "
+         "no calligraphy, no signboards with words, no watermark, no flags, no weapons, no faces")
 SYS = ("You write prompts for an image generator. Read one Vietnamese narration line from a daily lunar-calendar video "
        "and describe ONE calm, beautiful photo that fits its mood, set in Vietnam: countryside, rivers, rice fields, pagodas, "
        "temples, traditional houses, lotus, Tet flowers, sky, seasons, everyday village life seen from a distance. "
@@ -70,34 +71,25 @@ def mo_ta(cau):
 
 
 SYS_NGAY = ("You plan the photos for one short daily lunar-calendar video set in Vietnam. You get the numbered Vietnamese "
-    "narration lines. Write ONE photo description per line (same count, same order), each matching its own line. Rules: "
-    "every photo must show a DIFFERENT subject and place, with concrete visible details that fit the meaning and time of day of its line. "
-    "You may take inspiration from the idea list given, but do not use every idea and invent your own too. "
-    "Lotus may appear at most once, the moon at most once. "
-    "Vary time of day and framing (close-up object, medium scene, wide landscape). Use symbolic scenery for historical or political "
-    "events, never soldiers, flags or weapons. Never include objects that usually carry writing (radios, newspapers, "
-    "signboards, banners, books, calligraphy, temple or pagoda gates, shrines with inscriptions, shop fronts, "
-    "market stalls with price boards, menus, street scenes, town or city streets, alleys with shops, lanterns of any kind). Prefer countryside, nature, homes and still-life. People only from behind or far away, no faces. "
-    "Describe only what is visible; no abstract words like resistance, unity, symbolizing. "
-    "Each description 20-35 English words. "
-    "Answer ONLY a JSON array of strings.")
-
-
-Y_TUONG = ["a clay teapot on a wooden tray", "an oil lamp on a windowsill", "a conical hat on a bamboo fence", "a bowl of rice on a straw mat",
-    "a market stall with vegetables", "a wooden ferry boat on a river", "an old banyan tree by a village pond", "farmers far away in a rice field",
-    "a family meal tray on a wooden bed", "Tet peach blossom branch", "a kite over a harvested field", "a bamboo-lined village lane",
-    "terraced rice fields in the mountains", "a tiled-roof house in morning mist", "a water buffalo grazing at sunset", "fishing nets drying on a beach",
-    "a well in a brick courtyard", "a bicycle loaded with flowers", "a basket of ripe fruit", "a stone bridge over a stream",
-    "chrysanthemums in a clay pot", "a wood fire in a rural kitchen", "rain on banana leaves", "a misty limestone bay with boats",
-    "a hammock under coconut palms", "steaming sticky rice in a bamboo steamer", "a lone tree on a hill", "a bowl of oranges on an old wooden table by a window",
-    "ducks crossing a country road", "an incense bundle drying in the sun", "a winding river seen from above", "pine forest on a highland hill",
-    "a mother's hands weaving bamboo", "a calm lake at dawn", "red chillies drying on a tray", "a candle flame in the dark"]
+    "narration lines. Write ONE photo description per line (same count, same order). "
+    "MOST IMPORTANT: each photo must show what its own line is about, so a viewer instantly sees the link: the concrete object, "
+    "activity, place or custom the line names (opening a shop -> a wooden shop door being opened with fresh flowers; "
+    "wedding -> betel and areca trays and red wedding gift boxes; building a house -> bricks and a new house frame; "
+    "planting trees -> hands planting a sapling; moving house -> belongings packed in a new home; travel -> a road or boat departing; "
+    "funeral or burial -> incense smoke over a quiet field; good hours -> sunrise or a clock-like sundial in a courtyard; "
+    "a zodiac animal -> that animal in a Vietnamese setting; folk paintings -> colourful Dong Ho style woodblock prints without text; "
+    "worship on the first or fifteenth lunar day -> an ancestral altar with incense, fruit and flowers; full moon -> moon over a village). "
+    "Altars, offerings, pagodas, shops, markets, lanterns and village streets ARE allowed, but with NO visible writing: "
+    "no couplets, no calligraphy panels, no signboards, no banners, no labels, no book pages. "
+    "When a line is abstract, show the everyday Vietnamese scene that the custom is about. "
+    "Keep it Vietnamese (not Chinese or Japanese style). After relevance, vary framing (close-up, medium, wide) and time of day. "
+    "For historical, political or person-related lines use a symbolic still-life or landscape: never soldiers, flags, weapons, "
+    "portraits or real people. People only from behind or far away, no faces. Describe only what is visible, "
+    "no abstract words. Each description 20-35 English words. Answer ONLY a JSON array of strings.")
 
 
 def mo_ta_ngay(cau, ngay=""):
-    import random
-    goi_y = random.Random(ngay).sample(Y_TUONG, 8)
-    noi = "\n".join(f"{i + 1}. {c}" for i, c in enumerate(cau)) + "\n\nIdeas: " + "; ".join(goi_y)
+    noi = "\n".join(f"{i + 1}. {c}" for i, c in enumerate(cau))
     for m in LLM:
         try:
             r = call(m, {"messages": [{"role": "system", "content": SYS_NGAY}, {"role": "user", "content": noi}], "max_tokens": 900})
@@ -135,11 +127,16 @@ def mo_dau_thuong(iso):
 
 
 LICH = "Phần lịch cuối video: giờ tốt, việc nên làm, nên tránh trong ngày. Cảnh tĩnh lặng, ấm áp, nhẹ nhàng."
-TOI_DA = 14
+TOI_DA = 18
+# Từ 8/12/2026 mỗi thẻ lịch có ảnh riêng, xếp SAU các ảnh cũ để ảnh đã có (ChatGPT, đã vẽ) vẫn đúng chỗ:
+# [mở đầu] [chuyện…] [phần lịch/kết] [nên làm] [nên tránh] [giờ tốt] [tuổi xung] [hướng] [ảnh bìa]. script.py chia ảnh đúng thứ tự này.
+THE = [("nên làm", "Minh họa việc NÊN LÀM hôm nay: "), ("nên tránh", "Minh họa việc NÊN TRÁNH hôm nay (cảnh nhẹ nhàng, không u ám): "),
+       ("giờ tốt", "Minh họa giờ đẹp trong ngày, ánh sáng đúng buổi được nhắc: "), ("tuổi xung", "Minh họa con giáp được nhắc tới, đặt trong khung cảnh Việt Nam: "),
+       ("hướng", "Minh họa hướng xuất hành, con đường mở ra phía trước: ")]
 
 
 def kich_ban(le=False):
-    """{ngày: [lời cho từng ảnh]} theo đúng thứ tự render.py đổi ảnh.
+    """{ngày: [lời cho từng ảnh]} theo đúng thứ tự script.py/render.py dùng ảnh.
     le=True: kịch bản video ngày lễ (stories/dac-biet-*.txt); le=False: kịch bản video lịch hằng ngày."""
     out = {}
     for f in sorted(glob.glob(os.path.join(HERE, "stories", "*.txt"))):
@@ -148,11 +145,18 @@ def kich_ban(le=False):
         txt = open(f, encoding="utf-8").read()
         for block in re.split(r"^### NGÀY: ", txt, flags=re.M)[1:]:
             iso = block.split("\n", 1)[0].strip()
+            tieu_de = (re.search(r"^TIÊU ĐỀ: (.*)$", block, re.M) or [None, ""])[1].strip()
             canh = [(k.strip(), t.strip()) for k, t in re.findall(r"^CẢNH \[([^\]]+)\]: (.*)$", block, re.M)]
-            dau = [t for k, t in canh[:1] if k in ("mở đầu", "tiêu đề")] or [(re.search(r"^TIÊU ĐỀ: (.*)$", block, re.M) or [None, ""])[1]]
+            dau = [t for k, t in canh[:1] if k in ("mở đầu", "tiêu đề")] or [tieu_de]
             chuyen = [t for k, t in canh if k == "chuyện"]
             the = [k for k, _ in canh if k not in ("mở đầu", "tiêu đề", "chuyện")]
-            out[iso] = (dau + chuyen + ([LICH] if the else []))[:TOI_DA]
+            cua = dict(canh)
+            ket = f"Cảnh cuối video, ấm cúng, gần gũi: {cua['kết']}" if not le and "kết" in cua else LICH
+            ds = dau + chuyen + ([ket] if the else [])
+            if not le and the:
+                ds += [tien_to + cua[k] for k, tien_to in THE if k in cua]
+                ds.append(f"Ảnh bìa đầu video lịch hôm nay, gợi đúng chủ đề '{tieu_de}': {dau[0]}")
+            out[iso] = ds[:TOI_DA]
     return out
 
 

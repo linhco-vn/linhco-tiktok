@@ -266,16 +266,24 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
         else:
             ket.append(ln)
     last = max(n_img - 1, 0)
+    # Cách chia ảnh mới (từ 8/12/2026, khi ngày có đủ ảnh – xem ve_anh.kich_ban): mỗi thẻ lịch một ảnh riêng, câu mở có ảnh bìa riêng.
+    # [mở đầu] [chuyện…] [phần lịch/kết] [nên làm] [nên tránh] [giờ tốt] [tuổi xung] [hướng] [ảnh bìa]
+    cards = [k for k in ("do", "avoid", "hours", "xung", "dir") if the[k]]
+    n_ch = len(chuyen)
+    moi = n_img >= n_ch + 1 + len(cards) + 1
+    k_ket = n_ch if moi else last
+    k_bia = n_ch + 1 + len(cards) if moi else 0
+    the_img = {k: (n_ch + 1 + i if moi else last) for i, k in enumerate(cards)}
     mo = cau_mo(d, do, avoid)
     # Chữ lớn khung đầu (TikTok hay lấy làm ảnh bìa): đúng câu người xem hay gõ tìm. Ngày đã có trên nhãn bên dưới.
-    out = [{"scene": "title", "title": "Hôm nay nên làm gì, kiêng gì?", "sub": mo, "tts": say(mo), "imgi": 0}]
+    out = [{"scene": "title", "title": "Hôm nay nên làm gì, kiêng gì?", "sub": mo, "tts": say(mo), "imgi": k_bia}]
     for k in ("do", "avoid", "hours", "xung", "dir"):
-        out += [dict(ln, imgi=last) for ln in the[k]]
+        out += [dict(ln, imgi=the_img.get(k, last)) for ln in the[k]]
     out += chuyen
-    out += [dict(ln, imgi=last) for ln in ket]
+    out += [dict(ln, imgi=k_ket) for ln in ket]
     # Hẹn người xem quay lại: kênh gần như toàn người xem mới, chưa có người xem thường xuyên.
     hen = "Sáng nào Linh Cơ cũng có lịch hôm nay. Theo dõi kênh để xem mỗi ngày nhé!"
-    out.append({"scene": "cta", "sub": hen, "tts": say(hen), "imgi": last})
+    out.append({"scene": "cta", "sub": hen, "tts": say(hen), "imgi": k_ket})
     return out
 
 
