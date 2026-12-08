@@ -23,4 +23,7 @@ if (!target) {
 const [y, m, d] = target.split("-").map(Number);
 const day = await A.day(d, m, y);
 if (!day) { console.error("Không có dữ liệu cho ngày", target); process.exit(1); }
-process.stdout.write(JSON.stringify({ iso: target, ...day }, null, 1));
+// Âm lịch của ngày hôm sau: để nhận ra ngày cuối năm âm (Tất niên, đêm Giao thừa).
+const t = new Date(Date.UTC(y, m - 1, d + 1));
+const next = await A.day(t.getUTCDate(), t.getUTCMonth() + 1, t.getUTCFullYear()).catch(() => null);
+process.stdout.write(JSON.stringify({ iso: target, ...day, nextLunar: next ? next.lunar : null }, null, 1));

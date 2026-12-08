@@ -185,10 +185,55 @@ def de_hieu(items, n):
     return out[:n]
 
 
+# Ngày lễ lớn trong năm, đọc ở đầu video lịch hằng ngày (chỉ nêu tên, không kể chuyện: chuyện để video lễ riêng).
+LE_DUONG = {
+    (1, 1): "Tết Dương lịch", (9, 1): "Ngày Học sinh, Sinh viên Việt Nam", (3, 2): "Ngày thành lập Đảng Cộng sản Việt Nam",
+    (14, 2): "Lễ Tình nhân", (27, 2): "Ngày Thầy thuốc Việt Nam", (8, 3): "Ngày Quốc tế Phụ nữ",
+    (26, 3): "Ngày thành lập Đoàn Thanh niên Cộng sản Hồ Chí Minh",
+    (30, 4): "Ngày Giải phóng miền Nam, thống nhất đất nước", (1, 5): "Ngày Quốc tế Lao động",
+    (7, 5): "Ngày chiến thắng Điện Biên Phủ", (19, 5): "Ngày sinh Chủ tịch Hồ Chí Minh", (1, 6): "Ngày Quốc tế Thiếu nhi",
+    (21, 6): "Ngày Báo chí Cách mạng Việt Nam", (28, 6): "Ngày Gia đình Việt Nam", (27, 7): "Ngày Thương binh, Liệt sĩ",
+    (19, 8): "Ngày Cách mạng Tháng Tám", (2, 9): "Quốc khánh", (10, 10): "Ngày Giải phóng Thủ đô",
+    (13, 10): "Ngày Doanh nhân Việt Nam", (20, 10): "Ngày Phụ nữ Việt Nam", (20, 11): "Ngày Nhà giáo Việt Nam",
+    (23, 11): "Ngày Di sản Văn hóa Việt Nam", (19, 12): "Ngày Toàn quốc kháng chiến",
+    (22, 12): "Ngày thành lập Quân đội nhân dân Việt Nam", (24, 12): "Đêm Giáng sinh", (25, 12): "Lễ Giáng sinh",
+}
+LE_AM = {  # (ngày, tháng) âm lịch, chỉ tháng thường (không nhuận)
+    (1, 1): "Mùng Một Tết Nguyên đán", (2, 1): "Mùng Hai Tết", (3, 1): "Mùng Ba Tết", (15, 1): "Tết Nguyên tiêu, Rằm tháng Giêng",
+    (3, 3): "Tết Hàn thực", (10, 3): "Giỗ Tổ Hùng Vương", (15, 4): "Lễ Phật đản", (5, 5): "Tết Đoan ngọ",
+    (7, 7): "Lễ Thất tịch", (15, 7): "Lễ Vu Lan, Rằm tháng Bảy", (15, 8): "Tết Trung thu", (15, 10): "Tết Hạ nguyên, Rằm tháng Mười",
+    (23, 12): "ngày ông Công ông Táo về trời",
+}
+
+
+def ngay_le(d):
+    """Các ngày lễ, tiết khí, mùng Một, Rằm rơi vào hôm nay (dương lịch và âm lịch)."""
+    s, l = d["solar"], d["lunar"]
+    out = []
+    if (s["day"], s["month"]) in LE_DUONG:
+        out.append(LE_DUONG[(s["day"], s["month"])])
+    am = None if l.get("leap") else LE_AM.get((l["day"], l["month"]))
+    nx = d.get("nextLunar") or {}
+    if l["month"] == 12 and not l.get("leap") and nx.get("day") == 1 and nx.get("month") == 1:
+        am = "ngày Tất niên, đêm nay Giao thừa"
+    if am:
+        out.append(am)
+    elif l["day"] == 15:
+        out.append(f"Rằm {lunar_month(l['month'], l['leap'])}")
+    elif l["day"] == 1:
+        out.append(f"mùng Một {lunar_month(l['month'], l['leap'])}")
+    if d.get("solarTermStart") and d.get("solarTerm"):
+        out.append(f"tiết {d['solarTerm']}")
+    return out
+
+
 def cau_mo(d, do, avoid):
     """Câu mở đầu: thứ, ngày, tốt hay xấu, hôm nay hợp gì, tránh gì (lấy từ dữ liệu lịch)."""
     s = d["solar"]
     cau = f"{d['weekday']}, {s['day']}/{s['month']}. "
+    le = ngay_le(d)
+    if le:
+        cau += f"Hôm nay là {join_vi(le)}. "
     cau += "Ngày hoàng đạo, ngày tốt." if d["hoangDao"] else "Ngày hắc đạo, việc lớn nên thận trọng."
     if d.get("tamNuong"):
         cau += " Trùng ngày Tam Nương, việc lớn nên cân nhắc."
@@ -267,8 +312,8 @@ def build_template(d: dict) -> dict:
     lines = [
         {"scene": "hook", "sub": hook},
         {"scene": "date",
-         "sub": f"{date_sub}, tức {lunar_say}. Ngày {d['dayCanChi']}, tháng {d['monthCanChi']}, năm {d['yearCanChi']}.",
-         "tts": f"{date_say}, tức {lunar_say}. Ngày {d['dayCanChi']}, tháng {d['monthCanChi']}, năm {d['yearCanChi']}."},
+         "sub": f"{date_sub}, tức {lunar_say}." + (f" Hôm nay là {join_vi(ngay_le(d))}." if ngay_le(d) else "") + f" Ngày {d['dayCanChi']}, tháng {d['monthCanChi']}, năm {d['yearCanChi']}.",
+         "tts": f"{date_say}, tức {lunar_say}." + (f" Hôm nay là {join_vi(ngay_le(d))}." if ngay_le(d) else "") + f" Ngày {d['dayCanChi']}, tháng {d['monthCanChi']}, năm {d['yearCanChi']}."},
         {"scene": "god",
          "sub": (f"Ngày hoàng đạo {d['dayGod']}, trực {d['truc']}." if d["hoangDao"]
                  else f"Ngày hắc đạo {d['dayGod']}, trực {d['truc']}.")
@@ -292,8 +337,9 @@ def build_template(d: dict) -> dict:
 
 def caption(d, hook, hours, do, avoid):
     s, l = d["solar"], d["lunar"]
-    return "\n".join([
+    return "\n".join([x for x in [
         f"{hook} 🙏",
+        f"🎉 Hôm nay: {join_vi(ngay_le(d))}" if ngay_le(d) else None,
         f"📅 {d['weekday']} {s['day']}/{s['month']}/{s['year']} – âm lịch {l['day']}/{l['month']}{' nhuận' if l['leap'] else ''}, ngày {d['dayCanChi']}",
         f"⏰ Giờ hoàng đạo: {', '.join(hours)}",
         f"✅ Nên: {', '.join(do).lower()}" if do else "",
@@ -302,7 +348,7 @@ def caption(d, hook, hours, do, avoid):
         "Nội dung tham khảo theo quan niệm dân gian.",
         "",
         "#lichamhomnay #homnaynenlamgi #lichvannien #ngaytot #giohoangdao #xemngaytot #tamlinh #linhco",
-    ]).replace("\n\n\n", "\n\n")
+    ] if x is not None]).replace("\n\n\n", "\n\n")
 
 
 TOPIC_LABEL = {"mở đầu": "title", "chuyện": "story", "kết": "cta"}
