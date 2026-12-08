@@ -80,11 +80,12 @@ SYS_NGAY = ("You plan the photos for one short daily lunar-calendar video set in
     "a zodiac animal -> that animal in a Vietnamese setting; folk paintings -> colourful Dong Ho style woodblock prints without text; "
     "worship on the first or fifteenth lunar day -> an ancestral altar with incense, fruit and flowers; full moon -> moon over a village). "
     "Altars, offerings, pagodas, shops, markets, lanterns and village streets ARE allowed, but with NO visible writing: "
-    "no couplets, no calligraphy panels, no signboards, no banners, no labels, no book pages. "
+    "no couplets, no calligraphy panels, no signboards, no banners, no labels, no book pages. NEVER mention signs, notices, "
+    "posters, lanterns with characters or anything written in the description. For things to AVOID, show a calm everyday alternative scene, not a warning. "
     "When a line is abstract, show the everyday Vietnamese scene that the custom is about. "
     "Keep it Vietnamese (not Chinese or Japanese style). After relevance, vary framing (close-up, medium, wide) and time of day. "
     "For historical, political or person-related lines use a symbolic still-life or landscape: never soldiers, flags, weapons, "
-    "portraits or real people. People only from behind or far away, no faces. Describe only what is visible, "
+    "portraits or real people. People only from behind, as small far figures, or just their hands; never a face. Describe only what is visible, "
     "no abstract words. Each description 20-35 English words. Answer ONLY a JSON array of strings.")
 
 
@@ -131,7 +132,7 @@ TOI_DA = 18
 # Từ 8/12/2026 mỗi thẻ lịch có ảnh riêng, xếp SAU các ảnh cũ để ảnh đã có (ChatGPT, đã vẽ) vẫn đúng chỗ:
 # [mở đầu] [chuyện…] [phần lịch/kết] [nên làm] [nên tránh] [giờ tốt] [tuổi xung] [hướng] [ảnh bìa]. script.py chia ảnh đúng thứ tự này.
 THE = [("nên làm", "Minh họa việc NÊN LÀM hôm nay: "), ("nên tránh", "Minh họa việc NÊN TRÁNH hôm nay (cảnh nhẹ nhàng, không u ám): "),
-       ("giờ tốt", "Minh họa giờ đẹp trong ngày, ánh sáng đúng buổi được nhắc: "), ("tuổi xung", "Minh họa con giáp được nhắc tới, đặt trong khung cảnh Việt Nam: "),
+       ("giờ tốt", "Minh họa giờ đẹp trong ngày, ánh sáng đúng buổi được nhắc: "), ("tuổi xung", "Minh họa con giáp BỊ XUNG (con vật đứng ngay sau chữ 'xung tuổi', không phải con giáp của ngày), đặt trong khung cảnh làng quê Việt Nam: "),
        ("hướng", "Minh họa hướng xuất hành, con đường mở ra phía trước: ")]
 
 
@@ -160,10 +161,33 @@ def kich_ban(le=False):
     return out
 
 
+def ve_lai(iso, so):
+    """Vẽ lại các ảnh số `so` (đánh từ 1) của ngày iso: viết lại mô tả cả ngày theo lệnh mới rồi chỉ vẽ đè những ảnh đó."""
+    cau = kich_ban().get(iso)
+    thu_muc = os.path.join(HERE, "assets", "days", iso)
+    if not cau or not so:
+        print(iso, "không có kịch bản hoặc chưa chọn ảnh"); return
+    cac_mo_ta = mo_ta_ngay(cau, iso)
+    f_mt = os.path.join(thu_muc, "mo-ta.json")
+    cu = {m["anh"]: m for m in (json.load(open(f_mt, encoding="utf-8")) if os.path.exists(f_mt) else [])}
+    for k in so:
+        if not 1 <= k <= len(cau):
+            continue
+        ve(cac_mo_ta[k - 1]).save(os.path.join(thu_muc, f"{k:02d}.jpg"), quality=86)
+        cu[f"{k:02d}.jpg"] = {"anh": f"{k:02d}.jpg", "loi_doc": cau[k - 1], "mo_ta": cac_mo_ta[k - 1]}
+        print(f"{iso} {k:02d} (vẽ lại): {cac_mo_ta[k - 1]}", flush=True)
+    json.dump([cu[x] for x in sorted(cu)], open(f_mt, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--tu"); ap.add_argument("--den"); ap.add_argument("--thu"); ap.add_argument("--ngay")
+    ap.add_argument("--lai", help="vẽ lại ảnh của một ngày, vd 2026-12-09"); ap.add_argument("--so", help="số ảnh cần vẽ lại, vd 5,8,10")
     a = ap.parse_args()
+    if a.lai:
+        if not ACC or not TOK:
+            print("Chưa có khóa Cloudflare – bỏ qua"); return
+        ve_lai(a.lai, [int(x) for x in (a.so or "").split(",") if x.strip().isdigit()]); return
     if not ACC or not TOK:
         print("Chưa có khóa Cloudflare (CF_ACCOUNT_ID / CF_AI_TOKEN) – bỏ qua vẽ ảnh"); return
     kb, kb_le = kich_ban(), kich_ban(le=True)
