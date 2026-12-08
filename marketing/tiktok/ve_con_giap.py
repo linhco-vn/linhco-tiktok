@@ -17,7 +17,8 @@ KIEU = {
                "(vermilion red, ochre yellow, leaf green, indigo), printed on cream diep paper with subtle shimmering seashell texture, "
                "the whole animal centered with margin around it, a few simple folk decorative motifs"),
     "dong": ("round antique bronze medallion with {a} in high relief, polished gold-bronze metal with dark patina in the recesses, "
-             "ornate cloud pattern border ring, centered on a plain deep dark background, soft studio light, highly detailed"),
+             "ornate cloud pattern border ring, centered on a plain deep dark background, soft studio light, highly detailed, viewed straight on from the front (flat, not tilted), "
+             "the medallion fills most of the image, the inner field shows only the animal and clouds, no inscription anywhere on the medallion"),
     "mau_nuoc": ("delicate watercolor and ink painting of {a}, soft fluid ink lines, gentle color washes, on cream rice paper, "
                  "lots of empty space, the whole animal centered, elegant and calm"),
     "son_mai": ("Vietnamese lacquer painting (son mai) of {a}, gold leaf and crushed eggshell inlay on glossy deep red and black lacquer, "

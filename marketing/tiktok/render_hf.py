@@ -241,6 +241,8 @@ def title_moi(p, ln, d, dur, fx):
     return out
 
 
+CG_KEYS = ["ty", "suu", "dan", "mao", "thin", "ty2", "ngo", "mui", "than", "dau", "tuat", "hoi"]
+PROJ = "."
 PETAL = "M0,-60 C38,-92 40,-158 0,-194 C-40,-158 -38,-92 0,-60 Z"
 
 
@@ -267,7 +269,37 @@ def hours_moi(p, d, dur, fx):
         a = math.radians(i * 30 + 15)
         g += f'<circle cx="{C + math.sin(a) * RR:.1f}" cy="{C - math.cos(a) * RR:.1f}" r="5" fill="#7a4e17"/>'
     petals, labels = "", ""
-    for i in range(12):
+    cg_dir = os.path.join(HERE, "assets", "con-giap", "dong")
+    tem = all(os.path.exists(os.path.join(cg_dir, f"dong-{k}.png")) for k in CG_KEYS)
+    if tem:  # 12 tem đồng con giáp xếp quanh vòng; giờ tốt thì tem sáng và to lên
+        os.makedirs(os.path.join(PROJ, "cg"), exist_ok=True)
+        from PIL import Image as _I
+        RM, TS = 228, 104
+        defs = defs.replace("</defs>", f'<clipPath id="tc"><circle cx="0" cy="0" r="{TS / 2}"/></clipPath>'
+                            '<filter id="dimf"><feColorMatrix type="saturate" values="0.15"/></filter></defs>')
+        g += f'<circle cx="{C}" cy="{C}" r="{RM + TS / 2 + 8}" fill="none" stroke="#c9a24f" stroke-width="1.2" stroke-dasharray="2 7"/>'
+        for i, k in enumerate(CG_KEYS):
+            dst = os.path.join(PROJ, "cg", f"{k}.jpg")
+            if not os.path.exists(dst):
+                im = _I.open(os.path.join(cg_dir, f"dong-{k}.png")).convert("RGB")
+                # tìm đúng khung tem (phần sáng trên nền tối) rồi cắt vuông quanh tâm tem
+                bb = im.convert("L").point(lambda v: 255 if v > 70 else 0).getbbox() or (0, 0, im.width, im.height)
+                cx, cy, r = (bb[0] + bb[2]) / 2, (bb[1] + bb[3]) / 2, max(bb[2] - bb[0], bb[3] - bb[1]) / 2 * 0.97
+                im.crop((int(cx - r), int(cy - r), int(cx + r), int(cy + r))).resize((220, 220), _I.LANCZOS).save(dst, quality=88)
+            a = math.radians(i * 30)
+            x, y = C + math.sin(a) * RM, C - math.cos(a) * RM
+            img = f'<image href="cg/{k}.jpg" x="{-TS / 2}" y="{-TS / 2}" width="{TS}" height="{TS}" clip-path="url(#tc)"/>'
+            petals += (f'<g transform="translate({x:.1f} {y:.1f})"><g id="{p}tm{i}" opacity=".55" filter="url(#dimf)">{img}'
+                       f'<circle r="{TS / 2}" fill="none" stroke="#8a5a1c" stroke-width="3"/></g>')
+            if i in goodi:
+                petals += (f'<g id="{p}pg{i}" opacity="0"><circle r="{TS / 2 + 4}" fill="#f7c45e" filter="url(#glow)"/>{img}'
+                           f'<circle r="{TS / 2}" fill="none" stroke="#f6dd95" stroke-width="4"/></g>')
+            petals += '</g>'
+            lx, ly = C + math.sin(a) * 140, C - math.cos(a) * 140
+            labels += (f'<text id="{p}lb{i}" x="{lx:.1f}" y="{ly:.1f}" text-anchor="middle" dominant-baseline="central" font-family="Playfair Display" '
+                       f'font-weight="700" font-size="30" fill="#9a8a76">{R.CHI12[i]}</text>')
+    else:
+      for i in range(12):
         rot = f'translate({C} {C}) rotate({i * 30})'
         petals += (f'<g transform="{rot}"><path d="{PETAL}" fill="#f3e5c4" stroke="#d6ba80" stroke-width="1.6"/>'
                    f'<path d="M0,-72 L0,-180" stroke="#dcc79a" stroke-width="1.4"/></g>')
@@ -284,8 +316,9 @@ def hours_moi(p, d, dur, fx):
               f'<g id="{p}moon" opacity="0"><circle cx="{C}" cy="{C}" r="50" fill="#2d3550" stroke="#c9a24f" stroke-width="3"/>'
               f'<circle cx="{C - 4}" cy="{C}" r="36" fill="#f6e7b4"/><circle cx="{C + 12}" cy="{C - 9}" r="31" fill="#2d3550"/>'
               f'<circle cx="{C - 22}" cy="{C + 6}" r="4" fill="#e6d49a"/></g>')
-    needle = (f'<g id="{p}hand"><path d="M{C - 6} {C - 58} L{C} {C - 176} L{C + 6} {C - 58} Z" fill="#7e1d1d" stroke="#e8c46a" stroke-width="2"/>'
-              f'<circle cx="{C}" cy="{C - 182}" r="9" fill="#e8c46a" stroke="#7e1d1d" stroke-width="3"/></g>')
+    NL = 100 if tem else 176
+    needle = (f'<g id="{p}hand"><path d="M{C - 6} {C - 58} L{C} {C - NL} L{C + 6} {C - 58} Z" fill="#7e1d1d" stroke="#e8c46a" stroke-width="2"/>'
+              f'<circle cx="{C}" cy="{C - NL - 6}" r="9" fill="#e8c46a" stroke="#7e1d1d" stroke-width="3"/></g>')
     DS, DT = 540, 136  # cỡ và vị trí la bàn trong khung
     svg = (f'<svg width="{DS}" height="{DS}" viewBox="0 0 640 640" style="position:absolute;left:{(880 - DS) // 2}px;top:{DT}px">{defs}{g}{petals}{needle}{center}{labels}</svg>')
     chips = "".join(f'<div class="chip" id="{p}ch{h["index"]}"><span class="c1">{E(h["chi"])}</span>'
@@ -311,7 +344,8 @@ def hours_moi(p, d, dur, fx):
             ix, cur = h["index"], h["index"] * 30
             t = 0.3 + k * step
             fx.append((f"#{p}hand", {"rotation": prev, "svgOrigin": f"{C} {C}"}, {"rotation": cur, "ease": "power2.inOut", "immediateRender": False}, t, 0.3))
-            fx.append((f"#{p}pg{ix}", {"opacity": 0, "scale": 0.7, "transformOrigin": "50% 100%"}, {"opacity": 1, "scale": 1.08, "ease": "back.out(2.2)"}, t + 0.3, 0.35))
+            fx.append((f"#{p}pg{ix}", {"opacity": 0, "scale": 0.7, "transformOrigin": "50% 50%" if tem else "50% 100%"},
+                       {"opacity": 1, "scale": 1.12 if tem else 1.08, "ease": "back.out(2.2)"}, t + 0.3, 0.35))
             fx.append((f"#{p}lb{ix}", {"fill": "#9a8a76"}, {"fill": "#7e1d1d", "immediateRender": False}, t + 0.3, 0.15))
             if k and day(ix) != cur_day:
                 cur_day = day(ix)
@@ -474,6 +508,8 @@ def _meas():
 
 
 def build_html(script, scenes, total, proj):
+    global PROJ
+    PROJ = proj
     d = script["day"]
     rnd = random.Random(7)
     js = []
