@@ -258,6 +258,68 @@ def tem_src(k):
     return f"cg/{k}.png"
 
 
+SEAL = ('<svg width="{w}" height="{w}" viewBox="0 0 120 120"><defs><filter id="ink{k}"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="{k}"/>'
+        '<feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs><g filter="url(#ink{k})">'
+        '<rect x="6" y="6" width="108" height="108" rx="12" fill="none" stroke="{c}" stroke-width="7"/>'
+        '<rect x="16" y="16" width="88" height="88" rx="6" fill="{c}"/>'
+        '<text x="60" y="62" text-anchor="middle" dominant-baseline="central" font-family="Playfair Display" font-weight="800" '
+        'font-size="{fs}" fill="#fff4dc">{t}</text></g></svg>')
+BULLET = ('<svg width="40" height="40" viewBox="0 0 40 40"><path d="M20 3 C27 12 27 20 20 37 C13 20 13 12 20 3 Z" fill="{c}"/>'
+          '<path d="M20 12 C31 14 36 22 37 30 C29 30 22 27 20 20 Z" fill="{c}" opacity=".7"/>'
+          '<path d="M20 12 C9 14 4 22 3 30 C11 30 18 27 20 20 Z" fill="{c}" opacity=".7"/></svg>')
+
+
+def list_moi(p, good, d, dur, fx):
+    """Nên làm / Nên tránh: cuộn giấy dó mở ra giữa hai trục sơn đỏ; mỗi việc một dòng có hoa sen nhỏ;
+    con dấu son "NÊN" / "KỴ" đóng xuống góc phải sau cùng."""
+    items = R.items_of(d["shouldDo" if good else "shouldAvoid"])
+    col = "#2f6b33" if good else "#9e1b1b"
+    W, ROW, TOP = 860, 112, 190
+    H = TOP + ROW * len(items) + 50
+    cy = 790
+    step = min(0.4, max(0.22, (dur - 1.6) / max(1, len(items))))
+    _m = _meas()
+    rows = ""
+    for k, it in enumerate(items):
+        t = it[:1].upper() + it[1:]
+        size = 48
+        while size > 30 and R.tw(_m, t, R.font("bold", size)) > W - 230:
+            size -= 2
+        rows += (f'<div id="{p}i{k}" style="position:absolute;left:96px;top:{TOP + k * ROW}px;width:{W - 170}px;height:{ROW}px;'
+                 f'display:flex;align-items:center;gap:24px"><span style="flex:none;width:54px;height:54px;border-radius:50%;background:{col};'
+                 f'box-shadow:inset 0 -3px 0 rgba(0,0,0,.25),0 2px 4px rgba(0,0,0,.2);display:flex;align-items:center;justify-content:center">'
+                 f'<svg width="34" height="34" viewBox="0 0 44 44"><path d="{"M9 23 L19 33 L36 12" if good else "M12 12 L32 32 M32 12 L12 32"}" fill="none" '
+                 f'stroke="#fff8e6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="70" stroke-dashoffset="70"/></svg></span>'
+                 f'<span class="b" style="font-size:{size}px;color:#3b2a1e;white-space:nowrap">{E(t)}</span></div>')
+        if k:
+            rows += (f'<div style="position:absolute;left:96px;top:{TOP + k * ROW}px;width:{W - 192}px;height:0;'
+                     f'border-top:2px dotted rgba(176,140,70,.55)"></div>')
+        fx.append((f"#{p}i{k}", {"opacity": 0, "x": -40}, {"opacity": 1, "x": 0, "ease": "power2.out"}, 0.75 + k * step, 0.4))
+        fx.append((f"#{p}i{k} path", {"strokeDashoffset": 70}, {"strokeDashoffset": 0, "ease": "power2.out"}, 0.95 + k * step, 0.35))
+    title = "Nên làm" if good else "Nên tránh"
+    inner = (f'<div class="atitle" style="top:46px;font-size:64px;line-height:78px;color:{col}">{title}</div>{orn(380, 136)}{rows}'
+             f'<div id="{p}seal" style="position:absolute;right:46px;top:40px;width:116px;height:116px;opacity:0" data-bo-qua="1">'
+             f'{SEAL.format(w=116, k=p, c="#b3261e", fs=40 if good else 52, t="NÊN" if good else "KỴ")}</div>')
+    out = art_frame(f"{p}c", CX, cy, W, H, inner)
+    # hai trục cuộn sơn đỏ, đầu bịt vàng
+    rod = lambda rid, y: (f'<div id="{rid}" style="position:absolute;left:{CX - W / 2 - 26}px;top:{y - 17}px;width:{W + 52}px;height:34px;border-radius:17px;'
+                          f'background:linear-gradient(180deg,#c8473a 0%,#8e1c17 45%,#5a0f0c 100%);box-shadow:0 6px 14px rgba(0,0,0,.5)">'
+                          f'<span style="position:absolute;left:-6px;top:-5px;width:30px;height:44px;border-radius:8px;background:linear-gradient(180deg,#f6dd95,#a87a2a)"></span>'
+                          f'<span style="position:absolute;right:-6px;top:-5px;width:30px;height:44px;border-radius:8px;background:linear-gradient(180deg,#f6dd95,#a87a2a)"></span></div>')
+    top_y, bot_y = cy - H / 2, cy + H / 2
+    out += rod(f"{p}r0", top_y) + rod(f"{p}r1", bot_y)
+    # cuộn mở: giấy lộ dần từ trên xuống, trục dưới trượt theo
+    fx.append((f"#{p}c", {"clipPath": "inset(0% 0% 100% 0%)"}, {"clipPath": "inset(0% 0% 0% 0%)", "ease": "power2.inOut"}, 0.1, 0.7))
+    fx.append((f"#{p}r1", {"y": -H}, {"y": 0, "ease": "power2.inOut"}, 0.1, 0.7))
+    fx.append((f"#{p}r0", {"opacity": 0, "scaleX": 0.6}, {"opacity": 1, "scaleX": 1, "ease": "back.out(1.6)"}, 0, 0.3))
+    fx.append((f"#{p}r1", {"opacity": 0}, {"opacity": 1, "ease": "none", "immediateRender": False}, 0, 0.15))
+    # con dấu đóng xuống
+    ts = 0.75 + len(items) * step + 0.1
+    fx.append((f"#{p}seal", {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 0.92, "scale": 1, "rotation": -8, "ease": "power4.in"}, ts, 0.28))
+    fx.append((f'tl.to("#{p}c",{{keyframes:[{{x:-5,y:4,duration:.05}},{{x:4,y:-3,duration:.05}},{{x:0,y:0,duration:.06}}]}},{{T}});', None, None, ts + 0.28, 0))
+    return out
+
+
 def hours_moi(p, d, dur, fx):
     """Giờ hoàng đạo: la bàn đồng, 12 cánh sen; cánh giờ tốt nở vàng. Giờ cụ thể ghi ở hàng thẻ bên dưới, không đè lên vòng."""
     import math
@@ -370,6 +432,8 @@ def scene_html(i, sc, d):
         return title_moi(p, ln, d, dur, fx), fx
     if MOI and kind == "hours":
         return hours_moi(p, d, dur, fx), fx
+    if MOI and kind in ("do", "avoid"):
+        return list_moi(p, kind == "do", d, dur, fx), fx
     if kind == "title":
         title = ln.get("title") or ln["sub"]
         if len(title) < 18:
