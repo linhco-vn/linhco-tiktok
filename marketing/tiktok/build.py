@@ -48,9 +48,24 @@ def main():
     voice_dir = os.path.join(OUT, "voice")
     run([sys.executable, os.path.join(HERE, "tts.py"), script_json, voice_dir] + (["--silent"] if silent else []))
     video = os.path.join(OUT, "video.mp4")
-    # RENDERER=hf: dựng hình bằng HyperFrames (render_hf.py, bản thử). Mặc định vẫn là render.py.
-    renderer = "render_hf.py" if os.environ.get("RENDERER") == "hf" else "render.py"
-    run([sys.executable, os.path.join(HERE, renderer), script_json, os.path.join(voice_dir, "timing.json"), video])
+    # RENDERER=hf: dựng hình bằng HyperFrames (render_hf.py, mẫu mới). Chỉ dùng cho video lịch hằng ngày;
+    # video chủ đề / ngày lễ vẫn dùng render.py. HyperFrames lỗi (kể cả bị chặn vì chữ đè) → tự dựng lại bằng
+    # render.py và ghi tệp du-phong.txt để thư báo là bản dự phòng.
+    timing = os.path.join(voice_dir, "timing.json")
+    flag = os.path.join(OUT, "du-phong.txt")
+    if os.path.exists(flag):
+        os.remove(flag)
+    if os.environ.get("RENDERER") == "hf" and not topic and not script["day"].get("le"):
+        try:
+            run([sys.executable, os.path.join(HERE, "render_hf.py"), script_json, timing, video],
+                env={**os.environ, "HIEU_UNG": "moi"}, timeout=1500)
+        except Exception as e:
+            print(f"::warning::HyperFrames lỗi ({e}), dựng lại bằng bản cũ", file=sys.stderr)
+            with open(flag, "w", encoding="utf-8") as f:
+                f.write(str(e))
+            run([sys.executable, os.path.join(HERE, "render.py"), script_json, timing, video])
+    else:
+        run([sys.executable, os.path.join(HERE, "render.py"), script_json, timing, video])
     plan = json.load(open(os.path.join(OUT, "video.plan.json")))
     total = plan["total"]
     music = os.path.join(OUT, "music.wav")

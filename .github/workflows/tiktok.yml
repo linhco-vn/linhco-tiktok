@@ -23,7 +23,11 @@ on:
         required: false
         default: "Mai Anh"
       hieu_ung:
-        description: "Thử 3 hiệu ứng mới (tờ lịch bóc, đồng hồ con giáp, phụ đề sáng từng chữ)"
+        description: "Bản cũ: thử 3 hiệu ứng mới (chỉ có tác dụng khi tích 'co_dien')"
+        type: boolean
+        default: false
+      co_dien:
+        description: "Dựng bằng bản cũ (render.py) thay vì mẫu mới HyperFrames"
         type: boolean
         default: false
 
@@ -61,9 +65,12 @@ jobs:
     needs: check
     if: needs.check.outputs.done != '1'
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 55
     env:
       FONT_DIR: ${{ github.workspace }}/marketing/tiktok/fonts
+      HF_HOME: ${{ github.workspace }}/marketing/tiktok/hf_node
+      # Từ 11/12/2026 video lịch hằng ngày dựng bằng HyperFrames (mẫu mới); lỗi thì build.py tự dùng bản cũ.
+      RENDERER: ${{ !inputs.co_dien && 'hf' || '' }}
       OUT_DIR: ${{ github.workspace }}/marketing/tiktok/out
       TTS_VOICE: ${{ inputs.voice || 'Mai Anh' }}
       HIEU_UNG: ${{ inputs.hieu_ung && 'moi' || '' }}
@@ -89,6 +96,16 @@ jobs:
           done
           ffmpeg -version | head -1
           pip install -q -r marketing/tiktok/requirements.txt
+
+      - name: Cài HyperFrames
+        # Lỗi ở đây không chặn video: build.py sẽ tự dựng bằng bản cũ.
+        if: ${{ !inputs.co_dien && !inputs.topic }}
+        continue-on-error: true
+        timeout-minutes: 8
+        run: |
+          mkdir -p "$HF_HOME" && cd "$HF_HOME" && npm init -y > /dev/null
+          npm i -s hyperframes@0.10.23 gsap@3.15.0
+          HYPERFRAMES_SKIP_SKILLS=1 npx hyperframes doctor || true
 
       - name: Bộ nhớ đệm mô hình giọng đọc
         uses: actions/cache@v4
@@ -152,8 +169,13 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           LE_OUTCOME: ${{ steps.le.outcome }}
-          MAIL_PREFIX: ${{ inputs.mau && '[MẪU] ' || '' }}
+          MAIL_PREFIX0: ${{ inputs.mau && '[MẪU] ' || '' }}
         run: |
+          export MAIL_PREFIX="$MAIL_PREFIX0"
+          if [ -f "$OUT_DIR/du-phong.txt" ]; then
+            export MAIL_PREFIX="${MAIL_PREFIX0}[BẢN DỰ PHÒNG] "
+            printf '\n⚠️ Mẫu mới (HyperFrames) bị lỗi, video này dựng bằng bản cũ. Lỗi: %s\n' "$(cat "$OUT_DIR/du-phong.txt")" >> "$OUT_DIR/kich-ban.txt"
+          fi
           if [ -z "$GMAIL_USER" ] || [ -z "$GMAIL_APP_PASSWORD" ]; then
             # Báo lỗi (không báo thành công): video không đến được tay bạn, và lượt dự phòng cần chạy lại.
             echo "::error::Chưa có GMAIL_USER / GMAIL_APP_PASSWORD trong Secrets, video không được gửi"
