@@ -320,6 +320,115 @@ def list_moi(p, good, d, dur, fx):
     return out
 
 
+def _fit(t, size, maxw, kind="bold"):
+    while size > 30 and R.tw(_meas(), t, R.font(kind, size)) > maxw:
+        size -= 2
+    return size
+
+
+def _items(d, good):
+    return [it[:1].upper() + it[1:] for it in R.items_of(d["shouldDo" if good else "shouldAvoid"])]
+
+
+def _seal_fx(p, fx, at):
+    fx.append((f"#{p}seal", {"opacity": 0, "scale": 2.2, "rotation": -18}, {"opacity": 0.95, "scale": 1, "rotation": -8, "ease": "power4.in"}, at, 0.28))
+
+
+def list_tre(p, good, d, dur, fx):
+    """Mẫu thẻ tre: mỗi việc khắc trên một thanh tre, treo dưới tấm biển gỗ sơn đỏ."""
+    items = _items(d, good)
+    W, ROW, cy = 820, 118, 800
+    H = 150 + ROW * len(items)
+    x0, y0 = CX - W / 2, cy - H / 2
+    step = min(0.4, max(0.22, (dur - 1.6) / max(1, len(items))))
+    col = "#2f6b33" if good else "#9e1b1b"
+    out = (f'<div id="{p}c" style="position:absolute;left:{x0}px;top:{y0}px;width:{W}px;height:{H}px">'
+           # dây treo
+           f'<div style="position:absolute;left:60px;top:60px;width:4px;height:{H - 80}px;background:#5a3a1e"></div>'
+           f'<div style="position:absolute;right:60px;top:60px;width:4px;height:{H - 80}px;background:#5a3a1e"></div>'
+           # biển gỗ sơn đỏ
+           f'<div id="{p}hd" style="position:absolute;left:0;top:0;width:{W}px;height:120px;border-radius:14px;'
+           f'background:linear-gradient(180deg,#a3291f,#6e1410);box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 2px 0 rgba(255,220,160,.4)">'
+           f'<div style="position:absolute;inset:9px;border:2px solid #d9b25c;border-radius:9px"></div>'
+           f'<div class="serif" style="position:absolute;left:0;top:0;width:100%;line-height:120px;text-align:center;font-size:62px;color:#f6dc97;'
+           f'text-shadow:0 2px 0 #3d0808">{"Nên làm" if good else "Nên tránh"}</div></div>')
+    for k, t in enumerate(items):
+        y = 140 + k * ROW
+        out += (f'<div id="{p}i{k}" style="position:absolute;left:30px;top:{y}px;width:{W - 60}px;height:{ROW - 18}px;border-radius:12px;'
+                f'background:linear-gradient(180deg,#e9cf8f 0%,#d7b46b 40%,#c49a4e 100%);box-shadow:0 6px 12px rgba(0,0,0,.45),'
+                f'inset 0 2px 0 rgba(255,245,210,.7),inset 0 -3px 0 rgba(110,70,20,.35)">'
+                f'<div style="position:absolute;left:0;top:0;width:100%;height:100%;border-radius:12px;opacity:.35;'
+                f'background:repeating-linear-gradient(90deg,transparent 0 46px,rgba(120,80,30,.35) 46px 48px)"></div>'
+                f'<div style="position:absolute;left:{(W - 60) * .14:.0f}px;top:0;width:10px;height:100%;background:rgba(110,70,20,.35)"></div>'
+                f'<div style="position:absolute;left:0;top:0;width:100%;height:100%;display:flex;align-items:center;justify-content:center;gap:20px">'
+                f'<span style="width:22px;height:22px;border-radius:50%;background:{col};box-shadow:0 0 0 4px rgba(255,240,200,.6)"></span>'
+                f'<span class="b" style="font-size:{_fit(t, 50, W - 220)}px;color:#4a2a10;text-shadow:0 1px 0 rgba(255,240,200,.8)">{E(t)}</span></div></div>')
+        fx.append((f"#{p}i{k}", {"opacity": 0, "rotation": -8, "y": -40, "transformOrigin": "50% 0%"},
+                   {"opacity": 1, "rotation": 0, "y": 0, "ease": "elastic.out(1,0.5)"}, 0.5 + k * step, 0.8))
+    out += '</div>'
+    fx.append((f"#{p}hd", {"opacity": 0, "y": -60}, {"opacity": 1, "y": 0, "ease": "back.out(1.6)"}, 0, 0.5))
+    return out
+
+
+def list_sonmai(p, good, d, dur, fx):
+    """Mẫu sơn mài: tấm sơn mài đen bóng, viền vàng, chữ vàng, con dấu son."""
+    items = _items(d, good)
+    W, ROW, cy = 860, 108, 800
+    H = 210 + ROW * len(items) + 40
+    step = min(0.4, max(0.22, (dur - 1.6) / max(1, len(items))))
+    rows = ""
+    for k, t in enumerate(items):
+        rows += (f'<div id="{p}i{k}" style="position:absolute;left:110px;top:{200 + k * ROW}px;height:{ROW}px;display:flex;align-items:center;gap:26px">'
+                 f'<span style="width:20px;height:20px;transform:rotate(45deg);background:{"#e8c46a" if good else "#d0402f"};'
+                 f'box-shadow:0 0 10px rgba(232,196,106,.7)"></span>'
+                 f'<span class="b" style="font-size:{_fit(t, 50, W - 260)}px;color:#f3dc9c">{E(t)}</span></div>')
+        fx.append((f"#{p}i{k}", {"opacity": 0, "x": -30}, {"opacity": 1, "x": 0, "ease": "power2.out"}, 0.6 + k * step, 0.4))
+    title = "Nên làm" if good else "Nên tránh"
+    out = (f'<div class="card" id="{p}c" style="position:absolute;left:{CX - W / 2}px;top:{cy - H / 2}px;width:{W}px;height:{H}px;border-radius:18px;'
+           f'background:radial-gradient(ellipse at 30% 20%,#3a2418 0%,#1a0d08 55%,#0c0604 100%);box-shadow:0 20px 50px rgba(0,0,0,.6),inset 0 1px 0 rgba(255,220,160,.25)">'
+           f'<div style="position:absolute;inset:12px;border:3px solid #c9a24f;border-radius:12px"></div>'
+           f'<div style="position:absolute;inset:24px;border:1px solid rgba(201,162,79,.55);border-radius:8px"></div>'
+           f'<div style="position:absolute;left:0;top:0;width:100%;height:100%;border-radius:18px;opacity:.5;'
+           f'background:radial-gradient(circle at 80% 85%,rgba(255,220,150,.10) 0 3px,transparent 4px),radial-gradient(circle at 20% 70%,rgba(255,220,150,.08) 0 2px,transparent 3px)"></div>'
+           f'<div class="serif" style="position:absolute;left:0;top:52px;width:100%;text-align:center;font-size:66px;line-height:80px;'
+           f'background:linear-gradient(180deg,#fff0b8,#d9a441 60%,#a8741f);-webkit-background-clip:text;color:transparent">{title}</div>'
+           f'{orn(380, 146)}{rows}'
+           f'<div id="{p}seal" data-bo-qua="1" style="position:absolute;right:44px;top:40px;width:112px;height:112px;opacity:0">'
+           f'{SEAL.format(w=112, k=p, c="#c0392b", fs=40 if good else 52, t="NÊN" if good else "KỴ")}</div>'
+           f'<div class="glint"></div></div>')
+    fx.append((f"#{p}c", {"opacity": 0, "scale": 0.94}, {"opacity": 1, "scale": 1, "ease": "power2.out"}, 0, 0.5))
+    _seal_fx(p, fx, 0.6 + len(items) * step + 0.1)
+    return out
+
+
+def list_giaydo(p, good, d, dur, fx):
+    """Mẫu giấy đỏ câu đối: tờ giấy hồng điều rắc kim nhũ, chữ đen đậm, viền vàng."""
+    items = _items(d, good)
+    W, ROW, cy = 840, 110, 800
+    H = 200 + ROW * len(items) + 40
+    step = min(0.4, max(0.22, (dur - 1.6) / max(1, len(items))))
+    rows = ""
+    for k, t in enumerate(items):
+        rows += (f'<div id="{p}i{k}" style="position:absolute;left:0;top:{196 + k * ROW}px;width:100%;height:{ROW}px;'
+                 f'display:flex;align-items:center;justify-content:center;gap:22px">'
+                 f'<span class="serif" style="font-size:44px;color:#f6dc97">{"✿" if good else "✕"}</span>'
+                 f'<span class="b" style="font-size:{_fit(t, 52, W - 240)}px;color:#2a0c06">{E(t)}</span></div>')
+        fx.append((f"#{p}i{k}", {"opacity": 0, "scale": 1.25}, {"opacity": 1, "scale": 1, "ease": "power3.out"}, 0.6 + k * step, 0.35))
+    title = "Nên làm" if good else "Nên tránh"
+    sp = "".join(f'radial-gradient(circle at {x}% {y}%,rgba(255,215,120,.85) 0 1.6px,transparent 2.5px),'
+                 for x, y in ((12, 18), (33, 62), (71, 24), (86, 70), (54, 88), (22, 84), (64, 46), (90, 12), (8, 52), (44, 10)))
+    out = (f'<div class="card" id="{p}c" style="position:absolute;left:{CX - W / 2}px;top:{cy - H / 2}px;width:{W}px;height:{H}px;border-radius:10px;'
+           f'background:{sp}linear-gradient(160deg,#d63a2c 0%,#b8231a 55%,#8f1610 100%);box-shadow:0 20px 50px rgba(0,0,0,.55)">'
+           f'<div style="position:absolute;inset:14px;border:3px solid #e8c46a;border-radius:6px"></div>'
+           f'<div style="position:absolute;inset:24px;border:1.5px dashed rgba(232,196,106,.7);border-radius:4px"></div>'
+           f'<div class="serif" style="position:absolute;left:0;top:50px;width:100%;text-align:center;font-size:70px;line-height:84px;color:#f6dc97;'
+           f'text-shadow:0 3px 0 #5a0c08">{title}</div>'
+           f'<div style="position:absolute;left:50%;top:150px;width:420px;height:3px;transform:translateX(-50%);background:linear-gradient(90deg,transparent,#e8c46a,transparent)"></div>'
+           f'{rows}<div class="glint"></div></div>')
+    fx.append((f"#{p}c", {"opacity": 0, "rotationY": -70, "transformPerspective": 1000}, {"opacity": 1, "rotationY": 0, "ease": "power3.out"}, 0, 0.6))
+    return out
+
+
 def hours_moi(p, d, dur, fx):
     """Giờ hoàng đạo: la bàn đồng, 12 cánh sen; cánh giờ tốt nở vàng. Giờ cụ thể ghi ở hàng thẻ bên dưới, không đè lên vòng."""
     import math
@@ -433,7 +542,9 @@ def scene_html(i, sc, d):
     if MOI and kind == "hours":
         return hours_moi(p, d, dur, fx), fx
     if MOI and kind in ("do", "avoid"):
-        return list_moi(p, kind == "do", d, dur, fx), fx
+        v = os.environ.get("MAU_LIST", "cuon")
+        fn = {"tre": list_tre, "sonmai": list_sonmai, "giaydo": list_giaydo}.get(v, list_moi)
+        return fn(p, kind == "do", d, dur, fx), fx
     if kind == "title":
         title = ln.get("title") or ln["sub"]
         if len(title) < 18:
