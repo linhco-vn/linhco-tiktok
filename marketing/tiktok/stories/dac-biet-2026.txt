@@ -37,7 +37,7 @@ TIÊU ĐỀ: Đêm Hà Nội không ngủ
 CẢNH [mở đầu]: 80 năm trước, đêm nay, Hà Nội không ngủ.
 CẢNH [chuyện]: Tối 19/12/1946, Hà Nội vẫn lên đèn như mọi ngày, nhưng giờ phút quyết định đã đến rất gần.
 CẢNH [chuyện]: 20 giờ 03 phút, nhà máy điện Yên Phụ phá máy, cả thành phố chìm vào bóng tối. Pháo đài Láng nổ súng, cuộc kháng chiến toàn quốc bắt đầu.
-CẢNH [chuyện]: Lời kêu gọi Toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh vang lên: Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ.
+CẢNH [chuyện]: Sáng hôm sau, Lời kêu gọi Toàn quốc kháng chiến của Chủ tịch Hồ Chí Minh vang lên trên sóng phát thanh: Chúng ta thà hy sinh tất cả, chứ nhất định không chịu mất nước, nhất định không chịu làm nô lệ.
 CẢNH [chuyện]: Người Hà Nội mang bàn ghế, giường tủ ra đường dựng chiến lũy, giữ từng góc phố.
 CẢNH [chuyện]: Họ đục tường thông nhà, đi từ nhà này sang nhà khác để chiến đấu trong lòng phố cổ.
 CẢNH [chuyện]: Những bà mẹ, những người chị nấu cơm, gói cơm nắm gửi ra chiến lũy.
@@ -49,7 +49,7 @@ CẢNH [kết]: 80 năm, xin cùng tri ân những thế hệ đã ngã xuống 
 ### NGÀY: 2026-12-22
 TIÊU ĐỀ: 34 người lính dưới tán rừng Cao Bằng
 CẢNH [mở đầu]: Ngày 22/12/1944, giữa một khu rừng ở Cao Bằng, 34 người lính đứng dưới lá cờ đỏ sao vàng. 82 năm sau, đội quân ấy đã đi qua những chặng đường nào?
-CẢNH [chuyện]: Họ là Đội Việt Nam Tuyên truyền Giải phóng quân. Hành trang chỉ là chiếc ba lô cói và vài khẩu súng thô sơ.
+CẢNH [chuyện]: Họ là Đội Việt Nam Tuyên truyền Giải phóng quân. Hành trang chỉ là chiếc ba lô cói, vũ khí còn rất thô sơ.
 CẢNH [chuyện]: Tại khu rừng mang tên Trần Hưng Đạo, đồng chí Võ Nguyên Giáp tuyên bố thành lập đội. Đó là tiền thân của Quân đội nhân dân Việt Nam.
 CẢNH [chuyện]: Căn cứ chỉ là những lán tranh giữa rừng, nhưng chỉ ba ngày sau, đội đã đánh thắng trận đầu ở Phai Khắt và Nà Ngần.
 CẢNH [chuyện]: Đội quân ấy lớn lên trong vòng tay của dân, từ nắm cơm, gói bánh người mẹ vùng cao trao tận tay.
