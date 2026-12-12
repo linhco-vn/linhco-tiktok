@@ -13,6 +13,9 @@ import wave
 import numpy as np
 
 VOICE = os.environ.get("TTS_VOICE", "Mai Anh")  # Nữ · giọng Bắc · phong cách tin tức
+# TTS_REF_AUDIO: đường dẫn đoạn giọng mẫu 3–8 giây → đọc bằng giọng học theo mẫu (dùng cho video ngày lễ, giọng nam).
+# Không đặt biến này thì dùng giọng có sẵn VOICE như cũ.
+REF = os.environ.get("TTS_REF_AUDIO", "").strip()
 SR = 48_000
 # Đọc chậm lại một chút cho người xem lớn tuổi (hơn nửa người xem YouTube từ 45 tuổi). 1.0 = tốc độ gốc.
 TEMPO = float(os.environ.get("TTS_TEMPO", "0.93"))
@@ -58,6 +61,8 @@ def main():
     silent = "--silent" in sys.argv
     os.makedirs(out, exist_ok=True)
     tts = None
+    if REF and not os.path.exists(REF):
+        sys.exit(f"Không thấy giọng mẫu TTS_REF_AUDIO={REF}")
     if not silent:
         from vieneu import Vieneu
         tts = Vieneu()
@@ -71,7 +76,11 @@ def main():
             audio = np.zeros(int(dur * SR), dtype=np.float32)
             sr = SR
         else:
-            audio = np.asarray(tts.infer(ln["tts"], voice=VOICE), dtype=np.float32).reshape(-1)
+            if REF:
+                audio = tts.infer(ln["tts"], ref_audio=REF, denoise=True)
+            else:
+                audio = tts.infer(ln["tts"], voice=VOICE)
+            audio = np.asarray(audio, dtype=np.float32).reshape(-1)
             sr = tts.sample_rate
             audio = trim(audio, sr)
         write_wav(path, audio, sr)
@@ -79,7 +88,7 @@ def main():
             cham_lai(path)
         timing.append({"file": path, "dur": round(do_dai(path), 3)})
         print(f"[{i}] {timing[-1]['dur']:.2f}s  {ln['tts']}", file=sys.stderr)
-    json.dump({"voice": None if silent else VOICE, "lines": timing}, open(os.path.join(out, "timing.json"), "w"), indent=1)
+    json.dump({"voice": None if silent else (f"mẫu:{os.path.basename(REF)}" if REF else VOICE), "lines": timing}, open(os.path.join(out, "timing.json"), "w"), indent=1)
 
 
 if __name__ == "__main__":

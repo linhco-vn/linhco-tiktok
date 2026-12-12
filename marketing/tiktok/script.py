@@ -121,6 +121,9 @@ def build(d: dict, le=False) -> dict:
     if le:
         if not st or not images_for(d["iso"], True):
             return None  # không có kịch bản lễ, hoặc chưa có ảnh lễ (ảnh lễ do người dùng tự làm) → không làm video lễ
+        n_anh, n_canh = len(images_for(d["iso"], True)), len(st[1])
+        if n_anh != n_canh:  # thiếu/thừa ảnh thì ảnh sẽ lệch lời đọc → dừng, thư sẽ báo video lễ bị lỗi
+            sys.exit(f"Video lễ {d['iso']}: có {n_anh} ảnh nhưng {n_canh} cảnh – cần mỗi cảnh đúng 1 ảnh trong assets/le/{d['iso']}/")
         d = dict(d, le=True, group="Ngày lễ – kỷ niệm")
     if st:
         title, scenes = st

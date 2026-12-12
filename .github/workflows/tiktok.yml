@@ -158,6 +158,8 @@ jobs:
         continue-on-error: true
         env:
           IN_DATE: ${{ inputs.date }}
+          # Video lễ đọc bằng giọng nam học theo đoạn mẫu (video lịch hằng ngày vẫn dùng TTS_VOICE).
+          TTS_REF_AUDIO: ${{ github.workspace }}/marketing/tiktok/assets/giong/nam.wav
         run: |
           args=()
           [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && args=("$IN_DATE")
