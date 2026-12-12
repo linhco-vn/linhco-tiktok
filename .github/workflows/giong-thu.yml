@@ -1,0 +1,46 @@
+name: Mẫu giọng đọc (nghe thử)
+# Tạo các mẫu giọng (giong_thu.py) rồi đẩy lên nhánh "giong-thu" để lấy về nghe. Không đụng video hằng ngày.
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  mau:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: marketing/tiktok/requirements.txt
+
+      - name: Cài công cụ
+        timeout-minutes: 16
+        run: |
+          for i in 1 2 3; do
+            timeout 300 sudo apt-get install -y -qq --no-install-recommends ffmpeg > /dev/null && break
+            sudo apt-get update -qq || true
+          done
+          pip install -q -r marketing/tiktok/requirements.txt
+
+      - name: Bộ nhớ đệm mô hình giọng đọc
+        uses: actions/cache@v4
+        with:
+          path: ~/.cache/huggingface
+          key: vieneu-v3turbo-1
+
+      - name: Tạo mẫu giọng
+        run: python marketing/tiktok/giong_thu.py "$RUNNER_TEMP/mau"
+
+      - name: Đẩy lên nhánh giong-thu
+        run: |
+          cd "$RUNNER_TEMP/mau"
+          git init -q -b giong-thu
+          git -c user.name="github-actions" -c user.email="actions@github.com" add -A
+          git -c user.name="github-actions" -c user.email="actions@github.com" commit -qm "Mẫu giọng ${{ github.run_id }}"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" giong-thu
