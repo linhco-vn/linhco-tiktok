@@ -342,6 +342,34 @@ CẢNH [nên tránh]: Tránh cưới hỏi, khai trương, đi xa.
 CẢNH [tuổi xung]: Ngày Ất Sửu xung tuổi Mùi.
 CẢNH [kết]: Nhà bạn đã bắt đầu dọn Tết chưa? Lưu video để nhắc cả nhà nhé!
 
+### NGÀY: 2026-12-18
+TIÊU ĐỀ: Bạch Hổ gặp chữ Mãn
+CẢNH [mở đầu]: Hôm nay là ngày hắc đạo, nhưng lại gặp một chữ rất đẹp cho chuyện tiền bạc!
+CẢNH [chuyện]: Sao chiếu hôm nay là Bạch Hổ, hổ trắng, một trong sáu sao hắc đạo.
+CẢNH [chuyện]: Người xưa thường dặn ngày hắc đạo nên dè dặt với những việc lớn.
+CẢNH [chuyện]: Nhưng hôm nay lại là trực Mãn, chữ của sự đầy đủ, hợp cầu tài, mở kho, nhập hàng.
+CẢNH [chuyện]: Cuối năm rồi, đây là ngày hợp để tính lại sổ sách, nhập hàng chuẩn bị cho mùa Tết.
+CẢNH [hướng]: Ai cần xuất hành, Hỷ Thần ở hướng Tây Nam, Tài Thần ở hướng Chính Đông.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Tỵ, chín đến mười một giờ trưa.
+CẢNH [nên làm]: Nên cầu tài, cúng tế, mở kho, nhập hàng.
+CẢNH [nên tránh]: Tránh kiện tụng, nhậm chức, chữa bệnh.
+CẢNH [tuổi xung]: Ngày Bính Dần xung tuổi Thân.
+CẢNH [kết]: Sổ sách cuối năm nhà bạn đã gọn chưa? Bình luận một chữ "rồi" nếu đã xong nhé!
+
+### NGÀY: 2026-12-19
+TIÊU ĐỀ: Thứ Bảy bình yên, ngày hoàng đạo
+CẢNH [mở đầu]: Thứ Bảy này là ngày hoàng đạo, lại là một ngày rất bình!
+CẢNH [chuyện]: Ngọc Đường nghĩa là nhà ngọc, một sao hoàng đạo sáng sủa, êm ả.
+CẢNH [chuyện]: Trực Bình là chữ của sự bằng phẳng, yên ổn.
+CẢNH [chuyện]: Ngày như vậy không dành cho việc trọng đại, mà hợp với những việc nhỏ thường ngày.
+CẢNH [chuyện]: Sửa cái kệ, thay bóng đèn, đi chợ, mua sắm nhỏ: cuối tuần làm cho xong là đẹp.
+CẢNH [hướng]: Ai cần xuất hành, Hỷ Thần ở hướng Chính Nam, Tài Thần ở hướng Chính Đông.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
+CẢNH [nên làm]: Nên làm việc thường ngày, giao dịch nhỏ, sửa sang nhà cửa.
+CẢNH [nên tránh]: Việc trọng đại thì nên chọn ngày khác.
+CẢNH [tuổi xung]: Ngày Đinh Mão xung tuổi Dậu.
+CẢNH [kết]: Cuối tuần này bạn định sửa sang món gì trong nhà? Kể mình nghe nhé!
+
 ### NGÀY: 2026-12-20
 TIÊU ĐỀ: Ngày 20/12
 CẢNH [mở đầu]: 66 năm trước, đúng ngày này, một mặt trận ra đời ở miền Nam!
