@@ -1,0 +1,20 @@
+name: Chụp ảnh linhco.vn
+on:
+  workflow_dispatch:
+    inputs:
+      urls: {description: "Trang cần chụp (cách nhau dấu cách)", required: false, default: "https://linhco.vn/"}
+permissions:
+  contents: write
+jobs:
+  chup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - run: npm i -s --no-save puppeteer-core@23 && node tools/chup_web.mjs
+        env:
+          URLS: ${{ inputs.urls }}
+      - name: Lưu ảnh vào nhánh anh-web
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan anh-web && git rm -rq --cached . && git add bao-cao-web && git commit -qm "Ảnh chụp linhco.vn" && git push -qf origin anh-web
