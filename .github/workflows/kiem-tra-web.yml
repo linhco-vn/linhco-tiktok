@@ -1,6 +1,8 @@
 name: Rà soát linhco.vn
 on:
   workflow_dispatch:
+    inputs:
+      day_du: {description: "Rà soát đầy đủ", type: boolean, default: true}
 permissions:
   contents: write
 jobs:
@@ -10,8 +12,11 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       - run: pip install -q requests
+      - run: python tools/do_trang.py
       - run: python tools/kiem_tra_web.py
+        if: ${{ inputs.day_du }}
       - name: Lưu báo cáo vào nhánh bao-cao-web
+        if: ${{ inputs.day_du }}
         run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -q --orphan bao-cao-web && git rm -rq --cached . && git add bao-cao-web && git commit -qm "Báo cáo rà soát linhco.vn" && git push -qf origin bao-cao-web
