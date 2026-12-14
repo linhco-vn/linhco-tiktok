@@ -13,6 +13,13 @@ jobs:
       - uses: actions/checkout@v4
       - run: pip install -q requests
       - run: python tools/do_trang.py
+      - name: Lighthouse (điện thoại)
+        run: |
+          for u in https://linhco.vn/ https://linhco.vn/van-khan/ong_tao/ https://linhco.vn/lich/2026/12/15/ https://linhco.vn/tu-vi/; do
+            npx -y lighthouse@12 "$u" --quiet --chrome-flags="--headless=new --no-sandbox" --only-categories=performance,seo,accessibility,best-practices \
+              --output=json --output-path=/tmp/lh.json >/dev/null 2>&1 || { echo "lỗi $u"; continue; }
+            node -e 'const r=require("/tmp/lh.json"),a=r.audits,c=r.categories;console.log(process.argv[1],"| hiệu năng",Math.round(c.performance.score*100),"SEO",Math.round(c.seo.score*100),"truy cập",Math.round(c.accessibility.score*100),"| LCP",a["largest-contentful-paint"].displayValue,"TBT",a["total-blocking-time"].displayValue,"CLS",a["cumulative-layout-shift"].displayValue,"FCP",a["first-contentful-paint"].displayValue);for(const k of Object.keys(a)){const x=a[k];if(x.score!==null&&x.score<0.9&&x.details&&(x.details.type==="opportunity"||r.categories.seo.auditRefs.some(z=>z.id===k)))console.log("   -",x.title,x.displayValue||"")}' "$u"
+          done
       - run: python tools/kiem_tra_web.py
         if: ${{ inputs.day_du }}
       - name: Lưu báo cáo vào nhánh bao-cao-web
