@@ -1,0 +1,17 @@
+name: Rà soát linhco.vn
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  ra-soat:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: pip install -q requests
+      - run: python tools/kiem_tra_web.py
+      - name: Lưu báo cáo vào nhánh bao-cao-web
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -q --orphan bao-cao-web && git rm -rq --cached . && git add bao-cao-web && git commit -qm "Báo cáo rà soát linhco.vn" && git push -qf origin bao-cao-web
