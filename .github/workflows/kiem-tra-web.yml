@@ -29,7 +29,7 @@ jobs:
               console.log("   LCP:",J(a["largest-contentful-paint-element"]&&a["largest-contentful-paint-element"].details));
               console.log("   CLS:",J(a["layout-shifts"]&&a["layout-shifts"].details&&a["layout-shifts"].details.items));
               console.log("   MÁY CHỦ:",a["server-response-time"].displayValue, "| tài nguyên chặn hiển thị:",J((a["render-blocking-resources"].details.items||[]).map(i=>[i.url,i.wastedMs])));
-              console.log("   MẠNG:",J(r.audits["network-requests"].details.items.slice(0,25).map(i=>[i.url.slice(0,80),i.statusCode,Math.round((i.transferSize||0)/1024)])))' "$u"
+              0' "$u" || true
           done
       - run: python tools/kiem_tra_web.py
         if: ${{ inputs.day_du }}
