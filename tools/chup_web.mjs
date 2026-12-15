@@ -12,6 +12,10 @@ for (const [ten, vp] of [["dt", { width: 400, height: 860, deviceScaleFactor: 2,
     await new Promise((r) => setTimeout(r, 1500));
     const f = `bao-cao-web/anh/${ten}-${u.replace(/https:\/\/linhco\.vn\/?/, "").replace(/[\/]/g, "_") || "trang-chu"}.png`;
     await p.screenshot({ path: f, fullPage: ten === "dt" ? false : false });
+    // Chụp cả trang (cuộn tới cuối để ảnh lười tải hiện đủ).
+    await p.evaluate(async () => { for (let y = 0; y < document.body.scrollHeight; y += 600) { window.scrollTo(0, y); await new Promise((r) => setTimeout(r, 120)); } window.scrollTo(0, 0); });
+    await new Promise((r) => setTimeout(r, 800));
+    await p.screenshot({ path: f.replace(".png", "-full.png"), fullPage: true });
     if (ten === "dt") { await p.evaluate(() => window.scrollBy(0, 760)); await new Promise((r) => setTimeout(r, 400)); await p.screenshot({ path: f.replace(".png", "-2.png") }); }
     const errs = []; p.on("pageerror", (e) => errs.push(e.message));
     console.log("ảnh", f, errs.join(" | "));
