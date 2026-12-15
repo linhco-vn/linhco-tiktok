@@ -1,0 +1,40 @@
+name: Vẽ biểu tượng ô công cụ (Cloudflare)
+# Vẽ thử biểu tượng cho các ô công cụ linhco.vn, lưu vào marketing/tiktok/assets/bieu-tuong/<thư mục>/
+on:
+  workflow_dispatch:
+    inputs:
+      kieu: {description: "Kiểu: dong,son_mai", required: false, default: "dong,son_mai"}
+      o: {description: "Ô: la_so,chon_ngay,van_khan,...", required: false, default: "la_so,van_khan,tuoi_cuoi,hop_tac,la_ban,nam_sinh_con"}
+      thu_muc: {description: "Thư mục lưu", required: false, default: "thu"}
+permissions:
+  contents: write
+concurrency:
+  group: ve-anh
+  cancel-in-progress: false
+jobs:
+  ve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - name: Vẽ
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          KIEU: ${{ inputs.kieu }}
+          O: ${{ inputs.o }}
+          THU_MUC: ${{ inputs.thu_muc }}
+        run: |
+          [[ "$KIEU" =~ ^[a-z_,]+$ && "$O" =~ ^[a-z_,]+$ && "$THU_MUC" =~ ^[a-z0-9_-]+$ ]] || { echo "Tham số không hợp lệ"; exit 1; }
+          python marketing/tiktok/ve_bieu_tuong.py --kieu "$KIEU" --o "$O" --thu-muc "$THU_MUC"
+      - name: Lưu ảnh vào repo
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marketing/tiktok/assets/bieu-tuong
+          git diff --cached --quiet && { echo "Không có ảnh mới"; exit 0; }
+          git commit -q -m "Biểu tượng ô công cụ vẽ thử bằng Cloudflare"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
