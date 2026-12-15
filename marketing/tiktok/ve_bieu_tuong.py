@@ -10,8 +10,8 @@ from ve_anh import call, HetHanMuc, IMG
 # ô: (vật thể, màu nền sơn mài theo ý nghĩa)
 O = {
     "la_so": ('an open paper scroll with a crescent moon and small stars above it', 'deep vermilion red'),
-    "chon_ngay": ('a traditional tear-off paper calendar block with a small sun above it', 'deep vermilion red'),
-    "lich_thang": ('a simple grid calendar page with a full moon in the corner', 'deep vermilion red'),
+    "chon_ngay": ('a golden sun rising behind a blooming lotus flower', 'deep vermilion red'),
+    "lich_thang": ('a full moon above three blank stacked paper sheets tied with a ribbon', 'deep vermilion red'),
     "doi_ngay": ('a sun and a crescent moon side by side joined by two curved arrows', 'deep vermilion red'),
     "ghep_doi": ('two red-crowned cranes facing each other forming a heart', 'deep vermilion red'),
     "tuoi_cuoi": ('a pair of wedding rings resting on a heart-shaped betel leaf with an areca nut', 'deep vermilion red'),
@@ -24,12 +24,12 @@ O = {
     "lam_nha": ('a small traditional Vietnamese house under construction with a wooden roof frame', 'deep jade green'),
     "hop_tac": ('two hands in a firm handshake', 'deep jade green'),
     "mau_menh": ('five small round gemstones arranged in a circle (metal, wood, water, fire, earth colors)', 'deep jade green'),
-    "so_dep": ('an old rotary telephone dial with lucky clouds', 'deep jade green'),
+    "so_dep": ('a golden lucky knot (endless knot) with small auspicious clouds', 'deep jade green'),
     "la_ban": ('a simple compass rose with eight points and a needle, plain rings with no marks', 'deep jade green'),
     "huong_nha": ('a small traditional Vietnamese house with a curved tiled roof', 'deep jade green'),
     "nam_sinh_con": ('a sleeping swaddled baby in a small bamboo cradle', 'soft lotus pink'),
     "du_sinh": ('a crescent moon cradling a tiny sleeping baby', 'soft lotus pink'),
-    "day_thang": ('a small birthday offering tray with a sticky rice cake and a sweet soup bowl', 'soft lotus pink'),
+    "day_thang": ('a round plate with three small round sticky rice dumplings and a tiny lotus flower', 'soft lotus pink'),
 }
 KIEU = {
     "dong": ("round antique bronze medallion with {a} in high relief, polished gold-bronze metal with dark patina in the recesses, "
