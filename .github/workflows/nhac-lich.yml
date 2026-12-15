@@ -1,0 +1,27 @@
+name: Nhắc lịch âm (thông báo linhco.vn)
+on:
+  schedule:
+    - cron: "30 23 * * *"   # 6h30 sáng giờ Việt Nam: lịch hôm nay
+    - cron: "30 12 * * *"   # 19h30 tối: nhắc nếu mai là mùng 1 / rằm
+  workflow_dispatch:
+    inputs:
+      loai: { description: "sang hoặc ram", default: "sang", type: choice, options: [sang, ram] }
+      thu: { description: "Chỉ in nội dung, không gửi", default: true, type: boolean }
+permissions: { contents: read }
+concurrency: { group: nhac-lich, cancel-in-progress: false }
+jobs:
+  gui:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - run: npm i --no-save --no-package-lock web-push@3
+      - name: Gửi
+        env:
+          VAPID_PRIVATE_KEY: ${{ secrets.VAPID_PRIVATE_KEY }}
+          STATS_KEY: ${{ secrets.STATS_KEY }}
+          LOAI: ${{ github.event_name == 'schedule' && (github.event.schedule == '30 12 * * *' && 'ram' || 'sang') || inputs.loai }}
+          THU: ${{ github.event_name != 'schedule' && inputs.thu && '1' || '' }}
+        run: node tools/gui_nhac.mjs "$LOAI"
