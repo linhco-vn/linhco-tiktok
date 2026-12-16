@@ -258,7 +258,7 @@ def tem_src(k):
     return f"cg/{k}.png"
 
 
-SEAL = ('<svg width="{w}" height="{w}" viewBox="0 0 120 120"><defs><filter id="ink{k}"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="{k}"/>'
+SEAL = ('<svg width="{w}" height="{w}" viewBox="0 0 120 120"><defs><filter id="ink{k}"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="{s}"/>'
         '<feDisplacementMap in="SourceGraphic" scale="5"/></filter></defs><g filter="url(#ink{k})">'
         '<rect x="6" y="6" width="108" height="108" rx="12" fill="none" stroke="{c}" stroke-width="7"/>'
         '<rect x="16" y="16" width="88" height="88" rx="6" fill="{c}"/>'
@@ -299,7 +299,7 @@ def list_moi(p, good, d, dur, fx):
     title = "Nên làm" if good else "Nên tránh"
     inner = (f'<div class="atitle" style="top:46px;font-size:64px;line-height:78px;color:{col}">{title}</div>{orn(380, 136)}{rows}'
              f'<div id="{p}seal" style="position:absolute;right:46px;top:40px;width:116px;height:116px;opacity:0" data-bo-qua="1">'
-             f'{SEAL.format(w=116, k=p, c="#b3261e", fs=40 if good else 52, t="NÊN" if good else "KỴ")}</div>')
+             f'{SEAL.format(w=116, k=p, s=sum(map(ord, str(p))) % 97 + 1, c="#b3261e", fs=40 if good else 52, t="NÊN" if good else "KỴ")}</div>')
     out = art_frame(f"{p}c", CX, cy, W, H, inner)
     # hai trục cuộn sơn đỏ, đầu bịt vàng
     rod = lambda rid, y: (f'<div id="{rid}" style="position:absolute;left:{CX - W / 2 - 26}px;top:{y - 17}px;width:{W + 52}px;height:34px;border-radius:17px;'
@@ -394,7 +394,7 @@ def list_sonmai(p, good, d, dur, fx):
            f'background:linear-gradient(180deg,#fff0b8,#d9a441 60%,#a8741f);-webkit-background-clip:text;color:transparent">{title}</div>'
            f'{orn(380, 146)}{rows}'
            f'<div id="{p}seal" data-bo-qua="1" style="position:absolute;right:44px;top:40px;width:112px;height:112px;opacity:0">'
-           f'{SEAL.format(w=112, k=p, c="#c0392b", fs=40 if good else 52, t="NÊN" if good else "KỴ")}</div>'
+           f'{SEAL.format(w=112, k=p, s=sum(map(ord, str(p))) % 97 + 1, c="#c0392b", fs=40 if good else 52, t="NÊN" if good else "KỴ")}</div>'
            f'<div class="glint"></div></div>')
     fx.append((f"#{p}c", {"opacity": 0, "scale": 0.94}, {"opacity": 1, "scale": 1, "ease": "power2.out"}, 0, 0.5))
     _seal_fx(p, fx, 0.6 + len(items) * step + 0.1)
