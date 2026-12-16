@@ -1,0 +1,54 @@
+name: Video Tết Đinh Mùi 2027
+# Bộ 3 video Tết (topics/bo-3-tet-2027.txt):
+# - Tối 3, 4, 5/1/2027 (20:00 giờ VN): vẽ ảnh nền bằng Cloudflare (phần hạn mức còn lại sau video hằng ngày), mỗi tối vẽ bù phần thiếu.
+# - Tối 6/1/2027 (20:00 giờ VN): dựng 3 video, gửi MP4 qua Gmail như video chủ đề (chủ dự án tự đăng).
+# Bấm tay: chọn việc "ve" hoặc "dung". Lịch chỉ chạy trong năm 2027.
+on:
+  schedule:
+    - cron: "0 13 3-5 1 *"
+    - cron: "0 13 6 1 *"
+  workflow_dispatch:
+    inputs:
+      viec: { description: "ve (vẽ ảnh) hoặc dung (dựng video)", default: "ve", type: choice, options: [ve, dung] }
+permissions: { contents: write, actions: write }
+concurrency: { group: video-tet, cancel-in-progress: false }
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      VIEC: ${{ github.event_name == 'workflow_dispatch' && inputs.viec || (github.event.schedule == '0 13 6 1 *' && 'dung' || 've') }}
+      TIDS: tet27-tao tet27-xong-dat tet27-xuat-hanh
+    steps:
+      - uses: actions/checkout@v4
+      - name: Chỉ chạy năm 2027
+        id: nam
+        run: |
+          if [ "${{ github.event_name }}" = "schedule" ] && [ "$(date -u +%Y)" != "2027" ]; then echo "bo=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/setup-python@v5
+        if: steps.nam.outputs.bo != '1' && env.VIEC == 've'
+        with: { python-version: "3.12" }
+      - name: Vẽ ảnh
+        if: steps.nam.outputs.bo != '1' && env.VIEC == 've'
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+        run: |
+          pip install -q pillow
+          python marketing/tiktok/ve_chu_de.py $TIDS
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add marketing/tiktok/assets/topics
+          git diff --cached --quiet && { echo "Không có ảnh mới"; exit 0; }
+          git commit -q -m "Ảnh video Tết 2027 vẽ bằng Cloudflare"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && break; sleep 5; done
+      - name: Dựng 3 video (gọi workflow video hằng ngày, chế độ chủ đề)
+        if: steps.nam.outputs.bo != '1' && env.VIEC == 'dung'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          for t in $TIDS; do
+            n=$(ls marketing/tiktok/assets/topics/$t/*.jpg 2>/dev/null | wc -l)
+            echo "$t: $n ảnh"
+            gh workflow run tiktok.yml -R "${{ github.repository }}" -f topic="$t"
+            sleep 20
+          done
