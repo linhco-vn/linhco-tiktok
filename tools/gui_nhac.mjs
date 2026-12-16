@@ -11,7 +11,7 @@ if (!["sang", "ram"].includes(loai)) { console.error("Dùng: gui_nhac.mjs sang|r
 const THU = process.env.THU === "1";
 
 const isoVN = (k) => new Date(Date.now() + 7 * 3600e3 + k * 86400e3).toISOString().slice(0, 10);
-const tuyet = (u) => (u?.startsWith("http") ? u : GOC + (u || "/")) + ((u || "").includes("?") ? "&" : "?") + "utm_source=nhac";
+const tuyet = (u, loai = "khong") => (u?.startsWith("http") ? u : GOC + (u || "/")) + ((u || "").includes("?") ? "&" : "?") + "utm_source=nhac&utm_medium=" + loai;
 
 const hn = await (await fetch(`${GOC}/data/hom-nay.json?t=${Date.now()}`)).json();
 const lay = (k) => hn.danhSach.find((x) => x.ngay === isoVN(k));
@@ -27,7 +27,7 @@ if (loai === "sang") {
   tinChung.push({ dk: (s) => s.sang === 1, tin: {
     title: `${d.thu} – âm lịch ${dm} · ${d.loai}`,
     body: [d.canChi, gio && `Giờ tốt: ${gio}`, d.nen.length && `Nên: ${d.nen.join(", ")}`].filter(Boolean).join("\n"),
-    url: tuyet(d.link), tag: "sang-" + d.ngay,
+    url: tuyet(d.link, "sang"), tag: "sang-" + d.ngay,
   } });
 } else {
   // Buổi tối: lễ Tết ngày mai, mùng 1/rằm ngày mai, ngày giỗ (còn 3 ngày, và ngày mai).
@@ -39,7 +39,7 @@ if (loai === "sang") {
     tinChung.push({ dk: (s) => s.le === 1, tin: {
       title: `Ngày mai: ${mai.le.ten}`,
       body: `${mai.le.tieuDe}. Chuẩn bị mâm lễ, văn khấn và giờ tốt.`,
-      url: tuyet(mai.le.vanKhan ? `/van-khan/${mai.le.vanKhan}/` : "/van-khan/"), tag: "le-" + mai.ngay,
+      url: tuyet(mai.le.vanKhan ? `/van-khan/${mai.le.vanKhan}/` : "/van-khan/", "le"), tag: "le-" + mai.ngay,
     } });
   }
   if (!mai.nhuan && (mai.d === 1 || mai.d === 15)) {
@@ -48,7 +48,7 @@ if (loai === "sang") {
     tinChung.push({ dk: (s) => s.ram === 1 && !(mai.le && s.le === 1), tin: {
       title: `Ngày mai là ${ten} âm lịch`,
       body: `Chuẩn bị lễ cúng ${mai.d === 1 ? "mùng 1" : "rằm"}: mâm lễ, văn khấn và giờ tốt.`,
-      url: tuyet("/van-khan/ram_gia_tien/"), tag: "ram-" + mai.ngay,
+      url: tuyet("/van-khan/ram_gia_tien/", "ram"), tag: "ram-" + mai.ngay,
     } });
   }
   // Ngày giỗ rơi vào ngày T không (âm lịch: tháng không nhuận; giỗ ngày 30 mà tháng thiếu thì giỗ ngày 29).
@@ -66,8 +66,8 @@ if (loai === "sang") {
       const ten = g.name.slice(0, 60);
       const dauHet = g.nam ? (nam - g.nam === 1 ? " (giỗ đầu)" : nam - g.nam === 2 ? " (giỗ hết)" : "") : "";
       const vk = g.nam && nam - g.nam === 1 ? "/van-khan/gio_dau/" : "/van-khan/gio_chinh/";
-      if (trung(g, st[1])) out.push({ title: `Ngày mai là giỗ ${ten}${dauHet}`, body: `Giỗ ngày ${st[1].d}/${st[1].m} âm lịch. Tối nay là lễ tiên thường: xem văn khấn và giờ tốt.`, url: tuyet(vk), tag: `gio-${st[1].ngay}-${ten}` });
-      else if (trung(g, st[3])) out.push({ title: `Còn 3 ngày nữa là giỗ ${ten}${dauHet}`, body: `Giỗ ngày ${st[3].d}/${st[3].m} âm lịch (${st[3].ngay.split("-").reverse().join("/")}). Kịp báo người nhà và sắm lễ.`, url: tuyet(vk), tag: `gio3-${st[3].ngay}-${ten}` });
+      if (trung(g, st[1])) out.push({ title: `Ngày mai là giỗ ${ten}${dauHet}`, body: `Giỗ ngày ${st[1].d}/${st[1].m} âm lịch. Tối nay là lễ tiên thường: xem văn khấn và giờ tốt.`, url: tuyet(vk, "gio"), tag: `gio-${st[1].ngay}-${ten}` });
+      else if (trung(g, st[3])) out.push({ title: `Còn 3 ngày nữa là giỗ ${ten}${dauHet}`, body: `Giỗ ngày ${st[3].d}/${st[3].m} âm lịch (${st[3].ngay.split("-").reverse().join("/")}). Kịp báo người nhà và sắm lễ.`, url: tuyet(vk, "gio"), tag: `gio3-${st[3].ngay}-${ten}` });
     }
     return out;
   };
