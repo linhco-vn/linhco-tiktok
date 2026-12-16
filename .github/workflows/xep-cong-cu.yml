@@ -1,0 +1,13 @@
+name: Xếp hạng công cụ linhco.vn
+on: workflow_dispatch
+permissions: { contents: read }
+jobs:
+  xep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - env: { STATS_KEY: "${{ secrets.STATS_KEY }}" }
+        run: node tools/xep_cong_cu.mjs
