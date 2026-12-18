@@ -1,0 +1,28 @@
+name: Lấy dữ liệu web linhco.vn (để build thử trang ở máy khác)
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  lay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Tải dữ liệu lịch, văn khấn, giải mộng và bộ tính lá số
+        run: |
+          set -e
+          mkdir -p out/data/years out/tuvi && cd out
+          for f in lookup vankhan giaimong search-samples; do curl -fsS "https://linhco.vn/data/$f.json" -o "data/$f.json"; done
+          for y in $(seq 1901 2099); do curl -fsS "https://linhco.vn/data/years/$y.json" -o "data/years/$y.json" || echo "thiếu $y"; done
+          # Bộ tính lá số: tải linhco-core.mjs rồi lần theo các tệp nó import.
+          q="linhco-core.mjs"; seen=""
+          while [ -n "$q" ]; do set -- $q; f=$1; shift; q="$*"
+            case " $seen " in *" $f "*) continue;; esac; seen="$seen $f"
+            curl -fsS "https://linhco.vn/tuvi/$f" -o "tuvi/$f"
+            for n in $(grep -oE "from ['\"]\./[^'\"]+['\"]" "tuvi/$f" | sed -E "s/from ['\"]\.\/(.*)['\"]/\1/"); do q="$q $n"; done
+          done
+          ls tuvi; du -sh data tuvi
+      - name: Lưu vào nhánh du-lieu-web
+        run: |
+          cd out && git init -q && git checkout -q -b du-lieu-web
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -qm "Dữ liệu web linhco.vn" && git push -qf "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" du-lieu-web
