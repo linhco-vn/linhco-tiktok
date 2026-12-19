@@ -38,8 +38,16 @@ else {
   out.push(`  debug_token: ${dbg.is_valid === undefined ? "không đọc được" : dbg.is_valid ? "còn hiệu lực" : "HẾT HIỆU LỰC"} · loại ${dbg.type || "?"} · hạn: ${han(dbg.expires_at)}`);
   out.push(`  Quyền: ${sc.join(", ") || "?"}`);
   for (const q of ["instagram_basic", "instagram_content_publish"]) out.push(`  ${q}: ${sc.includes(q) ? "có" : "THIẾU"}`);
+  if (fbId && fb) {
+    // Lấy mã Instagram qua Trang bằng token Trang (có pages_read_engagement), rồi thử token Instagram trên mã đó.
+    const pg = await j(`${G}/${fbId}?fields=instagram_business_account{id,username}&access_token=${fb}`);
+    if (pg.instagram_business_account) {
+      const t = await j(`${G}/${pg.instagram_business_account.id}?fields=username&access_token=${ig}`);
+      out.push(t.error ? `  Token Instagram đọc tài khoản IG: LỖI – ${t.error.message}` : `  Token Instagram đọc tài khoản IG: được (@${t.username})`);
+    }
+  }
   if (fbId) {
-    const pg = await j(`${G}/${fbId}?fields=instagram_business_account{id,username}&access_token=${ig}`);
+    const pg = await j(`${G}/${fbId}?fields=instagram_business_account{id,username}&access_token=${fb || ig}`);
     const acc = pg.instagram_business_account;
     if (pg.error) out.push(`  Lấy Instagram qua Trang: LỖI – ${pg.error.message}`);
     else if (!acc) out.push("  Trang chưa trả về instagram_business_account (chưa liên kết hoặc token thiếu quyền với Trang)");
