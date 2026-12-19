@@ -54,10 +54,8 @@ async function instagram() {
   const pg = await api(`${G}/${page}?fields=instagram_business_account&access_token=${tok}`);
   const ig = pg.instagram_business_account?.id;
   if (!ig) throw new Error("Không tìm thấy tài khoản Instagram liên kết với Trang");
-  const c = await api(`${G}/${ig}/media`, { method: "POST", body: form({ media_type: "REELS", upload_type: "resumable", caption: moTa.slice(0, 2200), share_to_feed: "true", access_token: tok }) });
-  await api(`https://rupload.facebook.com/ig-api-upload/${V}/${c.id}`, {
-    method: "POST", headers: { Authorization: `OAuth ${tok}`, offset: "0", file_size: String(size) }, body: bytes,
-  });
+  // Instagram tự tải video từ đường link công khai (Release của repo).
+  const c = await api(`${G}/${ig}/media`, { method: "POST", body: form({ media_type: "REELS", video_url: videoUrl, caption: moTa.slice(0, 2200), share_to_feed: "true", access_token: tok }) });
   for (let i = 0; i < 40; i++) {
     const st = await api(`${G}/${c.id}?fields=status_code,status&access_token=${tok}`);
     if (st.status_code === "FINISHED") break;
@@ -79,9 +77,7 @@ function chuThreads(s) {
 }
 async function threads() {
   const tok = process.env.THREADS_TOKEN;
-  // Gia hạn token mỗi lần đăng (thêm 60 ngày); token mới khác token cũ thì cảnh báo để cập nhật Secrets.
-  const rf = await api(`https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=${tok}`).catch((e) => ({ loi: e.message }));
-  const canhBao = rf.loi ? `không gia hạn được token: ${rf.loi}` : rf.access_token && rf.access_token !== tok ? "Threads trả token mới khác token cũ – cần cập nhật THREADS_TOKEN" : undefined;
+  const canhBao = undefined;
   const c = await api(`${T}/me/threads`, { method: "POST", body: form({ media_type: "VIDEO", video_url: videoUrl, text: chuThreads(moTa), access_token: tok }) });
   for (let i = 0; i < 40; i++) {
     const st = await api(`${T}/${c.id}?fields=status,error_message&access_token=${tok}`);
