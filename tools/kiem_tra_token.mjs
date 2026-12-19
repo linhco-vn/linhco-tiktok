@@ -47,7 +47,7 @@ else {
     }
   }
   if (fbId) {
-    const pg = await j(`${G}/${fbId}?fields=instagram_business_account{id,username}&access_token=${fb || ig}`);
+    const pg = await j(`${G}/${fbId}?fields=instagram_business_account{id,username}&access_token=${ig}`);
     const acc = pg.instagram_business_account;
     if (pg.error) out.push(`  Lấy Instagram qua Trang: LỖI – ${pg.error.message}`);
     else if (!acc) out.push("  Trang chưa trả về instagram_business_account (chưa liên kết hoặc token thiếu quyền với Trang)");
