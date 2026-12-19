@@ -1,0 +1,150 @@
+name: Tự đăng video Linh Cơ (Facebook, Instagram, Threads)
+# 5:00 sáng (giờ VN) đăng video lịch của ngày hôm đó; 7:00 sáng đăng video lễ nếu ngày đó có.
+# Video lấy từ GitHub Release "dang-YYYY-MM-DD" do tiktok.yml lưu sau khi dựng (ngay.mp4/le.mp4 kèm mô tả).
+# Lịch GitHub hay chạy trễ, nên hẹn sớm 30 phút rồi chờ đúng giờ mới đăng.
+# Đã đăng kênh nào thì ghi vào tệp xong-ngay.txt / xong-le.txt của Release, chạy lại không đăng trùng.
+run-name: Đăng ${{ inputs.loai || (github.event.schedule == '30 23 * * *' && 'video lễ' || 'video ngày') }} ${{ inputs.ngay }}${{ inputs.thu && ' (thử)' || '' }}
+
+on:
+  schedule:
+    - cron: "30 21 * * *"   # 04:30 VN → chờ tới 05:00 rồi đăng video ngày
+    - cron: "30 23 * * *"   # 06:30 VN → chờ tới 07:00 rồi đăng video lễ
+  workflow_dispatch:
+    inputs:
+      loai:
+        description: "ngay (video lịch), le (video lễ), hoặc mã video chủ đề (vd tet27-tao)"
+        required: true
+        default: ngay
+      ngay:
+        description: "Ngày (YYYY-MM-DD), bỏ trống = hôm nay giờ VN. Không cần với video chủ đề"
+        required: false
+      kenh:
+        description: "Kênh đăng: fb,ig,th"
+        required: false
+        default: "fb,ig,th"
+      thu:
+        description: "Chạy thử: tải video lên, không đăng công khai"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dang-bai
+  cancel-in-progress: false
+
+jobs:
+  dang:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Chọn video cần đăng
+        id: chon
+        env:
+          SCHED: ${{ github.event.schedule }}
+          IN_LOAI: ${{ inputs.loai }}
+          IN_NGAY: ${{ inputs.ngay }}
+        run: |
+          if [ -n "$SCHED" ]; then
+            if [ "$SCHED" = "30 23 * * *" ]; then loai=le; gio=07:00; else loai=ngay; gio=05:00; fi
+            ngay=$(TZ=Asia/Ho_Chi_Minh date -d "+40 min" +%Y-%m-%d)   # ngày VN tại giờ đăng
+            dich=$(date -d "$ngay $gio +0700" +%s); con=$(( dich - $(date +%s) ))
+            if [ "$con" -gt 0 ] && [ "$con" -lt 3600 ]; then echo "Chờ $con giây tới $gio giờ VN"; sleep "$con"; fi
+          else
+            loai="${IN_LOAI:-ngay}"
+            [[ "$loai" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || { echo "::error::Loại không hợp lệ"; exit 1; }
+            ngay="${IN_NGAY:-$(TZ=Asia/Ho_Chi_Minh date +%Y-%m-%d)}"
+            [[ "$ngay" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::Ngày không hợp lệ"; exit 1; }
+          fi
+          case "$loai" in
+            ngay|le) tag="dang-$ngay"; ten="$loai" ;;
+            *) tag="chu-de-$loai"; ten=video ;;
+          esac
+          echo "Video: $tag / $ten.mp4"
+          if ! gh release view "$tag" --json assets -q '.assets[].name' > assets.txt 2>/dev/null || ! grep -qx "$ten.mp4" assets.txt; then
+            if [ "$ten" = le ]; then echo "::notice::Ngày $ngay không có video lễ"; echo "co=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+            echo "::error::Chưa có video $ten.mp4 trong $tag (chưa dựng, hoặc dựng trước khi có bước lưu video)"
+            echo "co=0" >> "$GITHUB_OUTPUT"; echo "thieu=1" >> "$GITHUB_OUTPUT"; exit 0
+          fi
+          mkdir -p dang
+          gh release download "$tag" -p "$ten.mp4" -p "$ten.txt" -D dang --clobber
+          da=""
+          if grep -qx "xong-$ten.txt" assets.txt; then gh release download "$tag" -p "xong-$ten.txt" -D dang --clobber; da=$(cat "dang/xong-$ten.txt"); fi
+          url=$(gh api "repos/${{ github.repository }}/releases/tags/$tag" -q ".assets[] | select(.name==\"$ten.mp4\") | .browser_download_url")
+          { echo "co=1"; echo "tag=$tag"; echo "ten=$ten"; echo "da=$da"; echo "url=$url"; echo "ngay=$ngay"; } >> "$GITHUB_OUTPUT"
+
+      - name: Đăng lên Facebook, Instagram, Threads
+        id: dang
+        if: steps.chon.outputs.co == '1'
+        env:
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+          IG_TOKEN: ${{ secrets.IG_TOKEN }}
+          THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
+          KENH: ${{ inputs.kenh || 'fb,ig,th' }}
+          DA_DANG: ${{ steps.chon.outputs.da }}
+          TEN: ${{ steps.chon.outputs.ten }}
+          URL: ${{ steps.chon.outputs.url }}
+          THU: ${{ inputs.thu && '--thu' || '' }}
+        run: |
+          set -o pipefail
+          node tools/dang_bai.mjs "dang/$TEN.mp4" "dang/$TEN.txt" "$URL" $THU | tee ket-qua.txt
+
+      - name: Ghi kênh đã đăng (để chạy lại không đăng trùng)
+        if: always() && steps.chon.outputs.co == '1' && steps.dang.outputs.xong != ''
+        env:
+          TAG: ${{ steps.chon.outputs.tag }}
+          TEN: ${{ steps.chon.outputs.ten }}
+          DA: ${{ steps.chon.outputs.da }}
+          XONG: ${{ steps.dang.outputs.xong }}
+        run: |
+          echo "$DA,$XONG" | tr ',' '\n' | grep . | sort -u | paste -sd, > "xong-$TEN.txt"
+          gh release upload "$TAG" "xong-$TEN.txt" --clobber
+          cat "xong-$TEN.txt"
+
+      - name: Báo lỗi qua Gmail
+        if: failure() || steps.chon.outputs.thieu == '1'
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          NGAY: ${{ steps.chon.outputs.ngay || inputs.ngay }}
+          TEN: ${{ steps.chon.outputs.ten }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$GMAIL_USER" ] || exit 0
+          python3 - <<'PY'
+          import json, os, smtplib
+          from email.message import EmailMessage
+          ten = {"ngay": "video lịch", "le": "video lễ"}.get(os.environ.get("TEN", ""), "video")
+          dong = []
+          if os.path.exists("ket-qua.txt"):
+              for l in open("ket-qua.txt", encoding="utf-8"):
+                  try: r = json.loads(l)
+                  except ValueError: continue
+                  dong.append(f"- {r['ten']}: " + ("đã đăng " + (r.get("link") or "") if r["ok"] else "LỖI – " + (r.get("loi") or r.get("ghiChu") or "")))
+          else:
+              dong.append("- Chưa có video để đăng (chưa dựng, hoặc dựng trước khi có bước lưu video).")
+          m = EmailMessage()
+          m["Subject"] = f"[LỖI ĐĂNG BÀI] Linh Cơ – {ten} {os.environ.get('NGAY', '')}"
+          m["From"] = os.environ["GMAIL_USER"]; m["To"] = os.environ.get("MAIL_TO") or os.environ["GMAIL_USER"]
+          m.set_content("Tự đăng Facebook / Instagram / Threads có kênh bị lỗi:\n\n" + "\n".join(dong) + f"\n\nNhật ký: {os.environ['RUN_URL']}\nKênh lỗi có thể đăng lại: GitHub → Actions → Tự đăng video Linh Cơ → Run workflow (kênh đã đăng sẽ tự bỏ qua).")
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
+              s.login(os.environ["GMAIL_USER"], os.environ["GMAIL_APP_PASSWORD"].replace(" ", "")); s.send_message(m)
+          PY
+
+      - name: Xóa video đã cũ (quá 14 ngày)
+        if: always() && github.event_name == 'schedule'
+        run: |
+          han=$(date -u -d "-14 days" +%Y-%m-%d)
+          gh release list --limit 200 --json tagName -q '.[].tagName' | grep -E '^dang-[0-9]{4}-[0-9]{2}-[0-9]{2}$' | while read -r t; do
+            [[ "${t#dang-}" < "$han" ]] && gh release delete "$t" --yes --cleanup-tag && echo "Đã xóa $t"
+          done || true

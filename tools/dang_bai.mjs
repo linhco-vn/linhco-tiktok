@@ -1,0 +1,120 @@
+// Đăng video Linh Cơ lên Facebook (Reels của Trang), Instagram (Reels) và Threads.
+// Dùng: node tools/dang_bai.mjs <video.mp4> <mo-ta.txt> <video_url_cong_khai> [--thu]
+//   --thu: làm mọi bước (tải video lên, tạo bài chờ) trừ bước đăng công khai, để kiểm tra.
+// Biến môi trường: FB_PAGE_TOKEN, FB_PAGE_ID, IG_TOKEN, THREADS_TOKEN (thiếu kênh nào thì bỏ qua kênh đó),
+//   KENH (vd "fb,ig,th" — chỉ đăng các kênh này), DA_DANG (các kênh đã đăng trước đó, bỏ qua để không đăng trùng).
+// In ra một dòng JSON kết quả mỗi kênh; thoát mã 1 nếu có kênh lỗi.
+import { readFileSync, statSync, appendFileSync } from "node:fs";
+
+const [video, moTaFile, videoUrl] = process.argv.slice(2);
+const THU = process.argv.includes("--thu");
+const V = "v23.0";
+const G = `https://graph.facebook.com/${V}`;
+const T = "https://graph.threads.net/v1.0";
+const moTa = readFileSync(moTaFile, "utf8").trim();
+const bytes = readFileSync(video);
+const size = statSync(video).size;
+const kenh = (process.env.KENH || "fb,ig,th").split(",");
+const daDang = (process.env.DA_DANG || "").split(",").filter(Boolean);
+const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
+
+async function api(url, opt = {}) {
+  const r = await fetch(url, opt);
+  const t = await r.text();
+  let j;
+  try { j = JSON.parse(t); } catch { j = { raw: t.slice(0, 300) }; }
+  if (!r.ok || j.error) throw new Error(j.error ? `${j.error.message}${j.error.error_user_msg ? " – " + j.error.error_user_msg : ""} (mã ${j.error.code}${j.error.error_subcode ? "/" + j.error.error_subcode : ""})` : `HTTP ${r.status} ${j.raw || ""}`);
+  return j;
+}
+const form = (o) => new URLSearchParams(Object.entries(o).filter(([, v]) => v !== undefined && v !== ""));
+
+// ---------- Facebook: Reels của Trang ----------
+async function facebook() {
+  const tok = process.env.FB_PAGE_TOKEN, page = process.env.FB_PAGE_ID;
+  const s = await api(`${G}/${page}/video_reels`, { method: "POST", body: form({ upload_phase: "start", access_token: tok }) });
+  await api(`https://rupload.facebook.com/video-upload/${V}/${s.video_id}`, {
+    method: "POST", headers: { Authorization: `OAuth ${tok}`, offset: "0", file_size: String(size) }, body: bytes,
+  });
+  if (THU) return { id: s.video_id, ghiChu: "đã tải video lên, chưa đăng (chế độ thử)" };
+  await api(`${G}/${page}/video_reels`, { method: "POST", body: form({ upload_phase: "finish", video_id: s.video_id, video_state: "PUBLISHED", description: moTa, access_token: tok }) });
+  // Chờ Facebook xử lý xong để biết chắc đã lên.
+  for (let i = 0; i < 40; i++) {
+    const st = await api(`${G}/${s.video_id}?fields=status,permalink_url&access_token=${tok}`);
+    const p = st.status?.publishing_phase?.status, v = st.status?.video_status;
+    if (v === "error" || st.status?.processing_phase?.status === "error") throw new Error("Facebook báo lỗi xử lý video");
+    if (p === "complete" || v === "ready") return { id: s.video_id, link: st.permalink_url ? `https://www.facebook.com${st.permalink_url}` : undefined };
+    await ngu(15000);
+  }
+  return { id: s.video_id, ghiChu: "đã gửi, Facebook còn đang xử lý" };
+}
+
+// ---------- Instagram: Reels (token System User EAA, đi qua Trang) ----------
+async function instagram() {
+  const tok = process.env.IG_TOKEN, page = process.env.FB_PAGE_ID;
+  const pg = await api(`${G}/${page}?fields=instagram_business_account&access_token=${tok}`);
+  const ig = pg.instagram_business_account?.id;
+  if (!ig) throw new Error("Không tìm thấy tài khoản Instagram liên kết với Trang");
+  const c = await api(`${G}/${ig}/media`, { method: "POST", body: form({ media_type: "REELS", upload_type: "resumable", caption: moTa.slice(0, 2200), share_to_feed: "true", access_token: tok }) });
+  await api(`https://rupload.facebook.com/ig-api-upload/${V}/${c.id}`, {
+    method: "POST", headers: { Authorization: `OAuth ${tok}`, offset: "0", file_size: String(size) }, body: bytes,
+  });
+  for (let i = 0; i < 40; i++) {
+    const st = await api(`${G}/${c.id}?fields=status_code,status&access_token=${tok}`);
+    if (st.status_code === "FINISHED") break;
+    if (st.status_code === "ERROR" || st.status_code === "EXPIRED") throw new Error(`Instagram xử lý video lỗi: ${st.status || st.status_code}`);
+    if (i === 39) throw new Error("Instagram xử lý video quá 10 phút");
+    await ngu(15000);
+  }
+  if (THU) return { id: c.id, ghiChu: "video đã xử lý xong, chưa đăng (chế độ thử)" };
+  const p = await api(`${G}/${ig}/media_publish`, { method: "POST", body: form({ creation_id: c.id, access_token: tok }) });
+  const m = await api(`${G}/${p.id}?fields=permalink&access_token=${tok}`).catch(() => ({}));
+  return { id: p.id, link: m.permalink };
+}
+
+// ---------- Threads: video kèm chữ (tối đa 500 ký tự) ----------
+function chuThreads(s) {
+  if (s.length <= 500) return s;
+  const cat = s.slice(0, 497);
+  return cat.slice(0, Math.max(cat.lastIndexOf("\n"), cat.lastIndexOf(" "), 400)).trimEnd() + "…";
+}
+async function threads() {
+  const tok = process.env.THREADS_TOKEN;
+  // Gia hạn token mỗi lần đăng (thêm 60 ngày); token mới khác token cũ thì cảnh báo để cập nhật Secrets.
+  const rf = await api(`https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=${tok}`).catch((e) => ({ loi: e.message }));
+  const canhBao = rf.loi ? `không gia hạn được token: ${rf.loi}` : rf.access_token && rf.access_token !== tok ? "Threads trả token mới khác token cũ – cần cập nhật THREADS_TOKEN" : undefined;
+  const c = await api(`${T}/me/threads`, { method: "POST", body: form({ media_type: "VIDEO", video_url: videoUrl, text: chuThreads(moTa), access_token: tok }) });
+  for (let i = 0; i < 40; i++) {
+    const st = await api(`${T}/${c.id}?fields=status,error_message&access_token=${tok}`);
+    if (st.status === "FINISHED") break;
+    if (st.status === "ERROR" || st.status === "EXPIRED") throw new Error(`Threads xử lý video lỗi: ${st.error_message || st.status}`);
+    if (i === 39) throw new Error("Threads xử lý video quá 10 phút");
+    await ngu(15000);
+  }
+  if (THU) return { id: c.id, ghiChu: "video đã xử lý xong, chưa đăng (chế độ thử)", canhBao };
+  const p = await api(`${T}/me/threads_publish`, { method: "POST", body: form({ creation_id: c.id, access_token: tok }) });
+  const m = await api(`${T}/${p.id}?fields=permalink&access_token=${tok}`).catch(() => ({}));
+  return { id: p.id, link: m.permalink, canhBao };
+}
+
+const KENH = [
+  { ma: "fb", ten: "Facebook", can: ["FB_PAGE_TOKEN", "FB_PAGE_ID"], chay: facebook },
+  { ma: "ig", ten: "Instagram", can: ["IG_TOKEN", "FB_PAGE_ID"], chay: instagram },
+  { ma: "th", ten: "Threads", can: ["THREADS_TOKEN"], chay: threads },
+];
+let loi = 0;
+const kq = [];
+// Ba kênh chạy song song cho nhanh.
+await Promise.all(KENH.map(async (k) => {
+  if (!kenh.includes(k.ma)) return;
+  if (daDang.includes(k.ma)) { kq.push({ kenh: k.ma, ten: k.ten, ok: true, ghiChu: "đã đăng từ trước, bỏ qua" }); return; }
+  const thieu = k.can.filter((x) => !process.env[x]);
+  if (thieu.length) { kq.push({ kenh: k.ma, ten: k.ten, ok: false, boQua: true, ghiChu: `chưa có ${thieu.join(", ")}` }); return; }
+  try { kq.push({ kenh: k.ma, ten: k.ten, ok: true, ...(await k.chay()) }); }
+  catch (e) { loi++; kq.push({ kenh: k.ma, ten: k.ten, ok: false, loi: e.message }); }
+}));
+for (const r of kq) console.log(JSON.stringify(r));
+if (process.env.GITHUB_OUTPUT) {
+  const xong = kq.filter((r) => r.ok && !THU && !r.ghiChu?.startsWith("đã đăng từ trước")).map((r) => r.kenh);
+  appendFileSync(process.env.GITHUB_OUTPUT, `xong=${xong.join(",")}\n`);
+}
+process.exit(loi ? 1 : 0);

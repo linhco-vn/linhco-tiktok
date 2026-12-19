@@ -30,9 +30,13 @@ on:
         description: "Dựng bằng bản cũ (render.py) thay vì mẫu mới HyperFrames"
         type: boolean
         default: false
+      khong_gui:
+        description: "Không gửi Gmail (chỉ dựng và lưu để tự đăng, dùng khi dựng lại)"
+        type: boolean
+        default: false
 
 permissions:
-  contents: read
+  contents: write   # lưu video vào GitHub Release để tự đăng Facebook/Instagram/Threads
   actions: read
 
 concurrency:
@@ -166,7 +170,18 @@ jobs:
           [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && args=("$IN_DATE")
           OUT_DIR="$OUT_DIR/le" python marketing/tiktok/build.py "${args[@]}" --le
 
+      - name: Lưu video để tự đăng (Facebook, Instagram, Threads)
+        # Video mẫu không lưu. Lỗi ở đây không chặn việc gửi thư.
+        if: ${{ !inputs.mau }}
+        continue-on-error: true
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tools/luu_video.sh "$OUT_DIR"
+          [ -d "$OUT_DIR/le" ] && tools/luu_video.sh "$OUT_DIR/le" || true
+
       - name: Gửi qua Gmail
+        if: ${{ !inputs.khong_gui }}
         env:
           GMAIL_USER: ${{ secrets.GMAIL_USER }}
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
