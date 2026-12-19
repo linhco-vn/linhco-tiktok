@@ -26,11 +26,30 @@ if (!ig) out.push("Instagram: chưa có IG_TOKEN");
 else {
   const me = await j(`https://graph.instagram.com/me?fields=user_id,username,account_type&access_token=${ig}`);
   out.push(me.error ? `Instagram: token LỖI – ${me.error.message}` : `Instagram: @${me.username} (${me.account_type})`);
+  if (!me.error) {
+    const lim = await j(`https://graph.instagram.com/v23.0/${me.user_id}/content_publishing_limit?fields=quota_usage,config&access_token=${ig}`);
+    out.push(lim.error ? `  Quyền đăng bài: LỖI – ${lim.error.message}` : `  Quyền đăng bài: có (đã dùng ${lim.data?.[0]?.quota_usage ?? 0}/${lim.data?.[0]?.config?.quota_total ?? "?"} bài trong 24 giờ)`);
+    const rf = await j(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${ig}`);
+    out.push(rf.error ? `  Gia hạn token: LỖI – ${rf.error.message}` : `  Token dài hạn: có, gia hạn được (mỗi lần thêm ${Math.round(rf.expires_in / 86400)} ngày)`);
+  }
 }
 const th = process.env.THREADS_TOKEN;
 if (!th) out.push("Threads: chưa có THREADS_TOKEN");
 else {
   const me = await j(`https://graph.threads.net/v1.0/me?fields=id,username&access_token=${th}`);
   out.push(me.error ? `Threads: token LỖI – ${me.error.message}` : `Threads: @${me.username}`);
+  if (!me.error) {
+    const lim = await j(`https://graph.threads.net/v1.0/${me.id}/threads_publishing_limit?fields=quota_usage,config&access_token=${th}`);
+    out.push(lim.error ? `  Quyền đăng bài: LỖI – ${lim.error.message}` : `  Quyền đăng bài: có (đã dùng ${lim.data?.[0]?.quota_usage ?? 0}/${lim.data?.[0]?.config?.quota_total ?? "?"} bài trong 24 giờ)`);
+    const rf = await j(`https://graph.threads.net/refresh_access_token?grant_type=th_refresh_token&access_token=${th}`);
+    if (!rf.error) out.push(`  Token dài hạn: có, gia hạn được (mỗi lần thêm ${Math.round(rf.expires_in / 86400)} ngày)`);
+    else {
+      out.push(`  Token dài hạn: chưa (${rf.error.message})`);
+      if (process.env.THREADS_APP_SECRET) {
+        const ex = await j(`https://graph.threads.net/access_token?grant_type=th_exchange_token&client_secret=${process.env.THREADS_APP_SECRET}&access_token=${th}`);
+        out.push(ex.error ? `  Đổi sang token dài hạn: LỖI – ${ex.error.message}` : "  Đổi sang token dài hạn: ĐƯỢC (cần lưu token mới)");
+      } else out.push("  Chưa có THREADS_APP_SECRET để đổi sang token dài hạn");
+    }
+  }
 }
 console.log(out.join("\n"));
