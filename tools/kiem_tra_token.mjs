@@ -26,8 +26,14 @@ if (!ig) out.push("Instagram: chưa có IG_TOKEN");
 else {
   // Token Facebook (EAA…, System User / Unified login): Instagram đi qua Trang Facebook đã liên kết.
   const me = await j(`${G}/me?fields=id,name&access_token=${ig}`);
-  const dbg = (await j(`${G}/debug_token?input_token=${ig}&access_token=${ig}`)).data || {};
-  const sc = dbg.scopes || [];
+  const dr = await j(`${G}/debug_token?input_token=${ig}&access_token=${ig}`);
+  const dbg = dr.data || {};
+  if (dr.error) out.push(`  (debug_token báo: ${dr.error.message})`);
+  const pm = await j(`${G}/me/permissions?access_token=${ig}`);
+  const sc = dbg.scopes || (pm.data || []).filter((x) => x.status === "granted").map((x) => x.permission);
+  if (pm.error) out.push(`  (me/permissions báo: ${pm.error.message})`);
+  const ac = await j(`${G}/me/accounts?fields=name,instagram_business_account{username}&access_token=${ig}`);
+  out.push(ac.error ? `  Trang token quản lý: LỖI – ${ac.error.message}` : `  Trang token quản lý: ${(ac.data || []).map((x) => `"${x.name}"${x.instagram_business_account ? ` → IG @${x.instagram_business_account.username}` : ""}`).join(", ") || "KHÔNG có trang nào"}`);
   out.push(me.error ? `Instagram: /me LỖI – ${me.error.message}` : `Instagram: token của "${me.name}" (id ***)`);
   out.push(`  debug_token: ${dbg.is_valid === undefined ? "không đọc được" : dbg.is_valid ? "còn hiệu lực" : "HẾT HIỆU LỰC"} · loại ${dbg.type || "?"} · hạn: ${han(dbg.expires_at)}`);
   out.push(`  Quyền: ${sc.join(", ") || "?"}`);
