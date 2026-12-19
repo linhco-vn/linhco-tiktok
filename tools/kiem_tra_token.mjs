@@ -24,14 +24,25 @@ else {
 const ig = process.env.IG_TOKEN;
 if (!ig) out.push("Instagram: chưa có IG_TOKEN");
 else {
-  const me = await j(`https://graph.instagram.com/me?fields=user_id,username,account_type&access_token=${ig}`);
-  out.push(me.error ? `Instagram: token LỖI – ${me.error.message}` : `Instagram: @${me.username} (${me.account_type})`);
-  if (!me.error) {
-    const lim = await j(`https://graph.instagram.com/v23.0/${me.user_id}/content_publishing_limit?fields=quota_usage,config&access_token=${ig}`);
-    out.push(lim.error ? `  Quyền đăng bài: LỖI – ${lim.error.message}` : `  Quyền đăng bài: có (đã dùng ${lim.data?.[0]?.quota_usage ?? 0}/${lim.data?.[0]?.config?.quota_total ?? "?"} bài trong 24 giờ)`);
-    const rf = await j(`https://graph.instagram.com/refresh_access_token?grant_type=ig_refresh_token&access_token=${ig}`);
-    out.push(rf.error ? `  Gia hạn token: LỖI – ${rf.error.message}` : `  Token dài hạn: có, gia hạn được (mỗi lần thêm ${Math.round(rf.expires_in / 86400)} ngày)`);
-  }
+  // Token Facebook (EAA…, System User / Unified login): Instagram đi qua Trang Facebook đã liên kết.
+  const me = await j(`${G}/me?fields=id,name&access_token=${ig}`);
+  const dbg = (await j(`${G}/debug_token?input_token=${ig}&access_token=${ig}`)).data || {};
+  const sc = dbg.scopes || [];
+  out.push(me.error ? `Instagram: /me LỖI – ${me.error.message}` : `Instagram: token của "${me.name}" (id ***)`);
+  out.push(`  debug_token: ${dbg.is_valid === undefined ? "không đọc được" : dbg.is_valid ? "còn hiệu lực" : "HẾT HIỆU LỰC"} · loại ${dbg.type || "?"} · hạn: ${han(dbg.expires_at)}`);
+  out.push(`  Quyền: ${sc.join(", ") || "?"}`);
+  for (const q of ["instagram_basic", "instagram_content_publish"]) out.push(`  ${q}: ${sc.includes(q) ? "có" : "THIẾU"}`);
+  if (fbId) {
+    const pg = await j(`${G}/${fbId}?fields=instagram_business_account{id,username}&access_token=${ig}`);
+    const acc = pg.instagram_business_account;
+    if (pg.error) out.push(`  Lấy Instagram qua Trang: LỖI – ${pg.error.message}`);
+    else if (!acc) out.push("  Trang chưa trả về instagram_business_account (chưa liên kết hoặc token thiếu quyền với Trang)");
+    else {
+      out.push(`  Instagram liên kết với Trang: @${acc.username || "?"} (có id)`);
+      const lim = await j(`${G}/${acc.id}/content_publishing_limit?fields=quota_usage,config&access_token=${ig}`);
+      out.push(lim.error ? `  Quyền đăng bài: LỖI – ${lim.error.message}` : `  Quyền đăng bài: có (đã dùng ${lim.data?.[0]?.quota_usage ?? 0}/${lim.data?.[0]?.config?.quota_total ?? "?"} bài trong 24 giờ)`);
+    }
+  } else out.push("  Chưa có FB_PAGE_ID để tìm Instagram qua Trang");
 }
 const th = process.env.THREADS_TOKEN;
 if (!th) out.push("Threads: chưa có THREADS_TOKEN");
