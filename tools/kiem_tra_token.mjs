@@ -78,3 +78,20 @@ else {
   }
 }
 console.log(out.join("\n"));
+
+// ---------- YouTube ----------
+{
+  const { YT_CLIENT_ID: id, YT_CLIENT_SECRET: sec, YT_REFRESH_TOKEN: rt } = process.env;
+  const thieu = ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"].filter((k) => !process.env[k]);
+  if (thieu.length) console.log(`YouTube: chưa có ${thieu.join(", ")}`);
+  else {
+    const r = await fetch("https://oauth2.googleapis.com/token", { method: "POST", body: new URLSearchParams({ client_id: id, client_secret: sec, refresh_token: rt, grant_type: "refresh_token" }) }).then((x) => x.json());
+    if (r.error) console.log(`YouTube: đổi refresh token LỖI – ${r.error}: ${r.error_description || ""}`);
+    else {
+      console.log(`YouTube: refresh token dùng được · quyền: ${r.scope}`);
+      const c = await fetch("https://www.googleapis.com/youtube/v3/channels?part=snippet&mine=true", { headers: { Authorization: `Bearer ${r.access_token}` } }).then((x) => x.json());
+      if (c.error) console.log(`  Tên kênh: không đọc được (${c.error.message}) – bình thường nếu chỉ có quyền youtube.upload`);
+      else console.log(`  Kênh: ${(c.items || []).map((x) => x.snippet.title).join(", ") || "không có kênh"}`);
+    }
+  }
+}
