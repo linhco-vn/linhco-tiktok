@@ -1,14 +1,14 @@
 name: Tự đăng video Linh Cơ (Facebook, Instagram, Threads)
 # 5:00 sáng (giờ VN) đăng video lịch của ngày hôm đó; 7:00 sáng đăng video lễ nếu ngày đó có.
 # Video lấy từ GitHub Release "dang-YYYY-MM-DD" do tiktok.yml lưu sau khi dựng (ngay.mp4/le.mp4 kèm mô tả).
-# Lịch GitHub hay chạy trễ, nên hẹn sớm 30 phút rồi chờ đúng giờ mới đăng.
+# Lịch GitHub có hôm trễ tới 2–3 tiếng, nên hẹn sớm khoảng 3 tiếng rồi chờ đúng giờ mới đăng (repo công khai, chờ không tốn phí).
 # Đã đăng kênh nào thì ghi vào tệp xong-ngay.txt / xong-le.txt của Release, chạy lại không đăng trùng.
-run-name: Đăng ${{ inputs.loai || (github.event.schedule == '30 23 * * *' && 'video lễ' || 'video ngày') }} ${{ inputs.ngay }}${{ inputs.thu && ' (thử)' || '' }}
+run-name: Đăng ${{ inputs.loai || (github.event.schedule == '13 21 * * *' && 'video lễ' || 'video ngày') }} ${{ inputs.ngay }}${{ inputs.thu && ' (thử)' || '' }}
 
 on:
   schedule:
-    - cron: "30 21 * * *"   # 04:30 VN → chờ tới 05:00 rồi đăng video ngày
-    - cron: "30 23 * * *"   # 06:30 VN → chờ tới 07:00 rồi đăng video lễ
+    - cron: "13 19 * * *"   # 02:13 VN → chờ tới 05:00 rồi đăng video ngày
+    - cron: "13 21 * * *"   # 04:13 VN → chờ tới 07:00 rồi đăng video lễ
   workflow_dispatch:
     inputs:
       loai:
@@ -37,7 +37,7 @@ concurrency:
 jobs:
   dang:
     runs-on: ubuntu-latest
-    timeout-minutes: 75
+    timeout-minutes: 300
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
@@ -54,10 +54,10 @@ jobs:
           IN_NGAY: ${{ inputs.ngay }}
         run: |
           if [ -n "$SCHED" ]; then
-            if [ "$SCHED" = "30 23 * * *" ]; then loai=le; gio=07:00; else loai=ngay; gio=05:00; fi
-            ngay=$(TZ=Asia/Ho_Chi_Minh date -d "+40 min" +%Y-%m-%d)   # ngày VN tại giờ đăng
+            if [ "$SCHED" = "13 21 * * *" ]; then loai=le; gio=07:00; else loai=ngay; gio=05:00; fi
+            ngay=$(TZ=Asia/Ho_Chi_Minh date -d "+3 hours" +%Y-%m-%d)   # ngày VN tại giờ đăng
             dich=$(date -d "$ngay $gio +0700" +%s); con=$(( dich - $(date +%s) ))
-            if [ "$con" -gt 0 ] && [ "$con" -lt 3600 ]; then echo "Chờ $con giây tới $gio giờ VN"; sleep "$con"; fi
+            if [ "$con" -gt 0 ] && [ "$con" -lt 14400 ]; then echo "Chờ $con giây tới $gio giờ VN"; sleep "$con"; fi
           else
             loai="${IN_LOAI:-ngay}"
             [[ "$loai" =~ ^[a-z0-9][a-z0-9-]{0,40}$ ]] || { echo "::error::Loại không hợp lệ"; exit 1; }
