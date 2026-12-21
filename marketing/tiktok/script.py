@@ -116,6 +116,19 @@ def images_for(iso, le=False):
     return sorted(glob.glob(os.path.join(d, "*.jpg")))
 
 
+BUOI = [("buổi sáng", ("Mão", "Thìn", "Tỵ")), ("trưa chiều", ("Ngọ", "Mùi", "Thân")),
+        ("buổi tối", ("Dậu", "Tuất", "Hợi")), ("đêm khuya", ("Tý", "Sửu", "Dần"))]
+
+
+def gio_doc(d):
+    """Câu đọc giờ hoàng đạo: đủ cả 6 giờ, chia theo buổi (giờ cụ thể đã hiện trên thẻ)."""
+    tot = [h["chi"] for h in d["goodHours"]]
+    parts = [f"{ten} có {join_vi([c for c in chi if c in tot])}" for ten, chi in BUOI if any(c in tot for c in chi)]
+    if not parts:
+        return ""
+    return f"Giờ hoàng đạo hôm nay: {', '.join(parts)}."
+
+
 def build(d: dict, le=False) -> dict:
     st = load_story(d["iso"], le)
     if le:
@@ -129,6 +142,8 @@ def build(d: dict, le=False) -> dict:
         title, scenes = st
         lines = []
         for kind, text in scenes:
+            if kind == "hours" and not le and gio_doc(d):  # đọc đủ cả 6 giờ tốt, không chỉ giờ ban ngày
+                text = gio_doc(d)
             ln = {"scene": kind, "sub": text, "tts": say(text)}
             if kind == "title":
                 ln["title"] = title

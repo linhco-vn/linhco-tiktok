@@ -302,7 +302,8 @@ def list_moi(p, good, d, dur, fx):
              f'{SEAL.format(w=116, k=p, s=sum(map(ord, str(p))) % 97 + 1, c="#b3261e", fs=40 if good else 52, t="NÊN" if good else "KỴ")}</div>')
     out = art_frame(f"{p}c", CX, cy, W, H, inner)
     # hai trục cuộn sơn đỏ, đầu bịt vàng
-    rod = lambda rid, y: (f'<div id="{rid}" style="position:absolute;left:{CX - W / 2 - 26}px;top:{y - 17}px;width:{W + 52}px;height:34px;border-radius:17px;'
+    # trục cuộn luôn nằm đúng mép giấy đang mở, chữ phía dưới trục chưa lộ ra → bộ kiểm tra chữ đè bỏ qua trục
+    rod = lambda rid, y: (f'<div id="{rid}" data-bo-qua="1" style="position:absolute;left:{CX - W / 2 - 26}px;top:{y - 17}px;width:{W + 52}px;height:34px;border-radius:17px;'
                           f'background:linear-gradient(180deg,#c8473a 0%,#8e1c17 45%,#5a0f0c 100%);box-shadow:0 6px 14px rgba(0,0,0,.5)">'
                           f'<span style="position:absolute;left:-6px;top:-5px;width:30px;height:44px;border-radius:8px;background:linear-gradient(180deg,#f6dd95,#a87a2a)"></span>'
                           f'<span style="position:absolute;right:-6px;top:-5px;width:30px;height:44px;border-radius:8px;background:linear-gradient(180deg,#f6dd95,#a87a2a)"></span></div>')
