@@ -1,0 +1,27 @@
+name: Xếp video YouTube vào danh sách phát
+# Bấm tay: xếp các video công khai đã đăng vào danh sách phát (video mới do dang-bai.yml tự xếp).
+on:
+  workflow_dispatch:
+    inputs:
+      ghi:
+        description: "Xếp thật (bỏ chọn = chỉ xem trước)"
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: xep-danh-sach
+jobs:
+  xep:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/xep_danh_sach.mjs --cu ${{ inputs.ghi && '--ghi' || '' }}
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}

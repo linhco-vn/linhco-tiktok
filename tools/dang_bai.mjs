@@ -7,6 +7,7 @@
 // In ra một dòng JSON kết quả mỗi kênh; thoát mã 1 nếu có kênh lỗi.
 import { readFileSync, statSync, appendFileSync, existsSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
+import { basename } from "node:path";
 
 const [video, moTaFile, videoUrl] = process.argv.slice(2);
 const THU = process.argv.includes("--thu");
@@ -116,7 +117,13 @@ async function youtube() {
   if (THU) return { ghiChu: "bỏ qua ở chế độ thử (YouTube không có bước tạo bài chờ)" };
   const out = execFileSync("node", [new URL("./dang_youtube.mjs", import.meta.url).pathname, video, meta], { encoding: "utf8", env: process.env, stdio: ["ignore", "pipe", "pipe"] }).trim().split("\n").pop();
   const r = JSON.parse(out);
-  return { id: r.id, link: r.link };
+  // Xếp vào danh sách phát. Lỗi ở bước này chỉ cảnh báo: video đã đăng rồi, báo lỗi sẽ làm lần chạy sau đăng trùng.
+  let danhSach, canhBao;
+  try {
+    const ten = basename(video, ".mp4");
+    danhSach = execFileSync("node", [new URL("./xep_danh_sach.mjs", import.meta.url).pathname, ["ngay", "le"].includes(ten) ? ten : "chu-de", r.id], { encoding: "utf8", env: process.env, stdio: ["ignore", "pipe", "pipe"], timeout: 60000 }).trim();
+  } catch (e) { canhBao = `chưa xếp được vào danh sách phát: ${String(e.stderr || e.message).trim().slice(0, 300)}`; }
+  return { id: r.id, link: r.link, danhSach, canhBao };
 }
 
 const KENH = [
