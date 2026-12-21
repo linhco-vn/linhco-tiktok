@@ -1,0 +1,44 @@
+name: Thử đăng YouTube (riêng tư)
+# Bấm tay: tải video của một ngày (Release dang-YYYY-MM-DD) lên kênh YouTube Linh Cơ ở chế độ RIÊNG TƯ.
+# Dùng để kiểm tra và làm bằng chứng cho đơn kiểm tra YouTube API. Chưa nằm trong lịch tự đăng.
+on:
+  workflow_dispatch:
+    inputs:
+      ngay:
+        description: "Ngày (YYYY-MM-DD)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  thu:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      NGAY: ${{ inputs.ngay }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lấy video và tiêu đề YouTube
+        run: |
+          [[ "$NGAY" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || exit 1
+          mkdir v && gh release download "dang-$NGAY" -p "ngay.*" -D v
+          ls v
+          if [ ! -s v/ngay-yt.json ] || [ "$(cat v/ngay-yt.json)" = "{}" ]; then
+            python3 - <<'PY'
+          import json, os
+          cap = open("v/ngay.txt", encoding="utf-8").read().strip()
+          d = os.environ["NGAY"].split("-")
+          first = cap.splitlines()[0][:70]
+          json.dump({"title": f"{first} | {d[2]}/{d[1]}/{d[0]} #shorts", "desc": cap + "\n\nlinhco.vn", "tags": "lịch âm, linhco.vn, ngày tốt"}, open("v/ngay-yt.json", "w", encoding="utf-8"), ensure_ascii=False)
+          PY
+          fi
+          cat v/ngay-yt.json
+      - name: Tải lên YouTube (riêng tư)
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+        run: node tools/dang_youtube.mjs v/ngay.mp4 v/ngay-yt.json --private

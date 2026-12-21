@@ -1,6 +1,6 @@
 #!/usr/bin/env bash
 # Lưu video vừa dựng vào GitHub Release để lệnh tự đăng (dang-bai.yml) lấy được.
-#   Video ngày:  tag dang-YYYY-MM-DD, tệp ngay.mp4 + ngay.txt (mô tả)
+#   Video ngày:  tag dang-YYYY-MM-DD, tệp ngay.mp4 + ngay.txt (mô tả) + ngay-yt.json (tiêu đề/mô tả/thẻ YouTube)
 #   Video lễ:    tag dang-YYYY-MM-DD, tệp le.mp4 + le.txt
 #   Video chủ đề: tag chu-de-<mã>, tệp video.mp4 + video.txt
 # Dùng: tools/luu_video.sh <thư mục out> (đọc linhco-*.mp4 và script.json trong đó)
@@ -20,6 +20,7 @@ for f in "$dir"/linhco-*.mp4; do
   if ! gh release view "$tag" >/dev/null 2>&1; then
     gh release create "$tag" --title "$tieu" --notes "Video Linh Cơ để tự đăng Facebook, Instagram, Threads. Tự xóa sau khoảng 2 tuần." --prerelease --latest=false >/dev/null
   fi
-  gh release upload "$tag" "$tmp/$ten.mp4" "$tmp/$ten.txt" --clobber
+  python3 -c 'import json,sys; json.dump(json.load(open(sys.argv[1], encoding="utf-8")).get("youtube") or {}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False)' "$dir/script.json" "$tmp/$ten-yt.json"
+  gh release upload "$tag" "$tmp/$ten.mp4" "$tmp/$ten.txt" "$tmp/$ten-yt.json" --clobber
   echo "Đã lưu $ten.mp4 vào $tag"
 done
