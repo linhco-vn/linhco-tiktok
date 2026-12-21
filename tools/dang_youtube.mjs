@@ -40,7 +40,7 @@ const body = {
     defaultLanguage: "vi",
     defaultAudioLanguage: "vi",
   },
-  status: { privacyStatus: RIENG_TU ? "private" : AN ? "unlisted" : "public", selfDeclaredMadeForKids: false, embeddable: true },
+  status: { privacyStatus: RIENG_TU ? "private" : AN ? "unlisted" : "public", selfDeclaredMadeForKids: false, embeddable: true, containsSyntheticMedia: true }, // video có ảnh và giọng đọc làm bằng AI → khai báo "nội dung tổng hợp",
 };
 const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
   method: "POST",

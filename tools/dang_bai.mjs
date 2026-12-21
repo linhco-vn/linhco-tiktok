@@ -56,8 +56,8 @@ async function instagram() {
   const pg = await api(`${G}/${page}?fields=instagram_business_account&access_token=${tok}`);
   const ig = pg.instagram_business_account?.id;
   if (!ig) throw new Error("Không tìm thấy tài khoản Instagram liên kết với Trang");
-  // Instagram tự tải video từ đường link công khai (Release của repo).
-  const c = await api(`${G}/${ig}/media`, { method: "POST", body: form({ media_type: "REELS", video_url: videoUrl, caption: moTa.slice(0, 2200), share_to_feed: "true", access_token: tok }) });
+  // Instagram tự tải video từ đường link công khai (Release của repo). is_ai_generated: gắn nhãn "Thông tin về AI" (ảnh và giọng đọc làm bằng AI).
+  const c = await api(`${G}/${ig}/media`, { method: "POST", body: form({ media_type: "REELS", video_url: videoUrl, caption: moTa.slice(0, 2200), share_to_feed: "true", is_ai_generated: "true", access_token: tok }) });
   for (let i = 0; i < 40; i++) {
     const st = await api(`${G}/${c.id}?fields=status_code,status&access_token=${tok}`);
     if (st.status_code === "FINISHED") break;
