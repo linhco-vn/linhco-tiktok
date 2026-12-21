@@ -7,6 +7,10 @@ on:
       ngay:
         description: "Ngày (YYYY-MM-DD)"
         required: true
+      che_do:
+        description: "private (riêng tư) hoặc unlisted (không công khai)"
+        required: false
+        default: private
 permissions:
   contents: read
 jobs:
@@ -41,4 +45,7 @@ jobs:
           YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
           YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
           YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-        run: node tools/dang_youtube.mjs v/ngay.mp4 v/ngay-yt.json --private
+          CHE_DO: ${{ inputs.che_do }}
+        run: |
+          case "$CHE_DO" in unlisted) c=--unlisted ;; *) c=--private ;; esac
+          node tools/dang_youtube.mjs v/ngay.mp4 v/ngay-yt.json "$c"

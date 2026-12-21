@@ -4,7 +4,7 @@
 // Usage / Dùng:
 //   node tools/dang_youtube.mjs <video.mp4> <youtube.json> [--private]
 //   youtube.json = {"title": "...", "desc": "...", "tags": "a, b, c"}  (written by the video build, script.json → "youtube")
-//   --private: upload as private (until the YouTube API compliance audit is approved).
+//   --private: upload as private.  --unlisted: upload as unlisted (only people with the link can watch).
 // Environment / Biến môi trường (GitHub Secrets): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 //   = OAuth client of Google Cloud project "Linhco Poster" and the refresh token of Linh Co's own channel.
 //
@@ -14,7 +14,8 @@ import { readFileSync, statSync } from "node:fs";
 
 const [video, metaFile] = process.argv.slice(2);
 const RIENG_TU = process.argv.includes("--private");
-if (!video || !metaFile) { console.error("Usage: node tools/dang_youtube.mjs <video.mp4> <youtube.json> [--private]"); process.exit(2); }
+const AN = process.argv.includes("--unlisted"); // không công khai: ai có link mới xem được
+if (!video || !metaFile) { console.error("Usage: node tools/dang_youtube.mjs <video.mp4> <youtube.json> [--private|--unlisted]"); process.exit(2); }
 const { YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN } = process.env;
 if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) { console.error("Missing YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN"); process.exit(2); }
 
@@ -39,7 +40,7 @@ const body = {
     defaultLanguage: "vi",
     defaultAudioLanguage: "vi",
   },
-  status: { privacyStatus: RIENG_TU ? "private" : "public", selfDeclaredMadeForKids: false, embeddable: true },
+  status: { privacyStatus: RIENG_TU ? "private" : AN ? "unlisted" : "public", selfDeclaredMadeForKids: false, embeddable: true },
 };
 const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
   method: "POST",
