@@ -38,7 +38,7 @@ async function facebook() {
     method: "POST", headers: { Authorization: `OAuth ${tok}`, offset: "0", file_size: String(size) }, body: bytes,
   });
   if (THU) return { id: s.video_id, ghiChu: "đã tải video lên, chưa đăng (chế độ thử)" };
-  await api(`${G}/${page}/video_reels`, { method: "POST", body: form({ upload_phase: "finish", video_id: s.video_id, video_state: "PUBLISHED", description: moTa, access_token: tok }) });
+  await api(`${G}/${page}/video_reels`, { method: "POST", body: form({ upload_phase: "finish", video_id: s.video_id, video_state: "PUBLISHED", description: coLink(moTa, "fb"), access_token: tok }) });
   // Chờ Facebook xử lý xong để biết chắc đã lên.
   for (let i = 0; i < 40; i++) {
     const st = await api(`${G}/${s.video_id}?fields=status,permalink_url&access_token=${tok}`);
@@ -72,6 +72,12 @@ async function instagram() {
 }
 
 // ---------- Threads: video kèm chữ (tối đa 500 ký tự) ----------
+// Link bấm được về web kèm mã nguồn (utm_source) để trang thống kê biết khách đến từ kênh nào.
+// Instagram không cho bấm link trong mô tả nên giữ nguyên chữ linhco.vn.
+function coLink(s, ma) {
+  const url = `https://linhco.vn/?utm_source=${ma}`;
+  return /tại linhco\.vn/.test(s) ? s.replace(/tại linhco\.vn/, `tại ${url}`) : `${s}\n👉 ${url}`;
+}
 function chuThreads(s) {
   if (s.length <= 500) return s;
   const cat = s.slice(0, 497);
@@ -80,7 +86,7 @@ function chuThreads(s) {
 async function threads() {
   const tok = process.env.THREADS_TOKEN;
   const canhBao = undefined;
-  const c = await api(`${T}/me/threads`, { method: "POST", body: form({ media_type: "VIDEO", video_url: videoUrl, text: chuThreads(moTa), access_token: tok }) });
+  const c = await api(`${T}/me/threads`, { method: "POST", body: form({ media_type: "VIDEO", video_url: videoUrl, text: chuThreads(coLink(moTa, "threads")), access_token: tok }) });
   for (let i = 0; i < 40; i++) {
     const st = await api(`${T}/${c.id}?fields=status,error_message&access_token=${tok}`);
     if (st.status === "FINISHED") break;
@@ -101,10 +107,12 @@ async function youtube() {
   try { if (existsSync(meta)) m = JSON.parse(readFileSync(meta, "utf8")); } catch { m = {}; }
   if (!m.title) {
     const dong = moTa.split("\n")[0].replace(/#\S+/g, "").trim().slice(0, 80);
-    m = { title: `${dong} #shorts`, desc: `${moTa}\n\nlinhco.vn`, tags: "lịch âm, linhco.vn, ngày tốt, lịch vạn niên" };
-    meta = "yt-tam.json";
-    writeFileSync(meta, JSON.stringify(m));
+    m = { title: `${dong} #shorts`, desc: moTa, tags: "lịch âm, linhco.vn, ngày tốt, lịch vạn niên" };
   }
+  // Đầu mô tả YouTube luôn có link bấm được về web (YouTube chỉ hiện vài dòng đầu).
+  m.desc = `👉 https://linhco.vn/?utm_source=youtube\n\n${String(m.desc || "").replace(/https?:\/\/linhco\.vn\/\?utm_source=youtube\s*/g, "")}`;
+  meta = "yt-tam.json";
+  writeFileSync(meta, JSON.stringify(m));
   if (THU) return { ghiChu: "bỏ qua ở chế độ thử (YouTube không có bước tạo bài chờ)" };
   const out = execFileSync("node", [new URL("./dang_youtube.mjs", import.meta.url).pathname, video, meta], { encoding: "utf8", env: process.env, stdio: ["ignore", "pipe", "pipe"] }).trim().split("\n").pop();
   const r = JSON.parse(out);
