@@ -7,7 +7,7 @@
 import { pathToFileURL } from "node:url";
 
 export const DANH_SACH = { ngay: "Lịch Âm Hàng Ngày", le: "Các ngày Lễ", "chu-de": "Văn Hóa & Tâm Linh" };
-const chuan = (s) => String(s).normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim();
+const chuan = (s) => String(s).normalize("NFC").toLowerCase().replace(/\s+/g, " ").trim().replace(/\.+$/, ""); // tên trên kênh có thể có dấu chấm cuối
 
 // Nhận loại theo mẫu tiêu đề trong marketing/tiktok/script.py (hàm youtube). Không chắc thì trả null, không đoán.
 export function loaiTheoTieuDe(tieuDe) {
