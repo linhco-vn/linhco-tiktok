@@ -2,9 +2,11 @@
 // Dùng: node tools/dang_bai.mjs <video.mp4> <mo-ta.txt> <video_url_cong_khai> [--thu]
 //   --thu: làm mọi bước (tải video lên, tạo bài chờ) trừ bước đăng công khai, để kiểm tra.
 // Biến môi trường: FB_PAGE_TOKEN, FB_PAGE_ID, IG_TOKEN, THREADS_TOKEN (thiếu kênh nào thì bỏ qua kênh đó),
-//   KENH (vd "fb,ig,th" — chỉ đăng các kênh này), DA_DANG (các kênh đã đăng trước đó, bỏ qua để không đăng trùng).
+//   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (YouTube),
+//   KENH (vd "fb,ig,th,yt" — chỉ đăng các kênh này), DA_DANG (các kênh đã đăng trước đó, bỏ qua để không đăng trùng).
 // In ra một dòng JSON kết quả mỗi kênh; thoát mã 1 nếu có kênh lỗi.
-import { readFileSync, statSync, appendFileSync } from "node:fs";
+import { readFileSync, statSync, appendFileSync, existsSync, writeFileSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const [video, moTaFile, videoUrl] = process.argv.slice(2);
 const THU = process.argv.includes("--thu");
@@ -14,7 +16,7 @@ const T = "https://graph.threads.net/v1.0";
 const moTa = readFileSync(moTaFile, "utf8").trim();
 const bytes = readFileSync(video);
 const size = statSync(video).size;
-const kenh = (process.env.KENH || "fb,ig,th").split(",");
+const kenh = (process.env.KENH || "fb,ig,th,yt").split(",");
 const daDang = (process.env.DA_DANG || "").split(",").filter(Boolean);
 const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -92,10 +94,28 @@ async function threads() {
   return { id: p.id, link: m.permalink, canhBao };
 }
 
+// ---------- YouTube: gọi tools/dang_youtube.mjs (tiêu đề/mô tả/thẻ từ <video>-yt.json; thiếu thì tự dựng từ mô tả) ----------
+async function youtube() {
+  let meta = video.replace(/\.mp4$/, "-yt.json");
+  let m = {};
+  try { if (existsSync(meta)) m = JSON.parse(readFileSync(meta, "utf8")); } catch { m = {}; }
+  if (!m.title) {
+    const dong = moTa.split("\n")[0].replace(/#\S+/g, "").trim().slice(0, 80);
+    m = { title: `${dong} #shorts`, desc: `${moTa}\n\nlinhco.vn`, tags: "lịch âm, linhco.vn, ngày tốt, lịch vạn niên" };
+    meta = "yt-tam.json";
+    writeFileSync(meta, JSON.stringify(m));
+  }
+  if (THU) return { ghiChu: "bỏ qua ở chế độ thử (YouTube không có bước tạo bài chờ)" };
+  const out = execFileSync("node", [new URL("./dang_youtube.mjs", import.meta.url).pathname, video, meta], { encoding: "utf8", env: process.env, stdio: ["ignore", "pipe", "pipe"] }).trim().split("\n").pop();
+  const r = JSON.parse(out);
+  return { id: r.id, link: r.link };
+}
+
 const KENH = [
   { ma: "fb", ten: "Facebook", can: ["FB_PAGE_TOKEN", "FB_PAGE_ID"], chay: facebook },
   { ma: "ig", ten: "Instagram", can: ["IG_TOKEN", "FB_PAGE_ID"], chay: instagram },
   { ma: "th", ten: "Threads", can: ["THREADS_TOKEN"], chay: threads },
+  { ma: "yt", ten: "YouTube", can: ["YT_CLIENT_ID", "YT_CLIENT_SECRET", "YT_REFRESH_TOKEN"], chay: youtube },
 ];
 let loi = 0;
 const kq = [];

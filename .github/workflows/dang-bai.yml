@@ -1,4 +1,4 @@
-name: Tự đăng video Linh Cơ (Facebook, Instagram, Threads)
+name: Tự đăng video Linh Cơ (Facebook, Instagram, Threads, YouTube)
 # 5:00 sáng (giờ VN) đăng video lịch của ngày hôm đó; 7:00 sáng đăng video lễ nếu ngày đó có.
 # Video lấy từ GitHub Release "dang-YYYY-MM-DD" do tiktok.yml lưu sau khi dựng (ngay.mp4/le.mp4 kèm mô tả).
 # Lịch GitHub có hôm trễ tới 2–3 tiếng, nên hẹn sớm khoảng 3 tiếng rồi chờ đúng giờ mới đăng (repo công khai, chờ không tốn phí).
@@ -19,9 +19,9 @@ on:
         description: "Ngày (YYYY-MM-DD), bỏ trống = hôm nay giờ VN. Không cần với video chủ đề"
         required: false
       kenh:
-        description: "Kênh đăng: fb,ig,th"
+        description: "Kênh đăng: fb,ig,th,yt"
         required: false
-        default: "fb,ig,th"
+        default: "fb,ig,th,yt"
       thu:
         description: "Chạy thử: tải video lên, không đăng công khai"
         type: boolean
@@ -76,6 +76,7 @@ jobs:
           fi
           mkdir -p dang
           gh release download "$tag" -p "$ten.mp4" -p "$ten.txt" -D dang --clobber
+          grep -qx "$ten-yt.json" assets.txt && gh release download "$tag" -p "$ten-yt.json" -D dang --clobber || true
           da=""
           if grep -qx "xong-$ten.txt" assets.txt; then gh release download "$tag" -p "xong-$ten.txt" -D dang --clobber; da=$(cat "dang/xong-$ten.txt"); fi
           url=$(gh api "repos/${{ github.repository }}/releases/tags/$tag" -q ".assets[] | select(.name==\"$ten.mp4\") | .browser_download_url")
@@ -89,7 +90,10 @@ jobs:
           FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
           IG_TOKEN: ${{ secrets.IG_TOKEN }}
           THREADS_TOKEN: ${{ secrets.THREADS_TOKEN }}
-          KENH: ${{ inputs.kenh || 'fb,ig,th' }}
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          KENH: ${{ inputs.kenh || 'fb,ig,th,yt' }}
           DA_DANG: ${{ steps.chon.outputs.da }}
           TEN: ${{ steps.chon.outputs.ten }}
           URL: ${{ steps.chon.outputs.url }}
@@ -136,7 +140,7 @@ jobs:
           m = EmailMessage()
           m["Subject"] = f"[LỖI ĐĂNG BÀI] Linh Cơ – {ten} {os.environ.get('NGAY', '')}"
           m["From"] = os.environ["GMAIL_USER"]; m["To"] = os.environ.get("MAIL_TO") or os.environ["GMAIL_USER"]
-          m.set_content("Tự đăng Facebook / Instagram / Threads có kênh bị lỗi:\n\n" + "\n".join(dong) + f"\n\nNhật ký: {os.environ['RUN_URL']}\nKênh lỗi có thể đăng lại: GitHub → Actions → Tự đăng video Linh Cơ → Run workflow (kênh đã đăng sẽ tự bỏ qua).")
+          m.set_content("Tự đăng Facebook / Instagram / Threads / YouTube có kênh bị lỗi:\n\n" + "\n".join(dong) + f"\n\nNhật ký: {os.environ['RUN_URL']}\nKênh lỗi có thể đăng lại: GitHub → Actions → Tự đăng video Linh Cơ → Run workflow (kênh đã đăng sẽ tự bỏ qua).")
           with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
               s.login(os.environ["GMAIL_USER"], os.environ["GMAIL_APP_PASSWORD"].replace(" ", "")); s.send_message(m)
           PY
