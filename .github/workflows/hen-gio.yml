@@ -3,18 +3,18 @@ name: Hẹn giờ đăng YouTube, Facebook
 # Hai nền tảng tự đăng đúng giờ, không phụ thuộc lịch hẹn của GitHub (hay trễ vài tiếng).
 # Instagram, Threads không cho hẹn giờ qua API: vẫn do dang-bai.yml đăng đúng giờ.
 # Kênh đã hẹn ghi vào xong-<ten>.txt (dang-bai.yml bỏ qua), mã bài ghi vào hen-<ten>.json.
-# YouTube giới hạn khoảng 6 lượt tải lên mỗi ngày, nên mỗi lần chạy tải tối đa "toi_da" video.
+# Hết hạn mức YouTube thì kênh YouTube báo lỗi; lượt chạy sau (hoặc dang-bai.yml đúng giờ) làm tiếp.
 on:
   schedule:
     - cron: "40 9 * * *"    # 16:40 VN
   workflow_dispatch:
     inputs:
       so_ngay:
-        description: "Hẹn trước bao nhiêu ngày (tối đa 14)"
-        default: "7"
+        description: "Hẹn trước bao nhiêu ngày (tối đa 20)"
+        default: "15"
       toi_da:
         description: "Tải lên YouTube tối đa bao nhiêu video lần này"
-        default: "4"
+        default: "30"
 
 permissions:
   contents: write
@@ -34,8 +34,8 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-      SO_NGAY: ${{ inputs.so_ngay || '7' }}
-      TOI_DA: ${{ inputs.toi_da || '4' }}
+      SO_NGAY: ${{ inputs.so_ngay || '15' }}
+      TOI_DA: ${{ inputs.toi_da || '30' }}
       REPO: ${{ github.repository }}
     steps:
       - uses: actions/checkout@v4
@@ -45,7 +45,7 @@ jobs:
 
       - name: Hẹn giờ các video sắp tới
         run: |
-          [[ "$SO_NGAY" =~ ^[0-9]{1,2}$ && "$SO_NGAY" -le 14 && "$TOI_DA" =~ ^[0-9]$ ]] || { echo "::error::Số không hợp lệ"; exit 1; }
+          [[ "$SO_NGAY" =~ ^[0-9]{1,2}$ && "$SO_NGAY" -le 20 && "$TOI_DA" =~ ^[0-9]{1,2}$ ]] || { echo "::error::Số không hợp lệ"; exit 1; }
           da_tai=0; loi=0
           : > ket-qua.txt
           for i in $(seq 0 "$SO_NGAY"); do
@@ -54,6 +54,18 @@ jobs:
             gh release view "$tag" --json assets -q '.assets[].name' > assets.txt 2>/dev/null || continue
             for ten in ngay le; do
               grep -qx "$ten.mp4" assets.txt || continue
+              # Video YouTube đã hẹn mà chưa vào được danh sách phát (vd lỗi hạn mức lúc tải): xếp lại.
+              if grep -qx "hen-$ten.json" assets.txt; then
+                gh release download "$tag" -p "hen-$ten.json" -O "hen-$ten.json" --clobber
+                doi=0
+                for id in $(node -e 'for(const r of JSON.parse(require("fs").readFileSync(process.argv[1],"utf8")))if(r.kenh==="yt"&&r.ds!==true)console.log(r.id)' "hen-$ten.json"); do
+                  if r=$(node tools/xep_danh_sach.mjs "$ten" "$id" 2>&1); then
+                    echo "Xếp lại $id: $r"; doi=1
+                    node -e 'const fs=require("fs"),p=process.argv[1],h=JSON.parse(fs.readFileSync(p,"utf8"));for(const r of h)if(r.id===process.argv[2])r.ds=true;fs.writeFileSync(p,JSON.stringify(h,null,1))' "hen-$ten.json" "$id"
+                  else echo "Chưa xếp lại được $id: $r"; fi
+                done
+                if [ "$doi" = 1 ]; then gh release upload "$tag" "hen-$ten.json" --clobber; fi
+              fi
               [ "$ten" = le ] && gio=07:00 || gio=05:00
               hen="${ngay}T${gio}:00+07:00"
               con=$(( $(date -d "$ngay $gio +0700" +%s) - $(date +%s) ))
@@ -79,7 +91,7 @@ jobs:
                 # Mã bài đã hẹn (để kiểm tra, hoặc xóa khi cần dựng lại video)
                 echo "[]" > cu.json
                 if grep -qx "hen-$ten.json" assets.txt; then gh release download "$tag" -p "hen-$ten.json" -O cu.json --clobber || echo "[]" > cu.json; fi
-                node -e 'const fs=require("fs");const cu=JSON.parse(fs.readFileSync("cu.json","utf8"));const moi=fs.readFileSync("kq.txt","utf8").split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch{return null}}).filter(r=>r&&r.ok&&r.id);fs.writeFileSync(process.argv[1],JSON.stringify([...cu,...moi.map(r=>({kenh:r.kenh,id:r.id,hen:r.hen}))],null,1))' "hen-$ten.json"
+                node -e 'const fs=require("fs");const cu=JSON.parse(fs.readFileSync("cu.json","utf8"));const moi=fs.readFileSync("kq.txt","utf8").split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch{return null}}).filter(r=>r&&r.ok&&r.id);fs.writeFileSync(process.argv[1],JSON.stringify([...cu,...moi.map(r=>({kenh:r.kenh,id:r.id,hen:r.hen,...(r.kenh==="yt"?{ds:!!r.danhSach}:{})}))],null,1))' "hen-$ten.json"
                 gh release upload "$tag" "xong-$ten.txt" "hen-$ten.json" --clobber
               fi
             done
