@@ -1,0 +1,116 @@
+name: Hẹn giờ đăng YouTube, Facebook
+# Tải trước video các ngày tới lên YouTube và Facebook, hẹn đúng giờ (video ngày 05:00, video lễ 07:00 giờ VN).
+# Hai nền tảng tự đăng đúng giờ, không phụ thuộc lịch hẹn của GitHub (hay trễ vài tiếng).
+# Instagram, Threads không cho hẹn giờ qua API: vẫn do dang-bai.yml đăng đúng giờ.
+# Kênh đã hẹn ghi vào xong-<ten>.txt (dang-bai.yml bỏ qua), mã bài ghi vào hen-<ten>.json.
+# YouTube giới hạn khoảng 6 lượt tải lên mỗi ngày, nên mỗi lần chạy tải tối đa "toi_da" video.
+on:
+  schedule:
+    - cron: "40 9 * * *"    # 16:40 VN
+  workflow_dispatch:
+    inputs:
+      so_ngay:
+        description: "Hẹn trước bao nhiêu ngày (tối đa 14)"
+        default: "7"
+      toi_da:
+        description: "Tải lên YouTube tối đa bao nhiêu video lần này"
+        default: "4"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dang-bai   # cùng nhóm với dang-bai.yml: không chạy cùng lúc, không đăng trùng
+  cancel-in-progress: false
+
+jobs:
+  hen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      SO_NGAY: ${{ inputs.so_ngay || '7' }}
+      TOI_DA: ${{ inputs.toi_da || '4' }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Hẹn giờ các video sắp tới
+        run: |
+          [[ "$SO_NGAY" =~ ^[0-9]{1,2}$ && "$SO_NGAY" -le 14 && "$TOI_DA" =~ ^[0-9]$ ]] || { echo "::error::Số không hợp lệ"; exit 1; }
+          da_tai=0; loi=0
+          : > ket-qua.txt
+          for i in $(seq 0 "$SO_NGAY"); do
+            ngay=$(TZ=Asia/Ho_Chi_Minh date -d "+$i day" +%Y-%m-%d)
+            tag="dang-$ngay"
+            gh release view "$tag" --json assets -q '.assets[].name' > assets.txt 2>/dev/null || continue
+            for ten in ngay le; do
+              grep -qx "$ten.mp4" assets.txt || continue
+              [ "$ten" = le ] && gio=07:00 || gio=05:00
+              hen="${ngay}T${gio}:00+07:00"
+              con=$(( $(date -d "$ngay $gio +0700" +%s) - $(date +%s) ))
+              [ "$con" -gt 3600 ] || continue   # sát giờ quá thì để dang-bai.yml đăng
+              da=""
+              if grep -qx "xong-$ten.txt" assets.txt; then da=$(gh release download "$tag" -p "xong-$ten.txt" -O - 2>/dev/null || true); fi
+              can=$(for k in yt fb; do echo ",$da," | grep -q ",$k," || echo $k; done | paste -sd, -)
+              [ -n "$can" ] || continue
+              if [[ ",$can," == *",yt,"* ]] && [ "$da_tai" -ge "$TOI_DA" ]; then echo "Đủ $TOI_DA video YouTube lần này, để $tag/$ten lần sau"; continue; fi
+              rm -rf dang && mkdir dang
+              gh release download "$tag" -p "$ten.mp4" -p "$ten.txt" -D dang
+              if grep -qx "$ten-yt.json" assets.txt; then gh release download "$tag" -p "$ten-yt.json" -D dang; fi
+              url=$(gh api "repos/$REPO/releases/tags/$tag" -q ".assets[] | select(.name==\"$ten.mp4\") | .browser_download_url")
+              echo "== $tag/$ten: hẹn $can lúc $hen"
+              out=$(mktemp)
+              KENH="$can" DA_DANG="$da" HEN_GIO="$hen" GITHUB_OUTPUT="$out" node tools/dang_bai.mjs "dang/$ten.mp4" "dang/$ten.txt" "$url" > kq.txt || loi=1
+              cat kq.txt
+              sed "s/^/$ngay $ten /" kq.txt >> ket-qua.txt
+              xong=$(sed -n 's/^xong=//p' "$out")
+              if [[ ",$xong," == *",yt,"* ]]; then da_tai=$((da_tai + 1)); fi
+              if [ -n "$xong" ]; then
+                echo "$da,$xong" | tr ',' '\n' | grep . | sort -u | paste -sd, > "xong-$ten.txt"
+                # Mã bài đã hẹn (để kiểm tra, hoặc xóa khi cần dựng lại video)
+                echo "[]" > cu.json
+                if grep -qx "hen-$ten.json" assets.txt; then gh release download "$tag" -p "hen-$ten.json" -O cu.json --clobber || echo "[]" > cu.json; fi
+                node -e 'const fs=require("fs");const cu=JSON.parse(fs.readFileSync("cu.json","utf8"));const moi=fs.readFileSync("kq.txt","utf8").split("\n").filter(Boolean).map(l=>{try{return JSON.parse(l)}catch{return null}}).filter(r=>r&&r.ok&&r.id);fs.writeFileSync(process.argv[1],JSON.stringify([...cu,...moi.map(r=>({kenh:r.kenh,id:r.id,hen:r.hen}))],null,1))' "hen-$ten.json"
+                gh release upload "$tag" "xong-$ten.txt" "hen-$ten.json" --clobber
+              fi
+            done
+          done
+          echo "Đã tải lên YouTube $da_tai video"
+          exit $loi
+
+      - name: Báo lỗi qua Gmail
+        if: failure()
+        env:
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          [ -n "$GMAIL_USER" ] || exit 0
+          python3 - <<'PY'
+          import json, os, smtplib
+          from email.message import EmailMessage
+          dong = []
+          if os.path.exists("ket-qua.txt"):
+              for l in open("ket-qua.txt", encoding="utf-8"):
+                  p = l.split(" ", 2)
+                  if len(p) < 3: continue
+                  try: r = json.loads(p[2])
+                  except ValueError: continue
+                  if not r.get("ok"): dong.append(f"- {p[0]} {p[1]} {r['ten']}: LỖI – {r.get('loi') or r.get('ghiChu') or ''}")
+          m = EmailMessage()
+          m["Subject"] = "[LỖI HẸN GIỜ] Linh Cơ – YouTube, Facebook"
+          m["From"] = os.environ["GMAIL_USER"]; m["To"] = os.environ.get("MAIL_TO") or os.environ["GMAIL_USER"]
+          m.set_content("Hẹn giờ đăng trước bị lỗi (kênh lỗi sẽ được dang-bai.yml đăng đúng giờ như cũ):\n\n" + ("\n".join(dong) or "- Xem nhật ký") + f"\n\nNhật ký: {os.environ['RUN_URL']}")
+          with smtplib.SMTP_SSL("smtp.gmail.com", 465) as s:
+              s.login(os.environ["GMAIL_USER"], os.environ["GMAIL_APP_PASSWORD"].replace(" ", "")); s.send_message(m)
+          PY

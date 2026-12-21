@@ -3,7 +3,9 @@
 //   --thu: làm mọi bước (tải video lên, tạo bài chờ) trừ bước đăng công khai, để kiểm tra.
 // Biến môi trường: FB_PAGE_TOKEN, FB_PAGE_ID, IG_TOKEN, THREADS_TOKEN (thiếu kênh nào thì bỏ qua kênh đó),
 //   YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN (YouTube),
-//   KENH (vd "fb,ig,th,yt" — chỉ đăng các kênh này), DA_DANG (các kênh đã đăng trước đó, bỏ qua để không đăng trùng).
+//   KENH (vd "fb,ig,th,yt" — chỉ đăng các kênh này), DA_DANG (các kênh đã đăng trước đó, bỏ qua để không đăng trùng),
+//   HEN_GIO (giờ đăng ISO 8601, vd 2026-12-24T05:00:00+07:00): tải lên trước, Facebook và YouTube tự đăng đúng giờ.
+//     Instagram và Threads không cho hẹn giờ qua API nên luôn bị bỏ qua khi có HEN_GIO.
 // In ra một dòng JSON kết quả mỗi kênh; thoát mã 1 nếu có kênh lỗi.
 import { readFileSync, statSync, appendFileSync, existsSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -19,6 +21,9 @@ const bytes = readFileSync(video);
 const size = statSync(video).size;
 const kenh = (process.env.KENH || "fb,ig,th,yt").split(",");
 const daDang = (process.env.DA_DANG || "").split(",").filter(Boolean);
+const HEN = process.env.HEN_GIO || "";
+const henS = HEN ? Math.floor(Date.parse(HEN) / 1000) : 0;
+if (HEN && !(henS > Date.now() / 1000 + 900)) { console.error("HEN_GIO phải là giờ ISO 8601 sau ít nhất 15 phút"); process.exit(2); }
 const ngu = (ms) => new Promise((r) => setTimeout(r, ms));
 
 async function api(url, opt = {}) {
@@ -39,6 +44,12 @@ async function facebook() {
     method: "POST", headers: { Authorization: `OAuth ${tok}`, offset: "0", file_size: String(size) }, body: bytes,
   });
   if (THU) return { id: s.video_id, ghiChu: "đã tải video lên, chưa đăng (chế độ thử)" };
+  if (HEN) {
+    await api(`${G}/${page}/video_reels`, { method: "POST", body: form({ upload_phase: "finish", video_id: s.video_id, video_state: "SCHEDULED", scheduled_publish_time: String(henS), description: coLink(moTa, "fb"), access_token: tok }) });
+    const st = await api(`${G}/${s.video_id}?fields=status&access_token=${tok}`).catch(() => ({}));
+    if (st.status?.video_status === "error" || st.status?.processing_phase?.status === "error") throw new Error("Facebook báo lỗi xử lý video");
+    return { id: s.video_id, hen: HEN };
+  }
   await api(`${G}/${page}/video_reels`, { method: "POST", body: form({ upload_phase: "finish", video_id: s.video_id, video_state: "PUBLISHED", description: coLink(moTa, "fb"), access_token: tok }) });
   // Chờ Facebook xử lý xong để biết chắc đã lên.
   for (let i = 0; i < 40; i++) {
@@ -115,15 +126,17 @@ async function youtube() {
   meta = "yt-tam.json";
   writeFileSync(meta, JSON.stringify(m));
   if (THU) return { ghiChu: "bỏ qua ở chế độ thử (YouTube không có bước tạo bài chờ)" };
-  const out = execFileSync("node", [new URL("./dang_youtube.mjs", import.meta.url).pathname, video, meta], { encoding: "utf8", env: process.env, stdio: ["ignore", "pipe", "pipe"] }).trim().split("\n").pop();
+  const out = execFileSync("node", [new URL("./dang_youtube.mjs", import.meta.url).pathname, video, meta, ...(HEN ? [`--publish-at=${HEN}`] : [])], { encoding: "utf8", env: process.env, stdio: ["ignore", "pipe", "pipe"] }).trim().split("\n").pop();
   const r = JSON.parse(out);
+  // Hẹn giờ: đối chiếu ngay trạng thái YouTube ghi nhận (riêng tư + đúng giờ). Lệch thì cảnh báo, không đăng lại (video đã tải).
+  const lech = HEN && (r.privacy !== "private" || Date.parse(r.publishAt) !== Date.parse(HEN)) ? `YouTube ghi nhận ${r.privacy}, giờ ${r.publishAt || "không có"}: cần sửa tay` : undefined;
   // Xếp vào danh sách phát. Lỗi ở bước này chỉ cảnh báo: video đã đăng rồi, báo lỗi sẽ làm lần chạy sau đăng trùng.
   let danhSach, canhBao;
   try {
     const ten = basename(video, ".mp4");
     danhSach = execFileSync("node", [new URL("./xep_danh_sach.mjs", import.meta.url).pathname, ["ngay", "le"].includes(ten) ? ten : "chu-de", r.id], { encoding: "utf8", env: process.env, stdio: ["ignore", "pipe", "pipe"], timeout: 60000 }).trim();
   } catch (e) { canhBao = `chưa xếp được vào danh sách phát: ${String(e.stderr || e.message).trim().slice(0, 300)}`; }
-  return { id: r.id, link: r.link, danhSach, canhBao };
+  return { id: r.id, link: r.link, danhSach, canhBao: [lech, canhBao].filter(Boolean).join("; ") || undefined, ...(HEN ? { hen: r.publishAt || HEN } : {}) };
 }
 
 const KENH = [
@@ -136,7 +149,7 @@ let loi = 0;
 const kq = [];
 // Ba kênh chạy song song cho nhanh.
 await Promise.all(KENH.map(async (k) => {
-  if (!kenh.includes(k.ma)) return;
+  if (!kenh.includes(k.ma) || (HEN && !["fb", "yt"].includes(k.ma))) return;
   if (daDang.includes(k.ma)) { kq.push({ kenh: k.ma, ten: k.ten, ok: true, ghiChu: "đã đăng từ trước, bỏ qua" }); return; }
   const thieu = k.can.filter((x) => !process.env[x]);
   if (thieu.length) { kq.push({ kenh: k.ma, ten: k.ten, ok: false, boQua: true, ghiChu: `chưa có ${thieu.join(", ")}` }); return; }

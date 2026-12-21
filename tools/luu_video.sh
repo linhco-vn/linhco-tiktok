@@ -21,6 +21,9 @@ for f in "$dir"/linhco-*.mp4; do
     gh release create "$tag" --title "$tieu" --notes "Video Linh Cơ để tự đăng Facebook, Instagram, Threads. Tự xóa sau khoảng 2 tuần." --prerelease --latest=false >/dev/null
   fi
   python3 -c 'import json,sys; json.dump(json.load(open(sys.argv[1], encoding="utf-8")).get("youtube") or {}, open(sys.argv[2], "w", encoding="utf-8"), ensure_ascii=False)' "$dir/script.json" "$tmp/$ten-yt.json"
+  if gh release view "$tag" --json assets -q '.assets[].name' | grep -qx "hen-$ten.json"; then
+    echo "::warning::$tag/$ten đã hẹn giờ trên YouTube, Facebook bằng video cũ. Muốn thay: xóa bài hẹn giờ cũ, xóa hen-$ten.json và bỏ yt,fb khỏi xong-$ten.txt."
+  fi
   gh release upload "$tag" "$tmp/$ten.mp4" "$tmp/$ten.txt" "$tmp/$ten-yt.json" --clobber
   echo "Đã lưu $ten.mp4 vào $tag"
 done

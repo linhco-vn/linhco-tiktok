@@ -5,6 +5,7 @@
 //   node tools/dang_youtube.mjs <video.mp4> <youtube.json> [--private]
 //   youtube.json = {"title": "...", "desc": "...", "tags": "a, b, c"}  (written by the video build, script.json → "youtube")
 //   --private: upload as private.  --unlisted: upload as unlisted (only people with the link can watch).
+//   --publish-at=<ISO 8601>: upload as private and let YouTube publish it at that time (scheduled, like YouTube Studio).
 // Environment / Biến môi trường (GitHub Secrets): YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN
 //   = OAuth client of Google Cloud project "Linhco Poster" and the refresh token of Linh Co's own channel.
 //
@@ -15,6 +16,9 @@ import { readFileSync, statSync } from "node:fs";
 const [video, metaFile] = process.argv.slice(2);
 const RIENG_TU = process.argv.includes("--private");
 const AN = process.argv.includes("--unlisted"); // không công khai: ai có link mới xem được
+// Hẹn giờ: tải lên ở chế độ riêng tư, YouTube tự chuyển sang công khai đúng giờ (như "Lên lịch" trong YouTube Studio).
+const HEN = process.argv.find((a) => a.startsWith("--publish-at="))?.slice(13);
+if (HEN && !(Date.parse(HEN) > Date.now())) { console.error("--publish-at must be a future ISO 8601 time"); process.exit(2); }
 if (!video || !metaFile) { console.error("Usage: node tools/dang_youtube.mjs <video.mp4> <youtube.json> [--private|--unlisted]"); process.exit(2); }
 const { YT_CLIENT_ID, YT_CLIENT_SECRET, YT_REFRESH_TOKEN } = process.env;
 if (!YT_CLIENT_ID || !YT_CLIENT_SECRET || !YT_REFRESH_TOKEN) { console.error("Missing YT_CLIENT_ID / YT_CLIENT_SECRET / YT_REFRESH_TOKEN"); process.exit(2); }
@@ -40,7 +44,7 @@ const body = {
     defaultLanguage: "vi",
     defaultAudioLanguage: "vi",
   },
-  status: { privacyStatus: RIENG_TU ? "private" : AN ? "unlisted" : "public", selfDeclaredMadeForKids: false, embeddable: true, containsSyntheticMedia: true }, // video có ảnh và giọng đọc làm bằng AI → khai báo "nội dung tổng hợp",
+  status: { privacyStatus: RIENG_TU || HEN ? "private" : AN ? "unlisted" : "public", ...(HEN ? { publishAt: new Date(HEN).toISOString() } : {}), selfDeclaredMadeForKids: false, embeddable: true, containsSyntheticMedia: true }, // video có ảnh và giọng đọc làm bằng AI → khai báo "nội dung tổng hợp",
 };
 const init = await fetch("https://www.googleapis.com/upload/youtube/v3/videos?uploadType=resumable&part=snippet,status", {
   method: "POST",
@@ -54,4 +58,4 @@ if (!init.ok || !session) { console.error("Upload init failed:", init.status, aw
 const up = await fetch(session, { method: "PUT", headers: { ...auth, "Content-Type": "video/mp4", "Content-Length": String(size) }, body: readFileSync(video) });
 const res = await up.json().catch(() => ({}));
 if (!up.ok || !res.id) { console.error("Upload failed:", up.status, JSON.stringify(res).slice(0, 500)); process.exit(1); }
-console.log(JSON.stringify({ kenh: "yt", ten: "YouTube", ok: true, id: res.id, privacy: res.status?.privacyStatus, channel: res.snippet?.channelTitle, link: `https://youtube.com/shorts/${res.id}` }));
+console.log(JSON.stringify({ kenh: "yt", ten: "YouTube", ok: true, id: res.id, privacy: res.status?.privacyStatus, publishAt: res.status?.publishAt, channel: res.snippet?.channelTitle, link: `https://youtube.com/shorts/${res.id}` }));

@@ -3,12 +3,16 @@ name: Tự đăng video Linh Cơ (Facebook, Instagram, Threads, YouTube)
 # Video lấy từ GitHub Release "dang-YYYY-MM-DD" do tiktok.yml lưu sau khi dựng (ngay.mp4/le.mp4 kèm mô tả).
 # Lịch GitHub có hôm trễ tới 2–3 tiếng, nên hẹn sớm khoảng 3 tiếng rồi chờ đúng giờ mới đăng (repo công khai, chờ không tốn phí).
 # Đã đăng kênh nào thì ghi vào tệp xong-ngay.txt / xong-le.txt của Release, chạy lại không đăng trùng.
-run-name: Đăng ${{ inputs.loai || (github.event.schedule == '13 21 * * *' && 'video lễ' || 'video ngày') }} ${{ inputs.ngay }}${{ inputs.thu && ' (thử)' || '' }}
+run-name: Đăng ${{ inputs.loai || ((github.event.schedule == '13 21 * * *' || github.event.schedule == '13 20 * * *') && 'video lễ' || 'video ngày') }} ${{ inputs.ngay }}${{ inputs.thu && ' (thử)' || '' }}
 
 on:
   schedule:
-    - cron: "13 19 * * *"   # 02:13 VN → chờ tới 05:00 rồi đăng video ngày
-    - cron: "13 21 * * *"   # 04:13 VN → chờ tới 07:00 rồi đăng video lễ
+    # GitHub hay chạy lịch hẹn trễ vài tiếng, nên mỗi video có 2 lượt: lượt sớm chờ đúng giờ, lượt sau thay khi lượt sớm không chạy.
+    # Kênh đã đăng ghi trong xong-*.txt nên lượt sau tự bỏ qua, không đăng trùng. YouTube, Facebook thường đã hẹn giờ sẵn (hen-gio.yml).
+    - cron: "13 18 * * *"   # 01:13 VN → chờ tới 05:00 rồi đăng video ngày
+    - cron: "13 19 * * *"   # 02:13 VN → như trên, dự phòng
+    - cron: "13 20 * * *"   # 03:13 VN → chờ tới 07:00 rồi đăng video lễ
+    - cron: "13 21 * * *"   # 04:13 VN → như trên, dự phòng
   workflow_dispatch:
     inputs:
       loai:
@@ -54,7 +58,7 @@ jobs:
           IN_NGAY: ${{ inputs.ngay }}
         run: |
           if [ -n "$SCHED" ]; then
-            if [ "$SCHED" = "13 21 * * *" ]; then loai=le; gio=07:00; else loai=ngay; gio=05:00; fi
+            case "$SCHED" in "13 20 * * *"|"13 21 * * *") loai=le; gio=07:00 ;; *) loai=ngay; gio=05:00 ;; esac
             ngay=$(TZ=Asia/Ho_Chi_Minh date -d "+3 hours" +%Y-%m-%d)   # ngày VN tại giờ đăng
             dich=$(date -d "$ngay $gio +0700" +%s); con=$(( dich - $(date +%s) ))
             if [ "$con" -gt 0 ] && [ "$con" -lt 14400 ]; then echo "Chờ $con giây tới $gio giờ VN"; sleep "$con"; fi
