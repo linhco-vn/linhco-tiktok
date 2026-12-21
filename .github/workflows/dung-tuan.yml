@@ -1,0 +1,52 @@
+name: Dựng video tuần sau nữa (gửi Gmail)
+# Sáng thứ 7 dựng lần lượt 7 video lịch thứ 2 → chủ nhật của tuần sau nữa (trước khoảng 2 tuần),
+# để hen-gio.yml hẹn giờ YouTube, Facebook trước nửa tháng. Mỗi ngày gửi 1 thư như lượt dựng thường.
+# Tác vụ Claude sáng thứ 7 (dựng tuần sau) vẫn giữ làm dự phòng: ngày đã dựng thì nó tự bỏ qua.
+on:
+  schedule:
+    - cron: "0 0 * * 6"   # 7:00 VN thứ 7
+  workflow_dispatch:
+    inputs:
+      tu:
+        description: "Thứ 2 đầu tuần cần dựng (YYYY-MM-DD), bỏ trống = tuần sau nữa"
+        required: false
+permissions:
+  actions: write
+  contents: read
+concurrency:
+  group: dung-tuan
+jobs:
+  chay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ github.token }}
+      R: ${{ github.repository }}
+      TU: ${{ inputs.tu }}
+    steps:
+      - run: |
+          if [ -n "$TU" ]; then
+            [[ "$TU" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::Ngày không hợp lệ"; exit 1; }
+            mon="$TU"
+          else
+            mon=$(TZ=Asia/Ho_Chi_Minh date -d "next monday" +%Y-%m-%d); mon=$(date -d "$mon +7 days" +%Y-%m-%d)
+          fi
+          since=$(date -u -d "-20 days" +%Y-%m-%dT%H:%M:%SZ)
+          da=$(gh api "repos/$R/actions/workflows/tiktok.yml/runs?status=success&created=>=$since&per_page=100" -q '.workflow_runs[].display_title')
+          loi=0
+          for k in 0 1 2 3 4 5 6; do
+            d=$(date -d "$mon +$k days" +%Y-%m-%d)
+            if grep -qx "Video $d" <<< "$da"; then echo "$d: đã dựng trước, bỏ qua"; continue; fi
+            for lan in 1 2; do
+              truoc=$(gh api "repos/$R/actions/workflows/tiktok.yml/runs?per_page=1" -q '.workflow_runs[0].id')
+              gh api -X POST "repos/$R/actions/workflows/tiktok.yml/dispatches" -f ref=main -f "inputs[date]=$d"
+              id="$truoc"
+              for i in $(seq 1 30); do sleep 10; id=$(gh api "repos/$R/actions/workflows/tiktok.yml/runs?per_page=1" -q '.workflow_runs[0].id'); [ "$id" != "$truoc" ] && break; done
+              while [ "$(gh api "repos/$R/actions/runs/$id" -q .status)" != completed ]; do sleep 30; done
+              kq=$(gh api "repos/$R/actions/runs/$id" -q .conclusion)
+              echo "$d (lần $lan): $kq"
+              [ "$kq" = success ] && break
+            done
+            [ "$kq" = success ] || loi=1
+          done
+          exit $loi
