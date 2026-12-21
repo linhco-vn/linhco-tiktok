@@ -1,5 +1,5 @@
 name: Vẽ trước ảnh video lịch (Cloudflare)
-# Mỗi sáng vẽ sẵn ảnh còn thiếu cho 16 ngày tới, lưu vào marketing/tiktok/assets/days/<ngày>/ để rà soát trước khi dựng video.
+# Mỗi sáng vẽ sẵn ảnh còn thiếu cho 9 ngày tới, lưu vào marketing/tiktok/assets/days/<ngày>/ để rà soát trước khi dựng video.
 # Hạn mức Cloudflare tính theo ngày (làm mới 7:00 giờ VN) nên ảnh được vẽ rải mỗi ngày; sáng thứ 7 ảnh cả tuần sau đã có sẵn.
 # Linh Cơ có tài khoản Cloudflare riêng (Dạ Truyện dùng tài khoản khác), không giới hạn giờ.
 # Ảnh đã có (ChatGPT hoặc đã vẽ) giữ nguyên, chỉ vẽ ô còn thiếu. Video ngày lễ không vẽ (ảnh lễ do người dùng tự làm).
@@ -13,7 +13,7 @@ on:
   workflow_dispatch:
     inputs:
       tu: {description: "Từ ngày (YYYY-MM-DD), bỏ trống = ngày mai", required: false}
-      den: {description: "Đến ngày (YYYY-MM-DD), bỏ trống = 16 ngày tới", required: false}
+      den: {description: "Đến ngày (YYYY-MM-DD), bỏ trống = 9 ngày tới", required: false}
       lai: {description: "Vẽ lại ảnh của một ngày (YYYY-MM-DD) – dùng cùng ô số ảnh", required: false}
       so: {description: "Số ảnh cần vẽ lại, cách nhau dấu phẩy (vd 5,8,10)", required: false}
 permissions:

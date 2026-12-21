@@ -11,7 +11,7 @@ on:
     inputs:
       so_ngay:
         description: "Hẹn trước bao nhiêu ngày (tối đa 20)"
-        default: "15"
+        default: "8"
       toi_da:
         description: "Tải lên YouTube tối đa bao nhiêu video lần này"
         default: "30"
@@ -34,7 +34,7 @@ jobs:
       YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
-      SO_NGAY: ${{ inputs.so_ngay || '15' }}
+      SO_NGAY: ${{ inputs.so_ngay || '8' }}
       TOI_DA: ${{ inputs.toi_da || '30' }}
       REPO: ${{ github.repository }}
     steps:
