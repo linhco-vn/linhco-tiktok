@@ -6,8 +6,11 @@ on:
       mau: {description: "Mẫu: A,B,C,D,E,F,G,H", required: false, default: "A,B,C,D,E,F,G,H"}
       ban: {description: "Số bản mỗi mẫu", required: false, default: "2"}
       gui: {description: "Gửi Gmail", type: boolean, default: false}
+      tu_lan: {description: "Không vẽ: gửi lại ảnh của lượt chạy này (mã lượt chạy)", required: false, default: ""}
+      ghi_chu: {description: "Ghi chú thêm vào thư", required: false, default: ""}
 permissions:
   contents: read
+  actions: read
 concurrency:
   group: ve-anh
   cancel-in-progress: false
@@ -30,7 +33,16 @@ jobs:
           MAU: ${{ inputs.mau }}
           BAN: ${{ inputs.ban }}
           GUI: ${{ inputs.gui }}
+          TU_LAN: ${{ inputs.tu_lan }}
+          GHI_CHU: ${{ inputs.ghi_chu }}
+          GH_TOKEN: ${{ github.token }}
         run: |
+          if [ -n "$TU_LAN" ]; then
+            [[ "$TU_LAN" =~ ^[0-9]+$ ]] || { echo "Mã lượt chạy không hợp lệ"; exit 1; }
+            gh run download "$TU_LAN" -R "$GITHUB_REPOSITORY" -n meo-than-tai -D marketing/tiktok/out-meo
+            python marketing/tiktok/ve_meo.py --chi-gui
+            exit 0
+          fi
           [[ "$MAU" =~ ^[A-Z,]+$ && "$BAN" =~ ^[1-4]$ ]] || { echo "Tham số không hợp lệ"; exit 1; }
           args=(--mau "$MAU" --ban "$BAN"); [ "$GUI" = "true" ] && args+=(--gui)
           python marketing/tiktok/ve_meo.py "${args[@]}"

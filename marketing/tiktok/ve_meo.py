@@ -73,7 +73,8 @@ def gui(files, sheet):
     msg["To"] = os.environ.get("MAIL_TO") or user
     mo_ta = "\n".join(f"{k}: {v.split(',')[0]}" for k, v in MAU.items())
     msg.set_content("Các mẫu mèo thần tài vẽ thử cho video hướng dẫn tử vi. Ảnh tổng có đánh số (A1, A2, B1…); "
-                    "từng ảnh đính kèm bên dưới.\n\nKiểu vẽ:\n" + mo_ta +
+                    "từng ảnh đính kèm bên dưới.\n\n" + (os.environ.get("GHI_CHU", "") + "\n\n" if os.environ.get("GHI_CHU") else "") +
+                    "Kiểu vẽ:\n" + mo_ta +
                     "\n\nTrả lời số mẫu bạn thích (có thể chọn vài mẫu để vẽ thêm tư thế).")
     buf = io.BytesIO(); sheet.save(buf, "JPEG", quality=85)
     msg.add_attachment(buf.getvalue(), maintype="image", subtype="jpeg", filename="meo-than-tai-tong.jpg")
@@ -91,7 +92,14 @@ def main():
     ap.add_argument("--mau", default=",".join(MAU))
     ap.add_argument("--ban", type=int, default=2)
     ap.add_argument("--gui", action="store_true")
+    ap.add_argument("--chi-gui", action="store_true", help="không vẽ, gửi lại các ảnh đã có trong out-meo/")
     a = ap.parse_args()
+    if a.chi_gui:
+        files = sorted((os.path.basename(p)[4:-4], os.path.join(OUT, p)) for p in os.listdir(OUT) if p.startswith("meo-") and p.endswith(".png"))
+        if not files:
+            sys.exit("Không có ảnh trong out-meo/")
+        gui(files, Image.open(os.path.join(OUT, "tong.jpg")))
+        return
     os.makedirs(OUT, exist_ok=True)
     anh, files = [], []
     for ma in a.mau.split(","):
