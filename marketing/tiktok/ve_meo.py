@@ -43,7 +43,7 @@ MAU = {
 
 def ve(ma, so):
     prompt = f"{CHUNG}, {MAU[ma]}. {CAM}"
-    r = call(IMG, {"prompt": prompt[:2000], "steps": 8, "seed": 1000 + so * 37 + ord(ma)})
+    r = call(IMG, {"prompt": prompt[:2000], "steps": 8})  # mô hình không nhận seed; mỗi lần gọi ra một bản khác
     return Image.open(io.BytesIO(base64.b64decode(r["image"]))).convert("RGB")
 
 
