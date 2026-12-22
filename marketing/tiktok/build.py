@@ -103,15 +103,12 @@ def main():
         print(f"Đã nén còn {os.path.getsize(final) / 1e6:.1f} MB", file=sys.stderr)
 
     with open(os.path.join(OUT, "kich-ban.txt"), "w", encoding="utf-8") as f:
-        f.write((f"VIDEO CHỦ ĐỀ {topic}: {script['title']}" if topic else (f"VIDEO NGÀY LỄ {iso}: {script['title']}" if script["day"].get("le") else f"VIDEO LỊCH NGÀY {iso}")) + "\n\nLỜI ĐỌC:\n")
+        # Thư chỉ để đăng TikTok (YouTube, Facebook, Instagram, Threads đã tự đăng): mô tả TikTok lên đầu cho dễ chép.
+        f.write("========== MÔ TẢ TIKTOK (chép nguyên khối) ==========\n\n" + script["caption"] + "\n")
+        f.write("\nKhi đăng: bật nhãn \"Nội dung do AI tạo\" (giọng đọc do AI tạo).\n")
+        f.write("\n---\n" + (f"Video chủ đề {topic}: {script['title']}" if topic else (f"Video ngày lễ {iso}: {script['title']}" if script["day"].get("le") else f"Video lịch ngày {iso}")) + "\nLời đọc (để soát số liệu):\n")
         for ln in script["lines"]:
             f.write(f"- {ln['sub']}\n")
-        f.write("\n========== TIKTOK ==========\nMÔ TẢ:\n\n" + script["caption"] + "\n")
-        yt = script.get("youtube")
-        if yt:
-            f.write("\n========== YOUTUBE SHORTS ==========\n")
-            f.write("TIÊU ĐỀ:\n" + yt["title"] + "\n\nMÔ TẢ:\n" + yt["desc"] + "\n\nTHẺ (tags):\n" + yt["tags"] + "\n")
-        f.write("\nKhi đăng: bật nhãn \"Nội dung do AI tạo\" (giọng đọc do AI tạo).\n")
     print(final)
 
 
