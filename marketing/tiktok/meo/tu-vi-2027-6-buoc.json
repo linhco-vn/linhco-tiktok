@@ -1,0 +1,32 @@
+{
+ "id": "meo-tu-vi-2027-6-buoc",
+ "title": "Tự xem tử vi 2027 trong 6 bước",
+ "group": "Tử vi 2027",
+ "nguon": "Số liệu ví dụ tuổi 1990 lấy từ bộ tính linhco-core (tuViChart, năm xem 2027): nam Thổ Tú, nữ Vân Hán, hạn Ngũ Mộ, không Tam Tai, không Kim Lâu, phạm Hoang Ốc Ngũ Thọ Tử.",
+ "lines": [
+  {"pose": 3, "kind": "hook", "sub": "Năm 2027 bạn gặp sao gì, hạn gì? Mèo chỉ bạn tự xem trong 6 bước nhé!",
+   "card": {"big": "TỰ XEM TỬ VI 2027", "small": "chỉ với 6 bước đơn giản"}},
+  {"pose": 1, "sub": "Bước 1: lấy năm sinh âm lịch. Sinh tháng 1, tháng 2 dương lịch mà trước Tết thì lùi lại một năm.",
+   "card": {"step": 1, "title": "Năm sinh âm lịch", "rows": [{"t": "Sinh trước Tết: lùi 1 năm"}, {"t": "Ví dụ: sinh năm 1990"}]}},
+  {"pose": 5, "sub": "Bước 2: tìm con giáp và bản mệnh. Ví dụ sinh năm 1990 là tuổi Canh Ngọ, mệnh Lộ Bàng Thổ.",
+   "card": {"step": 2, "title": "Con giáp và bản mệnh", "rows": [{"t": "1990 → Canh Ngọ"}, {"t": "Mệnh Lộ Bàng Thổ"}]}},
+  {"pose": 2, "sub": "Bước 3: tính tuổi mụ. Lấy 2027 trừ năm sinh rồi cộng thêm 1. Người sinh năm 1990 năm nay 38 tuổi.",
+   "tts": "Bước ba: tính tuổi mụ. Lấy năm hai nghìn hai mươi bảy trừ năm sinh, rồi cộng thêm một. Người sinh năm một nghìn chín trăm chín mươi, năm nay ba mươi tám tuổi.",
+   "card": {"step": 3, "title": "Tuổi mụ năm 2027", "rows": [{"t": "2027 − năm sinh + 1"}, {"t": "2027 − 1990 + 1 = 38 tuổi"}]}},
+  {"pose": 4, "sub": "Bước 4: xem sao chiếu mệnh. Cùng 38 tuổi, nam gặp sao Thổ Tú, nữ gặp sao Vân Hán, đều ở mức trung bình.",
+   "card": {"step": 4, "title": "Sao chiếu mệnh", "rows": [{"t": "Nam: sao Thổ Tú"}, {"t": "Nữ: sao Vân Hán"}, {"t": "Cả hai: mức trung bình"}]}},
+  {"pose": 1, "sub": "Bước 5: xem hạn năm. Tuổi này gặp hạn Ngũ Mộ, dễ hao tốn tiền của, nên chi tiêu có kế hoạch.",
+   "card": {"step": 5, "title": "Hạn năm", "rows": [{"t": "Hạn Ngũ Mộ", "k": "b"}, {"t": "Chi tiêu có kế hoạch"}]}},
+  {"pose": 2, "sub": "Bước 6: xem Tam Tai, Kim Lâu, Hoang Ốc. Tuổi Canh Ngọ năm 2027 không phạm Tam Tai, không phạm Kim Lâu.",
+   "card": {"step": 6, "title": "Tam Tai · Kim Lâu · Hoang Ốc", "rows": [{"t": "Không phạm Tam Tai", "k": "g"}, {"t": "Không phạm Kim Lâu", "k": "g"}, {"t": "Phạm Hoang Ốc", "k": "b"}]}},
+  {"pose": 2, "sub": "Nhưng phạm Hoang Ốc, nên dân gian kiêng làm nhà trong năm này.",
+   "card": {"step": 6, "title": "Tam Tai · Kim Lâu · Hoang Ốc", "rows": [{"t": "Không phạm Tam Tai", "k": "g"}, {"t": "Không phạm Kim Lâu", "k": "g"}, {"t": "Phạm Hoang Ốc", "k": "b"}]}},
+  {"pose": 6, "kind": "cta", "sub": "Ngại tính thì vào linhco.vn, mục Tử vi 2027, nhập năm sinh là ra ngay. Theo dõi Mèo để xem thêm nhé!",   "card": {"big": "linhco.vn", "small": "Tử vi 2027 › nhập năm sinh"}}
+ ],
+ "caption": "Tự xem tử vi 2027 trong 6 bước: năm sinh âm lịch, con giáp, tuổi mụ, sao chiếu mệnh, hạn, Tam Tai – Kim Lâu – Hoang Ốc. Ví dụ tuổi Canh Ngọ 1990. Xem tuổi của bạn tại linhco.vn (miễn phí). Nội dung tham khảo theo quan niệm dân gian.\n#tuvi2027 #tuvi #saohan #linhco #meothantai",
+ "youtube": {
+  "title": "Tự xem tử vi 2027 trong 6 bước | Mèo Thần Tài chỉ cách #shorts",
+  "desc": "Mèo Thần Tài hướng dẫn tự xem tử vi năm 2027 (Đinh Mùi) trong 6 bước, ví dụ tuổi Canh Ngọ 1990.\nXem tuổi của bạn miễn phí: https://linhco.vn/tu-vi/2027/\nNội dung tham khảo theo quan niệm dân gian.",
+  "tags": "tử vi 2027, sao hạn 2027, tuổi Canh Ngọ, tam tai, kim lâu, hoang ốc, linh cơ"
+ }
+}
