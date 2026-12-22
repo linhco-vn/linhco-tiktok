@@ -3,7 +3,7 @@ name: Tự đăng video Linh Cơ (Facebook, Instagram, Threads, YouTube)
 # Video lấy từ GitHub Release "dang-YYYY-MM-DD" do tiktok.yml lưu sau khi dựng (ngay.mp4/le.mp4 kèm mô tả).
 # Lịch GitHub có hôm trễ tới 2–3 tiếng, nên hẹn sớm khoảng 3 tiếng rồi chờ đúng giờ mới đăng (repo công khai, chờ không tốn phí).
 # Đã đăng kênh nào thì ghi vào tệp xong-ngay.txt / xong-le.txt của Release, chạy lại không đăng trùng.
-run-name: Đăng ${{ inputs.loai || ((github.event.schedule == '13 21 * * *' || github.event.schedule == '13 20 * * *') && 'video lễ' || 'video ngày') }} ${{ inputs.ngay }}${{ inputs.thu && ' (thử)' || '' }}
+run-name: Đăng ${{ inputs.loai || ((github.event.schedule == '13 21 * * *' || github.event.schedule == '13 20 * * *') && 'video lễ' || (github.event.schedule == '13 2 * * *' || github.event.schedule == '13 3 * * *') && 'video tử vi' || 'video ngày') }} ${{ inputs.ngay }}${{ inputs.thu && ' (thử)' || '' }}
 
 on:
   schedule:
@@ -13,10 +13,12 @@ on:
     - cron: "13 19 * * *"   # 02:13 VN → như trên, dự phòng
     - cron: "13 20 * * *"   # 03:13 VN → chờ tới 07:00 rồi đăng video lễ
     - cron: "13 21 * * *"   # 04:13 VN → như trên, dự phòng
+    - cron: "13 2 * * *"    # 09:13 VN → chờ tới 12:00 rồi đăng video tử vi (tv.mp4) nếu ngày đó có
+    - cron: "13 3 * * *"    # 10:13 VN → như trên, dự phòng
   workflow_dispatch:
     inputs:
       loai:
-        description: "ngay (video lịch), le (video lễ), hoặc mã video chủ đề (vd tet27-tao)"
+        description: "ngay (video lịch), le (video lễ), tv (video tử vi 12:00), hoặc mã video chủ đề (vd tet27-tao)"
         required: true
         default: ngay
       ngay:
@@ -58,7 +60,7 @@ jobs:
           IN_NGAY: ${{ inputs.ngay }}
         run: |
           if [ -n "$SCHED" ]; then
-            case "$SCHED" in "13 20 * * *"|"13 21 * * *") loai=le; gio=07:00 ;; *) loai=ngay; gio=05:00 ;; esac
+            case "$SCHED" in "13 20 * * *"|"13 21 * * *") loai=le; gio=07:00 ;; "13 2 * * *"|"13 3 * * *") loai=tv; gio=12:00 ;; *) loai=ngay; gio=05:00 ;; esac
             ngay=$(TZ=Asia/Ho_Chi_Minh date -d "+3 hours" +%Y-%m-%d)   # ngày VN tại giờ đăng
             dich=$(date -d "$ngay $gio +0700" +%s); con=$(( dich - $(date +%s) ))
             if [ "$con" -gt 0 ] && [ "$con" -lt 14400 ]; then echo "Chờ $con giây tới $gio giờ VN"; sleep "$con"; fi
@@ -69,12 +71,12 @@ jobs:
             [[ "$ngay" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::Ngày không hợp lệ"; exit 1; }
           fi
           case "$loai" in
-            ngay|le) tag="dang-$ngay"; ten="$loai" ;;
+            ngay|le|tv) tag="dang-$ngay"; ten="$loai" ;;
             *) tag="chu-de-$loai"; ten=video ;;
           esac
           echo "Video: $tag / $ten.mp4"
           if ! gh release view "$tag" --json assets -q '.assets[].name' > assets.txt 2>/dev/null || ! grep -qx "$ten.mp4" assets.txt; then
-            if [ "$ten" = le ]; then echo "::notice::Ngày $ngay không có video lễ"; echo "co=0" >> "$GITHUB_OUTPUT"; exit 0; fi
+            if [ "$ten" = le ] || [ "$ten" = tv ]; then echo "::notice::Ngày $ngay không có video $ten"; echo "co=0" >> "$GITHUB_OUTPUT"; exit 0; fi
             echo "::error::Chưa có video $ten.mp4 trong $tag (chưa dựng, hoặc dựng trước khi có bước lưu video)"
             echo "co=0" >> "$GITHUB_OUTPUT"; echo "thieu=1" >> "$GITHUB_OUTPUT"; exit 0
           fi

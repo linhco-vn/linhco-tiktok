@@ -3,6 +3,7 @@
 #   Video ngày:  tag dang-YYYY-MM-DD, tệp ngay.mp4 + ngay.txt (mô tả) + ngay-yt.json (tiêu đề/mô tả/thẻ YouTube)
 #   Video lễ:    tag dang-YYYY-MM-DD, tệp le.mp4 + le.txt
 #   Video chủ đề: tag chu-de-<mã>, tệp video.mp4 + video.txt
+#   Kèm <ten>-kb.txt (kịch bản gửi Gmail): gui-tiktok.yml gửi thư TikTok lúc 18:00 hôm trước ngày đăng.
 # Dùng: tools/luu_video.sh <thư mục out> (đọc linhco-*.mp4 và script.json trong đó)
 set -euo pipefail
 dir="$1"
@@ -24,6 +25,8 @@ for f in "$dir"/linhco-*.mp4; do
   if gh release view "$tag" --json assets -q '.assets[].name' | grep -qx "hen-$ten.json"; then
     echo "::warning::$tag/$ten đã hẹn giờ trên YouTube, Facebook bằng video cũ. Muốn thay: xóa bài hẹn giờ cũ, xóa hen-$ten.json và bỏ yt,fb khỏi xong-$ten.txt."
   fi
-  gh release upload "$tag" "$tmp/$ten.mp4" "$tmp/$ten.txt" "$tmp/$ten-yt.json" --clobber
+  kb=()
+  if [ -f "$dir/kich-ban.txt" ]; then cp "$dir/kich-ban.txt" "$tmp/$ten-kb.txt"; kb=("$tmp/$ten-kb.txt"); fi
+  gh release upload "$tag" "$tmp/$ten.mp4" "$tmp/$ten.txt" "$tmp/$ten-yt.json" "${kb[@]}" --clobber
   echo "Đã lưu $ten.mp4 vào $tag"
 done

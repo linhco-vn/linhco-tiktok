@@ -1,7 +1,7 @@
 """Gửi video và kịch bản qua Gmail.
 
 Biến môi trường: GMAIL_USER (địa chỉ gửi), GMAIL_APP_PASSWORD (mật khẩu ứng dụng 16 ký tự),
-MAIL_TO (người nhận, mặc định = GMAIL_USER).
+MAIL_TO (người nhận, mặc định = GMAIL_USER), MAIL_TIEU_DE (tiêu đề riêng, không bắt buộc).
 Dùng: python send_mail.py video.mp4 kich-ban.txt
 """
 import datetime
@@ -30,7 +30,7 @@ def ngay_viet(s):
     return f"{THU[d.weekday()]}, {d.day:02d}/{d.month:02d}/{d.year}"
 
 
-msg["Subject"] = os.environ.get("MAIL_PREFIX", "") + "Linh Cơ – " + (f"video chủ đề {stem.removeprefix('chu-de-')}" if stem.startswith("chu-de")
+msg["Subject"] = os.environ.get("MAIL_PREFIX", "") + "Linh Cơ – " + (os.environ["MAIL_TIEU_DE"] if os.environ.get("MAIL_TIEU_DE") else f"video chủ đề {stem.removeprefix('chu-de-')}" if stem.startswith("chu-de")
                                  else f"video ngày lễ {ngay_viet(stem.removeprefix('le-'))}" if stem.startswith("le-")
                                  else f"video lịch {ngay_viet(stem)}")
 msg["From"] = user

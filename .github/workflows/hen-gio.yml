@@ -1,5 +1,5 @@
 name: Hẹn giờ đăng YouTube, Facebook
-# Tải trước video các ngày tới lên YouTube và Facebook, hẹn đúng giờ (video ngày 05:00, video lễ 07:00 giờ VN).
+# Tải trước video các ngày tới lên YouTube và Facebook, hẹn đúng giờ (video ngày 05:00, video lễ 07:00, video tử vi 12:00 giờ VN).
 # Hai nền tảng tự đăng đúng giờ, không phụ thuộc lịch hẹn của GitHub (hay trễ vài tiếng).
 # Instagram, Threads không cho hẹn giờ qua API: vẫn do dang-bai.yml đăng đúng giờ.
 # Kênh đã hẹn ghi vào xong-<ten>.txt (dang-bai.yml bỏ qua), mã bài ghi vào hen-<ten>.json.
@@ -53,7 +53,7 @@ jobs:
             ngay=$(TZ=Asia/Ho_Chi_Minh date -d "+$i day" +%Y-%m-%d)
             tag="dang-$ngay"
             gh release view "$tag" --json assets -q '.assets[].name' > assets.txt 2>/dev/null || continue
-            for ten in ngay le; do
+            for ten in ngay le tv; do
               grep -qx "$ten.mp4" assets.txt || continue
               # Video YouTube đã hẹn mà chưa vào được danh sách phát (vd lỗi hạn mức lúc tải): xếp lại.
               if grep -qx "hen-$ten.json" assets.txt; then
@@ -67,7 +67,7 @@ jobs:
                 done
                 if [ "$doi" = 1 ]; then gh release upload "$tag" "hen-$ten.json" --clobber; fi
               fi
-              [ "$ten" = le ] && gio=07:00 || gio=05:00
+              case "$ten" in le) gio=07:00 ;; tv) gio=12:00 ;; *) gio=05:00 ;; esac
               hen="${ngay}T${gio}:00+07:00"
               con=$(( $(date -d "$ngay $gio +0700" +%s) - $(date +%s) ))
               [ "$con" -gt 3600 ] || continue   # sát giờ quá thì để dang-bai.yml đăng

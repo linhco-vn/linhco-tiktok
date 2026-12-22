@@ -172,6 +172,7 @@ jobs:
 
       - name: Lưu video để tự đăng (Facebook, Instagram, Threads)
         # Video mẫu không lưu. Lỗi ở đây không chặn việc gửi thư.
+        id: luu
         if: ${{ !inputs.mau }}
         continue-on-error: true
         env:
@@ -195,6 +196,9 @@ jobs:
           GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
           MAIL_TO: ${{ secrets.MAIL_TO }}
           LE_OUTCOME: ${{ steps.le.outcome }}
+          # Từ 23/12/2026: video theo ngày lưu được vào Release thì thư TikTok do gui-tiktok.yml gửi lúc 18:00 hôm trước ngày đăng.
+          # Video mẫu, video chủ đề, hoặc lưu lỗi thì vẫn gửi ngay như cũ.
+          HEN_THU: ${{ !inputs.mau && !inputs.topic && steps.luu.outcome == 'success' && '1' || '' }}
           MAIL_PREFIX0: ${{ inputs.mau && '[MẪU] ' || '' }}
         run: |
           export MAIL_PREFIX="$MAIL_PREFIX0"
@@ -206,6 +210,11 @@ jobs:
             # Báo lỗi (không báo thành công): video không đến được tay bạn, và lượt dự phòng cần chạy lại.
             echo "::error::Chưa có GMAIL_USER / GMAIL_APP_PASSWORD trong Secrets, video không được gửi"
             exit 1
+          fi
+          if [ "$HEN_THU" = 1 ]; then
+            # Dòng "Đã gửi" giữ nguyên để tác vụ hằng tuần nhận là đã xong.
+            for f in "$OUT_DIR"/linhco-*.mp4 "$OUT_DIR"/le/linhco-le-*.mp4; do [ -f "$f" ] && echo "Đã gửi vào hàng chờ $(basename "$f"): thư TikTok tự gửi lúc 18:00 hôm trước ngày đăng"; done
+            exit 0
           fi
           if ls "$OUT_DIR"/linhco-*.mp4 >/dev/null 2>&1; then
             if [ "$LE_OUTCOME" = "failure" ]; then
