@@ -1,0 +1,41 @@
+name: Vẽ nhân vật mèo thần tài (Cloudflare)
+# Vẽ thử các mẫu mèo thần tài để chọn nhân vật dẫn chuyện; lưu ảnh (tải về được 7 ngày) và gửi Gmail nếu tích "gui".
+on:
+  workflow_dispatch:
+    inputs:
+      mau: {description: "Mẫu: A,B,C,D,E,F,G,H", required: false, default: "A,B,C,D,E,F,G,H"}
+      ban: {description: "Số bản mỗi mẫu", required: false, default: "2"}
+      gui: {description: "Gửi Gmail", type: boolean, default: false}
+permissions:
+  contents: read
+concurrency:
+  group: ve-anh
+  cancel-in-progress: false
+jobs:
+  ve:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: "3.12"}
+      - run: pip install -q pillow
+      - name: Vẽ
+        env:
+          CF_ACCOUNT_ID: ${{ secrets.CF_ACCOUNT_ID }}
+          CF_AI_TOKEN: ${{ secrets.CF_AI_TOKEN }}
+          GMAIL_USER: ${{ secrets.GMAIL_USER }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          MAIL_TO: ${{ secrets.MAIL_TO }}
+          MAU: ${{ inputs.mau }}
+          BAN: ${{ inputs.ban }}
+          GUI: ${{ inputs.gui }}
+        run: |
+          [[ "$MAU" =~ ^[A-Z,]+$ && "$BAN" =~ ^[1-4]$ ]] || { echo "Tham số không hợp lệ"; exit 1; }
+          args=(--mau "$MAU" --ban "$BAN"); [ "$GUI" = "true" ] && args+=(--gui)
+          python marketing/tiktok/ve_meo.py "${args[@]}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: meo-than-tai
+          path: marketing/tiktok/out-meo/
+          retention-days: 7
