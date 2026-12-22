@@ -70,7 +70,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#3a0b0d}
 #header .hsub{font-size:30px;color:#f8eedc}
 .ailabel{position:absolute;top:302px;left:0;width:1010px;text-align:center}
 .ailabel span{display:inline-block;background:rgba(0,0,0,.47);color:#f0e8da;font-size:24px;padding:4px 18px;border-radius:20px}
-#band{position:absolute;top:1572px;left:0;width:1010px;text-align:center}
+#band{position:absolute;top:1440px;left:0;width:1010px;text-align:center}
 #band>div{display:inline-block;background:rgba(28,12,8,.8);border:2px solid rgba(214,172,92,.85);border-radius:22px;padding:6px 32px 10px}
 #band .l1{font-size:40px;font-weight:700;color:#e8c46a;line-height:48px}
 #band .l2{font-size:29px;color:#fcf6ec;line-height:40px}
@@ -87,7 +87,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#3a0b0d}
 .li .dot{flex:none;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;font-weight:700}
 .li .t{font-weight:700;white-space:nowrap}
 .sub{position:absolute;left:0;width:1010px;display:flex;justify-content:center}
-.sub div{max-width:1020px;background:rgba(28,12,8,.80);border:2px solid rgba(214,172,92,.86);border-radius:26px;padding:16px 35px 20px;color:#fffaf0;font-weight:700;text-align:center;white-space:nowrap}
+.sub div{max-width:900px;background:rgba(28,12,8,.80);border:2px solid rgba(214,172,92,.86);border-radius:26px;padding:16px 35px 20px;color:#fffaf0;font-weight:700;text-align:center;white-space:nowrap}
 .cal{position:absolute;width:520px;height:470px;background:#fffbf0;border:4px solid #e8c46a;border-radius:26px;box-shadow:0 12px 34px rgba(0,0,0,.45);text-align:center;overflow:visible}
 .cal .band{height:90px;background:#7e1d1d;border-radius:22px 22px 0 0;color:#f3e4b8;font-size:40px;font-weight:700;line-height:90px}
 .cal .ring{position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:#5a4632;border:3px solid #e8c46a}
@@ -786,7 +786,7 @@ def build_html(script, scenes, total, proj):
         vd = max(0.5, sc["dur"] - R.LEAD - R.GAP)
         tot = sum(len(x) for x in parts)
         t0 = sc["start"] + R.LEAD - 0.1
-        y = 1240 if kind == "story" else (1270 if kind == "title" else R.SUB_Y)
+        y = 1100 if kind == "story" else (1130 if kind == "title" else R.SUB_Y)
         acc = 0.0
         for j, part in enumerate(parts):
             a = sc["start"] + R.LEAD + acc if j else t0
@@ -794,7 +794,7 @@ def build_html(script, scenes, total, proj):
             b = sc["start"] + dur - (0 if last else 0.22) if j == len(parts) - 1 else sc["start"] + R.LEAD + acc
             sid = f"s{i}u{j}"
             size = 56 if kind == "story" else 54
-            lines = R.balanced(_meas(), part, R.font("bold", size), 940 if kind == "story" else 880)
+            lines = R.balanced(_meas(), part, R.font("bold", size), 820 if kind == "story" else 800)
             if MOI:  # chữ đang đọc sáng lên và nảy nhẹ (ước theo số ký tự), giống render.py
                 ws = part.split()
                 c0 = sc["start"] + R.LEAD + (acc - len(part) / tot * vd)

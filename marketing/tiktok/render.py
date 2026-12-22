@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
 W, H, FPS = 1080, 1920, 30
 CX = 505                      # tâm nội dung, lệch trái tránh cột nút của TikTok
-SUB_Y = 1360                  # phụ đề nằm trên vùng 400 px dưới cùng
+SUB_Y = 1210                  # phụ đề cao hơn băng đáy, tránh vùng TikTok/YouTube che (tên kênh, mô tả) ở đáy
 GOLD, GOLD_SOFT, CREAM = (232, 196, 106), (243, 228, 184), (251, 245, 232)
 RED, RED_DARK, INK = (126, 29, 29), (70, 12, 14), (43, 33, 28)
 GREEN, BAD = (30, 123, 52), (183, 28, 28)
@@ -618,7 +618,7 @@ def subtitle_kara(text, big, k):
     """Phụ đề, k chữ đầu đã đọc (vàng), chữ thứ k đang đọc (vàng sáng), còn lại trắng."""
     f = font("bold", 56 if big else 54)
     tmp = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-    lines = balanced(tmp, text, f, 940 if big else 880)
+    lines = balanced(tmp, text, f, 820 if big else 800)  # hẹp lại: mép phải không lấn cột nút bên phải
     lh = 76 if big else 70
     w = int(max(tw(tmp, l, f) for l in lines)) + 70
     h = lh * len(lines) + 40
@@ -751,7 +751,7 @@ def chunks(text, maxw=17):
 def subtitle_img(text, big=False):
     f = font("bold", 56 if big else 54)  # chữ to cho người xem lớn tuổi
     tmp = ImageDraw.Draw(Image.new("RGB", (1, 1)))
-    lines = balanced(tmp, text, f, 940 if big else 880)
+    lines = balanced(tmp, text, f, 820 if big else 800)  # hẹp lại: mép phải không lấn cột nút bên phải
     lh = 76 if big else 70
     w = int(max(tw(tmp, l, f) for l in lines)) + 70
     h = lh * len(lines) + 40
@@ -891,7 +891,7 @@ def frame(script, scenes, t):
                 sub = subtitle_img(parts[j], story)
             sa = min(ease((tl - LEAD + 0.1) / 0.2), fade)
             if sa > 0:
-                y = 1240 if kind == "story" else (1270 if kind == "title" else SUB_Y)
+                y = 1100 if kind == "story" else (1130 if kind == "title" else SUB_Y)
                 paste(base, sub, CX, y + sub.height / 2, sa)
     base.alpha_composite(bottom_band(), (0, BAND_Y))
     return base.convert("RGB")
@@ -911,7 +911,7 @@ def ai_label(txt="Hình ảnh tái hiện bằng AI"):
     return lay
 
 
-BAND_Y = 1572  # ngay trên vùng TikTok/YouTube che (tên kênh, mô tả)
+BAND_Y = 1440  # trên vùng TikTok/YouTube che (tên kênh, mô tả từ khoảng y 1560)
 
 
 @lru_cache(maxsize=1)
