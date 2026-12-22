@@ -180,6 +180,14 @@ jobs:
           tools/luu_video.sh "$OUT_DIR"
           [ -d "$OUT_DIR/le" ] && tools/luu_video.sh "$OUT_DIR/le" || true
 
+      - name: Lưu video mẫu để xem lại (1 ngày)
+        if: ${{ inputs.mau }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: video-mau
+          path: ${{ env.OUT_DIR }}/**/*.mp4
+          retention-days: 1
+
       - name: Gửi qua Gmail
         if: ${{ !inputs.khong_gui }}
         env:
