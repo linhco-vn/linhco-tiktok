@@ -6,6 +6,8 @@
 //   KENH (vd "fb,ig,th,yt" — chỉ đăng các kênh này), DA_DANG (các kênh đã đăng trước đó, bỏ qua để không đăng trùng),
 //   HEN_GIO (giờ đăng ISO 8601, vd 2026-12-24T05:00:00+07:00): tải lên trước, Facebook và YouTube tự đăng đúng giờ.
 //     Instagram và Threads không cho hẹn giờ qua API nên luôn bị bỏ qua khi có HEN_GIO.
+//   FB_NHAP=1 (biến kho vars.FB_NHAP): Facebook chỉ tải lên thành Bản nháp của Trang (không ai thấy, không hẹn giờ);
+//     muốn công khai thì đăng từ Meta Business Suite → Nội dung → Bản nháp. Xóa biến để đăng công khai như cũ.
 // In ra một dòng JSON kết quả mỗi kênh; thoát mã 1 nếu có kênh lỗi.
 import { readFileSync, statSync, appendFileSync, existsSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
@@ -44,6 +46,10 @@ async function facebook() {
     method: "POST", headers: { Authorization: `OAuth ${tok}`, offset: "0", file_size: String(size) }, body: bytes,
   });
   if (THU) return { id: s.video_id, ghiChu: "đã tải video lên, chưa đăng (chế độ thử)" };
+  if (process.env.FB_NHAP === "1") {
+    await api(`${G}/${page}/video_reels`, { method: "POST", body: form({ upload_phase: "finish", video_id: s.video_id, video_state: "DRAFT", description: coLink(moTa, "fb"), access_token: tok }) });
+    return { id: s.video_id, ghiChu: "bản nháp Facebook (FB_NHAP=1), chưa công khai" };
+  }
   if (HEN) {
     await api(`${G}/${page}/video_reels`, { method: "POST", body: form({ upload_phase: "finish", video_id: s.video_id, video_state: "SCHEDULED", scheduled_publish_time: String(henS), description: coLink(moTa, "fb"), access_token: tok }) });
     const st = await api(`${G}/${s.video_id}?fields=status&access_token=${tok}`).catch(() => ({}));
