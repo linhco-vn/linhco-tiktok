@@ -2,6 +2,7 @@ name: Gửi thư video TikTok (18:00 hôm trước)
 # Từ 23/12/2026: 18:00 tối (giờ VN) gửi Gmail mọi video của NGÀY MAI để chủ dự án đăng TikTok:
 #   video lịch (ngay.mp4, YouTube đăng 05:00), video lễ (le.mp4, 07:00), video tử vi (tv.mp4, 12:00).
 # Video lấy từ GitHub Release "dang-YYYY-MM-DD". Đã gửi video nào thì ghi mail-<ten>.txt, chạy lại không gửi trùng.
+# Có TIKTOK_REFRESH_TOKEN thì đưa luôn video vào Bản nháp TikTok (tools/dang_tiktok.mjs), ghi tiktok-<ten>.txt; thư vẫn gửi để có mô tả.
 # GitHub hay chạy lịch trễ, nên có lượt sớm (chờ đúng 18:00) và hai lượt dự phòng.
 run-name: Gửi thư TikTok ${{ inputs.ngay || 'ngày mai' }}
 
@@ -32,6 +33,9 @@ jobs:
       GMAIL_USER: ${{ secrets.GMAIL_USER }}
       GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
       MAIL_TO: ${{ secrets.MAIL_TO }}
+      TIKTOK_CLIENT_KEY: ${{ secrets.TIKTOK_CLIENT_KEY }}
+      TIKTOK_CLIENT_SECRET: ${{ secrets.TIKTOK_CLIENT_SECRET }}
+      TIKTOK_REFRESH_TOKEN: ${{ secrets.TIKTOK_REFRESH_TOKEN }}
       SCHED: ${{ github.event.schedule }}
       IN_NGAY: ${{ inputs.ngay }}
     steps:
@@ -55,7 +59,10 @@ jobs:
           loi=0; gui=0
           for ten in ngay le tv; do
             grep -qx "$ten.mp4" assets.txt || continue
-            if grep -qx "mail-$ten.txt" assets.txt; then echo "$tag/$ten: đã gửi thư từ trước, bỏ qua"; continue; fi
+            can_mail=1; can_tt=0
+            grep -qx "mail-$ten.txt" assets.txt && can_mail=0
+            [ -n "$TIKTOK_REFRESH_TOKEN" ] && ! grep -qx "tiktok-$ten.txt" assets.txt && can_tt=1
+            if [ "$can_mail$can_tt" = 00 ]; then echo "$tag/$ten: đã gửi từ trước, bỏ qua"; continue; fi
             case "$ten" in
               ngay) gio=05:00; f="linhco-$ngay.mp4"; tieu="" ;;
               le) gio=07:00; f="linhco-le-$ngay.mp4"; tieu="" ;;
@@ -65,7 +72,19 @@ jobs:
             gh release download "$tag" -p "$ten.mp4" -O "g/$f"
             if grep -qx "$ten-kb.txt" assets.txt; then gh release download "$tag" -p "$ten-kb.txt" -O g/kb.txt
             else gh release download "$tag" -p "$ten.txt" -O g/kb.txt; fi
-            { printf 'Đăng TikTok ngày %s, khoảng %s (YouTube, Instagram, Threads cùng lúc đó).\n\n' "$thu" "$gio"; cat g/kb.txt; } > g/thu.txt
+            ghi_tt=""
+            if [ "$can_tt" = 1 ]; then
+              kq=$(node tools/dang_tiktok.mjs "g/$f") && ok_tt=1 || ok_tt=0
+              echo "$tag/$ten TikTok: $kq"
+              if [ "$ok_tt" = 1 ]; then
+                echo "$kq" > "tiktok-$ten.txt"; gh release upload "$tag" "tiktok-$ten.txt" --clobber
+                ghi_tt="Video đã vào Bản nháp TikTok (mở TikTok → Hộp thư/thông báo), chỉ cần dán mô tả bên dưới rồi đăng.\n"
+              else
+                echo "::warning::Chưa đưa được $tag/$ten vào Bản nháp TikTok"; ghi_tt="⚠️ Chưa đưa được video vào Bản nháp TikTok lần này, hãy đăng từ tệp đính kèm.\n"
+              fi
+            fi
+            [ "$can_mail" = 1 ] || continue
+            { printf 'Đăng TikTok ngày %s, khoảng %s (YouTube, Instagram, Threads cùng lúc đó).\n' "$thu" "$gio"; printf "$ghi_tt"; echo; cat g/kb.txt; } > g/thu.txt
             if MAIL_TIEU_DE="$tieu" python marketing/tiktok/send_mail.py "g/$f" g/thu.txt; then
               date -u +%FT%TZ > "mail-$ten.txt"
               gh release upload "$tag" "mail-$ten.txt" --clobber
