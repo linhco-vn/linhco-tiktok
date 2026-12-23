@@ -92,8 +92,16 @@ async function instagram() {
 // ---------- Threads: video kèm chữ (tối đa 500 ký tự) ----------
 // Link bấm được về web kèm mã nguồn (utm_source) để trang thống kê biết khách đến từ kênh nào.
 // Instagram không cho bấm link trong mô tả nên giữ nguyên chữ linhco.vn.
+// Trang đích riêng của video (link trong <video>-yt.json, do script.py ghi): trang ngày, trang tử vi, giải mộng…
+function linkRieng() {
+  try {
+    const f = video.replace(/\.mp4$/, "-yt.json");
+    const l = existsSync(f) ? JSON.parse(readFileSync(f, "utf8")).link : "";
+    return /^https:\/\/linhco\.vn\/[A-Za-z0-9/_-]*$/.test(l || "") ? l : "https://linhco.vn/";
+  } catch { return "https://linhco.vn/"; }
+}
 function coLink(s, ma) {
-  const url = `https://linhco.vn/?utm_source=${ma}`;
+  const url = `${linkRieng()}?utm_source=${ma}`;
   return /tại linhco\.vn/.test(s) ? s.replace(/tại linhco\.vn/, `tại ${url}`) : `${s}\n👉 ${url}`;
 }
 function chuThreads(s) {
@@ -128,7 +136,9 @@ async function youtube() {
     m = { title: `${dong} #shorts`, desc: moTa, tags: "lịch âm, linhco.vn, ngày tốt, lịch vạn niên" };
   }
   // Đầu mô tả YouTube luôn có link bấm được về web (YouTube chỉ hiện vài dòng đầu).
-  m.desc = `👉 https://linhco.vn/?utm_source=youtube\n\n${String(m.desc || "").replace(/https?:\/\/linhco\.vn\/\?utm_source=youtube\s*/g, "")}`;
+  const dich = `${linkRieng()}?utm_source=youtube`;
+  m.desc = `👉 ${m.link_chu ? `${m.link_chu}: ` : ""}${dich}\n\n${String(m.desc || "").replace(/https?:\/\/linhco\.vn\/[A-Za-z0-9/_-]*\?utm_source=youtube\s*/g, "")}`;
+  delete m.link; delete m.link_chu;
   meta = "yt-tam.json";
   writeFileSync(meta, JSON.stringify(m));
   if (THU) return { ghiChu: "bỏ qua ở chế độ thử (YouTube không có bước tạo bài chờ)" };

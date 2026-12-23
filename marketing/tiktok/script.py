@@ -293,6 +293,34 @@ def cau_hoi(d, do, avoid):
     return "Hôm nay nên làm gì, kiêng gì?"
 
 
+# Số liệu YouTube 23/12/2026: video lịch ≤45 s được xem 94%, dài hơn ~70%; người xem bỏ nhiều nhất ở 12 s đầu
+# (câu mở cũ ~43 âm tiết). Giọng đọc ~3,3 âm tiết/giây → câu mở ≤16 âm tiết (<5 s), cả video ≤140 âm tiết (~43 s).
+NGAN_SACH = 140
+
+
+def am_tiet(ln):
+    return len(ln["tts"].split())
+
+
+def tra_loi(d, hoi, do, avoid):
+    """Trả lời ngay câu hỏi mở đầu, thật ngắn."""
+    tot = d["hoangDao"] and not d.get("tamNuong") and not d.get("nguyetKy")
+    xau = "ngày hắc đạo" if not d["hoangDao"] else "trùng Tam Nương" if d.get("tamNuong") else "ngày Nguyệt Kỵ" if d.get("nguyetKy") else ""
+    if hoi.startswith("Hôm nay có nên "):
+        viec = hoi[len("Hôm nay có nên "):].rstrip("?")
+        hop = [HOI_VIEC.get(v) for v in de_hieu(do, 2)]
+        if tot and viec in hop:
+            return "Có, ngày hoàng đạo, ngày tốt."
+        return f"Không nên, {xau or 'lịch khuyên tránh'}."
+    return "Ngày hoàng đạo, ngày tốt." if tot else f"{xau[:1].upper() + xau[1:]}, việc lớn nên thận trọng."
+
+
+def gio_ngan(d):
+    """Giờ hoàng đạo đọc gọn: chỉ tên giờ (khung giờ cụ thể đã hiện trên thẻ)."""
+    tot = [h["chi"] for h in d["goodHours"]]
+    return f"Giờ tốt: {', '.join(tot)}." if tot else ""
+
+
 def lich_truoc(d, title, lines, n_img, do, avoid):
     """Video lịch hằng ngày: phần thực dụng lên trước, chuyện kể sau.
     Thứ tự: câu mở (ngày, tốt/xấu, hợp gì, tránh gì) → nên làm → nên tránh → giờ tốt → tuổi xung → hướng → chuyện → kết.
@@ -320,19 +348,31 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     k_bia = n_ch + 1 + len(cards) if moi else 0
     the_img = {k: (n_ch + 1 + i if moi else last) for i, k in enumerate(cards)}
     hoi = cau_hoi(d, do, avoid)
-    mo = cau_mo(d, do, avoid)
-    # Chữ lớn khung đầu (TikTok hay lấy làm ảnh bìa): câu hỏi thẳng vào việc người xem định làm, đọc lên trước rồi mới trả lời.
-    # Ngày đã có trên nhãn bên dưới; dòng đầu mô tả vẫn giữ cụm tìm kiếm "nên làm gì, kiêng gì".
-    out = [{"scene": "title", "title": hoi, "sub": mo, "tts": say(hoi + " " + mo), "imgi": k_bia}]
-    for k in ("do", "avoid", "hours", "xung", "dir"):
-        out += [dict(ln, imgi=the_img.get(k, last)) for ln in the[k]]
-    out += chuyen
-    out += [dict(ln, imgi=k_ket) for ln in ket]
-    # Hẹn người xem quay lại: kênh gần như toàn người xem mới, chưa có người xem thường xuyên.
-    # Mời bình luận tuổi: bình luận nhiều thì nền tảng đẩy video đi xa hơn.
-    hen = "Bạn tuổi gì? Bình luận cho Linh Cơ biết nhé. Theo dõi kênh để xem lịch mỗi sáng!"
-    out.append({"scene": "cta", "sub": hen, "tts": say(hen), "imgi": k_ket})
-    return out
+    tl = tra_loi(d, hoi, do, avoid)
+    s = d["solar"]
+    # Chữ lớn khung đầu (TikTok hay lấy làm ảnh bìa): câu hỏi thẳng vào việc người xem định làm, đọc lên rồi trả lời NGAY.
+    out = [{"scene": "title", "title": hoi, "sub": f"{d['weekday']}, {s['day']}/{s['month']}. {tl}", "tts": say(hoi + " " + tl), "imgi": k_bia}]
+    le = ngay_le(d)
+    if le:  # tên dịp lễ (chỉ nêu tên), câu riêng sau câu mở
+        c = f"Hôm nay là {join_vi(le)}."
+        out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": k_bia})
+    for k in ("do", "avoid", "hours", "xung"):  # hướng xuất hành: chỉ ghi trong mô tả, không đọc
+        for ln in the[k]:
+            if k == "hours" and gio_ngan(d):
+                ln = dict(ln, sub=gio_ngan(d), tts=say(gio_ngan(d)))
+            out.append(dict(ln, imgi=the_img.get(k, last)))
+    # Câu kết: lời mời riêng của ngày (nếu có) + mời xem hợp tuổi trên web (kéo người xem về linhco.vn).
+    moi = "Xem ngày hợp tuổi bạn tại linhco.vn nhé!"
+    ket = [dict(ln, imgi=k_ket) for ln in ket][:1] or [{"scene": "cta", "sub": "Bạn tuổi gì? Bình luận nhé.", "tts": say("Bạn tuổi gì? Bình luận nhé."), "imgi": k_ket}]
+    ket.append({"scene": "cta", "sub": moi, "tts": say(moi), "imgi": k_ket})
+    # Chuyện kể: giữ theo thứ tự tới khi chạm ngân sách (luôn giữ ít nhất 1 câu).
+    con = NGAN_SACH - sum(map(am_tiet, out + ket))
+    for i, c in enumerate(chuyen):
+        if i and am_tiet(c) > con:
+            break
+        out.append(c)
+        con -= am_tiet(c)
+    return out + ket
 
 
 def build_template(d: dict) -> dict:
@@ -382,7 +422,7 @@ def build_template(d: dict) -> dict:
     if avoid:
         lines.append({"scene": "avoid", "sub": f"Nên tránh: {lower_first(join_vi(avoid))}."})
     lines.append({"scene": "dir", "sub": f"Xuất hành hướng {d['hyThan']} gặp Hỷ Thần, hướng {d['taiThan']} gặp Tài Thần."})
-    lines.append({"scene": "cta", "sub": "Bạn tuổi gì? Bình luận cho Linh Cơ biết nhé. Xem lịch mỗi ngày tại linhco.vn."})
+    lines.append({"scene": "cta", "sub": "Bạn tuổi gì? Bình luận nhé. Xem ngày hợp tuổi bạn tại linhco.vn."})
     for ln in lines:
         ln["tts"] = say(ln.get("tts") or ln["sub"])
     return {"day": d, "lines": lines, "images": images_for(d["iso"]),
@@ -399,7 +439,7 @@ def caption(d, hook, hours, do, avoid):
         f"✅ Nên: {', '.join(do).lower()}" if do else "",
         f"⛔ Tránh: {', '.join(avoid).lower()}" if avoid else "",
         "💬 Bạn tuổi gì? Để lại bình luận nhé!",
-        "👉 Xem lịch âm mỗi ngày tại linhco.vn",
+        "👉 Xem ngày hợp tuổi bạn tại linhco.vn",
         "Nội dung tham khảo theo quan niệm dân gian.",
         "",
         "#lichamhomnay #homnaynenlamgi #lichvannien #ngaytot #giohoangdao #xemngaytot #tamlinh #linhco",
@@ -440,6 +480,23 @@ def build_topic(tid):
 
 
 HOUR_TEXT = {}
+
+# Trang đích cho link đầu mô tả (kéo người xem video về đúng trang liên quan trên linhco.vn).
+LINK_NHOM = {"Giải mộng": ("https://linhco.vn/giai-mong/", "Tra giấc mơ của bạn"),
+             "12 con giáp": ("https://linhco.vn/tu-vi/2027/", "Xem tử vi 2027 tuổi của bạn"),
+             "Giải mã lịch": ("https://linhco.vn/lich/", "Xem lịch âm, ngày tốt cả tháng"),
+             "Tết Đinh Mùi 2027": ("https://linhco.vn/tet-2027/", "Lịch Tết, giờ tốt, tuổi xông đất 2027")}
+
+
+def link_dich(res):
+    """(đường dẫn, lời dẫn) cho dòng link đầu mô tả YouTube."""
+    d = res["day"]
+    if d.get("topic"):
+        return LINK_NHOM.get(d["group"], ("https://linhco.vn/", "Lịch âm, tử vi, giải mộng"))
+    if d.get("le"):
+        return ("https://linhco.vn/", "Lịch âm, giờ hoàng đạo mỗi ngày")
+    s = d["solar"]
+    return (f"https://linhco.vn/lich/{s['year']}/{s['month']:02d}/{s['day']:02d}/", "Giờ tốt, việc nên làm, hợp tuổi bạn hôm nay")
 
 
 def youtube(res):
@@ -516,4 +573,5 @@ if __name__ == "__main__":
         if res is None:
             sys.exit(3)  # không có kịch bản video lễ cho ngày này
     res["youtube"] = youtube(res)
+    res["youtube"]["link"], res["youtube"]["link_chu"] = link_dich(res)
     json.dump(res, sys.stdout, ensure_ascii=False, indent=1)
