@@ -1,6 +1,6 @@
 name: Gửi thư video TikTok (18:00 hôm trước)
 # Từ 23/12/2026: 18:00 tối (giờ VN) gửi Gmail mọi video của NGÀY MAI để chủ dự án đăng TikTok:
-#   video lịch (ngay.mp4, YouTube đăng 05:00), video lễ (le.mp4, 07:00), video tử vi (tv.mp4, 12:00).
+#   video lịch (ngay.mp4, YouTube đăng 00:00), video lễ (le.mp4, 07:00), video tử vi (tv.mp4, 12:00).
 # Video lấy từ GitHub Release "dang-YYYY-MM-DD". Đã gửi video nào thì ghi mail-<ten>.txt, chạy lại không gửi trùng.
 # Thư chỉ gồm video và mô tả TikTok (các kênh khác đã tự đăng).
 # GitHub hay chạy lịch trễ, nên có lượt sớm (chờ đúng 18:00) và hai lượt dự phòng.
@@ -58,7 +58,7 @@ jobs:
             grep -qx "$ten.mp4" assets.txt || continue
             if grep -qx "mail-$ten.txt" assets.txt; then echo "$tag/$ten: đã gửi thư từ trước, bỏ qua"; continue; fi
             case "$ten" in
-              ngay) gio=05:00; f="linhco-$ngay.mp4"; tieu="" ;;
+              ngay) gio=00:00; f="linhco-$ngay.mp4"; tieu="" ;;
               le) gio=07:00; f="linhco-le-$ngay.mp4"; tieu="" ;;
               tv) gio=12:00; f="linhco-tv-$ngay.mp4"; tieu="video tử vi $thu" ;;
             esac

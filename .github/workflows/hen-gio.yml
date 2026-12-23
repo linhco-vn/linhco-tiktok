@@ -1,5 +1,5 @@
 name: Hẹn giờ đăng YouTube, Facebook
-# Tải trước video các ngày tới lên YouTube và Facebook, hẹn đúng giờ (video ngày 05:00, video lễ 07:00, video tử vi 12:00 giờ VN).
+# Tải trước video các ngày tới lên YouTube và Facebook, hẹn đúng giờ (video ngày 00:00 (từ 23/12/2026, trước là 05:00), video lễ 07:00, video tử vi 12:00 giờ VN).
 # Hai nền tảng tự đăng đúng giờ, không phụ thuộc lịch hẹn của GitHub (hay trễ vài tiếng).
 # Instagram, Threads không cho hẹn giờ qua API: vẫn do dang-bai.yml đăng đúng giờ.
 # Kênh đã hẹn ghi vào xong-<ten>.txt (dang-bai.yml bỏ qua), mã bài ghi vào hen-<ten>.json.
@@ -67,7 +67,7 @@ jobs:
                 done
                 if [ "$doi" = 1 ]; then gh release upload "$tag" "hen-$ten.json" --clobber; fi
               fi
-              case "$ten" in le) gio=07:00 ;; tv) gio=12:00 ;; *) gio=05:00 ;; esac
+              case "$ten" in le) gio=07:00 ;; tv) gio=12:00 ;; *) gio=00:00 ;; esac
               hen="${ngay}T${gio}:00+07:00"
               con=$(( $(date -d "$ngay $gio +0700" +%s) - $(date +%s) ))
               [ "$con" -gt 3600 ] || continue   # sát giờ quá thì để dang-bai.yml đăng
