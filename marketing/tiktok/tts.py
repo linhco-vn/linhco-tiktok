@@ -68,7 +68,10 @@ def khop_chu(path, text):
         if _WH is None:
             from faster_whisper import WhisperModel
             _WH = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
-        segs, _ = _WH.transcribe(path, language="vi", word_timestamps=True, beam_size=1, initial_prompt=text,
+        import subprocess  # tự giải mã bằng ffmpeg (bộ đọc PyAV của faster-whisper hay lệch phiên bản)
+        pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", path, "-f", "f32le", "-ac", "1", "-ar", "16000", "-"],
+                             capture_output=True, check=True).stdout
+        segs, _ = _WH.transcribe(np.frombuffer(pcm, np.float32), language="vi", word_timestamps=True, beam_size=1, initial_prompt=text,
                                  vad_filter=False, condition_on_previous_text=False)
         ws = [w for s in segs for w in (s.words or []) if w.word.strip()]
         if len(ws) < 2:
