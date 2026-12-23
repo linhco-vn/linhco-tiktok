@@ -1,0 +1,33 @@
+name: Số liệu YouTube (chỉ đọc)
+# Lấy view, thời gian xem, tỉ lệ xem hết, đường giữ chân của các video gần nhất để phân tích. Không sửa gì trên kênh.
+on:
+  workflow_dispatch:
+    inputs:
+      so_video:
+        description: "Số video gần nhất"
+        default: "40"
+
+permissions:
+  contents: read
+
+jobs:
+  lay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Lấy số liệu
+        env:
+          YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+          YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+          YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+          SO: ${{ inputs.so_video }}
+        run: node tools/so_lieu_yt.mjs "$SO" > so-lieu-yt.json
+      - uses: actions/upload-artifact@v4
+        with:
+          name: so-lieu-yt
+          path: so-lieu-yt.json
+          retention-days: 1
