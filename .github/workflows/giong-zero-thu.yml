@@ -29,7 +29,7 @@ jobs:
           done
           pip install -q -r marketing/tiktok/requirements.txt
           python -m venv "$RUNNER_TEMP/zt"
-          "$RUNNER_TEMP/zt/bin/pip" install -q zerotts numpy
+          "$RUNNER_TEMP/zt/bin/pip" install -q zerotts numpy "tokenizers<1"
 
       - name: Bộ nhớ đệm mô hình giọng đọc
         uses: actions/cache@v4
