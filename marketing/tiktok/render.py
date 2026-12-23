@@ -783,7 +783,7 @@ def plan(script, timing):
             elif sc == "story" or (sc in CARD_SCENES and out and out[-1]["line"]["scene"] not in CARD_SCENES):
                 cur = (cur + 1) % len(imgs) if len(imgs) > 1 else 0
                 k += 1
-        out.append({"line": ln, "start": round(t, 3), "dur": round(dur, 3), "voice_at": round(t + LEAD, 3), "file": tm["file"],
+        out.append({"line": ln, "start": round(t, 3), "dur": round(dur, 3), "voice_at": round(t + LEAD, 3), "file": tm["file"], "words": tm.get("words"),
                     "img": imgs[cur] if imgs else None, "imgk": k})
         t += dur
     return out, t + 0.6

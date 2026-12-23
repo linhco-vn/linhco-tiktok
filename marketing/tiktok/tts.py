@@ -55,6 +55,41 @@ def trim(audio, sr, thresh=0.012):
     return audio[max(0, idx[0] - pad): min(len(audio), idx[-1] + pad)]
 
 
+# CHU_KHOP=1: đo giờ đọc thật của từng chữ bằng Whisper (faster-whisper, chạy CPU) để phụ đề sáng đúng chữ đang đọc.
+# Chỉ dùng cho bản thử HIEU_UNG=moi. Lỗi gì thì bỏ qua, phụ đề quay về cách ước theo số ký tự.
+CHU_KHOP = os.environ.get("CHU_KHOP") == "1"
+_WH = None
+
+
+def khop_chu(path, text):
+    """Trả [[tỉ lệ ký tự đã đọc, giây], ...] tăng dần, từ 0 tới 1; None nếu không đo được."""
+    global _WH
+    try:
+        if _WH is None:
+            from faster_whisper import WhisperModel
+            _WH = WhisperModel(os.environ.get("WHISPER_MODEL", "small"), device="cpu", compute_type="int8")
+        segs, _ = _WH.transcribe(path, language="vi", word_timestamps=True, beam_size=1, initial_prompt=text,
+                                 vad_filter=False, condition_on_previous_text=False)
+        ws = [w for s in segs for w in (s.words or []) if w.word.strip()]
+        if len(ws) < 2:
+            return None
+        tot = sum(len(w.word.strip()) + 1 for w in ws)
+        pts, run = [], 0
+        for w in ws:
+            pts.append([round(run / tot, 4), round(float(w.start), 3)])
+            run += len(w.word.strip()) + 1
+        pts.append([1.0, round(float(ws[-1].end), 3)])
+        out = []
+        for f, t in pts:  # giữ tăng dần để nội suy
+            if out and (f <= out[-1][0] or t < out[-1][1]):
+                continue
+            out.append([f, t])
+        return out if len(out) >= 2 else None
+    except Exception as e:
+        print("Không đo được giờ từng chữ:", e, file=sys.stderr)
+        return None
+
+
 def main():
     script = json.load(open(sys.argv[1], encoding="utf-8"))
     out = sys.argv[2]
@@ -87,6 +122,10 @@ def main():
         if not silent:
             cham_lai(path)
         timing.append({"file": path, "dur": round(do_dai(path), 3)})
+        if CHU_KHOP and not silent:
+            w = khop_chu(path, ln["tts"])
+            if w:
+                timing[-1]["words"] = w
         print(f"[{i}] {timing[-1]['dur']:.2f}s  {ln['tts']}", file=sys.stderr)
     json.dump({"voice": None if silent else (f"mẫu:{os.path.basename(REF)}" if REF else VOICE), "lines": timing}, open(os.path.join(out, "timing.json"), "w"), indent=1)
 

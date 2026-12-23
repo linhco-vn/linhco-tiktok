@@ -17,6 +17,10 @@ on:
         description: "Thử 3 hiệu ứng mới (tờ lịch bóc, đồng hồ con giáp, phụ đề sáng từng chữ)"
         type: boolean
         default: true
+      khop_chu:
+        description: "Phụ đề sáng đúng chữ đang đọc (đo giờ từng chữ bằng Whisper)"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -32,6 +36,7 @@ jobs:
       TTS_VOICE: ${{ inputs.voice || 'Mai Anh' }}
       RENDERER: hf
       HIEU_UNG: ${{ inputs.hieu_ung && 'moi' || '' }}
+      CHU_KHOP: ${{ inputs.khop_chu && '1' || '' }}
     steps:
       - uses: actions/checkout@v4
 
@@ -53,6 +58,7 @@ jobs:
             sudo apt-get update -qq || true
           done
           pip install -q -r marketing/tiktok/requirements.txt
+          if [ "$CHU_KHOP" = 1 ]; then pip install -q faster-whisper; fi
           mkdir -p "$HF_HOME" && cd "$HF_HOME" && npm init -y > /dev/null
           npm i -s hyperframes@0.10.23 gsap@3.15.0
           HYPERFRAMES_SKIP_SKILLS=1 npx hyperframes doctor || true

@@ -15,6 +15,8 @@ import shutil
 import subprocess
 import sys
 
+import numpy as np
+
 import render as R  # dùng chung plan(), chunks(), items_of(), DIRS, CHI12, MIN_DUR…
 
 W, H, FPS, CX = R.W, R.H, R.FPS, R.CX
@@ -788,10 +790,24 @@ def build_html(script, scenes, total, proj):
         t0 = sc["start"] + R.LEAD - 0.1
         y = 1100 if kind == "story" else (1130 if kind == "title" else R.SUB_Y)
         acc = 0.0
+        # Giờ đọc thật của từng chữ (CHU_KHOP=1, đo bằng Whisper trong tts.py): [[tỉ lệ ký tự, giây], ...]
+        pts = sc.get("words") if MOI else None
+        gtot = sum(len(w) + 1 for w in sc["line"]["sub"].split()) or 1
+        gw = 0
+        khop = (lambda f, pts=pts, v0=sc["voice_at"]: v0 + float(np.interp(f, [q[0] for q in pts], [q[1] for q in pts]))) if pts else None
+        pstart, run_ = [], 0
+        for part in parts:
+            pstart.append(run_ / gtot)
+            run_ += sum(len(w) + 1 for w in part.split())
         for j, part in enumerate(parts):
             a = sc["start"] + R.LEAD + acc if j else t0
             acc += len(part) / tot * vd
             b = sc["start"] + dur - (0 if last else 0.22) if j == len(parts) - 1 else sc["start"] + R.LEAD + acc
+            if khop:  # đoạn phụ đề đổi đúng lúc giọng đọc sang đoạn mới
+                if j:
+                    a = max(sc["start"], khop(pstart[j]) - 0.12)
+                if j < len(parts) - 1:
+                    b = max(a + 0.3, khop(pstart[j + 1]) - 0.12)
             sid = f"s{i}u{j}"
             size = 56 if kind == "story" else 54
             lines = R.balanced(_meas(), part, R.font("bold", size), 820 if kind == "story" else 800)
@@ -803,7 +819,8 @@ def build_html(script, scenes, total, proj):
                 for line in lines:
                     spans = []
                     for wd in line.split():
-                        t_on = max(a, c0 + cd * run / totc)
+                        t_on = max(a, khop(gw / gtot) if khop else c0 + cd * run / totc)
+                        gw += len(wd) + 1
                         run += len(wd) + 1
                         spans.append(f'<span id="{sid}w{kw}">{E(wd)}</span>')
                         js.append(f'tl.to("#{sid}w{kw}",{{keyframes:[{{color:"#ffd666",scale:1.14,duration:0.09}},{{scale:1,duration:0.18}}],ease:"power1.out"}},{t_on:.3f});')
