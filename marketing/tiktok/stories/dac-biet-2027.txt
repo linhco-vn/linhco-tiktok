@@ -35,7 +35,7 @@ TIÊU ĐỀ: Chào năm 2027
 CẢNH [mở đầu]: Chào năm 2027! Hôm nay thứ Sáu, ngày đầu tiên của năm mới dương lịch.
 CẢNH [chuyện]: Tết Dương lịch năm nay rơi vào thứ Sáu, nhiều người được nghỉ liền ba ngày cuối tuần.
 CẢNH [chuyện]: Với nhiều người, đây là lúc mở cuốn sổ mới, viết ra những dự định đầu tiên của năm.
-CẢNH [chuyện]: Theo âm lịch, hôm nay mới là ngày 24 tháng Một năm Bính Ngọ. Còn hơn một tháng nữa mới đến Tết Nguyên đán.
+CẢNH [chuyện]: Theo âm lịch, hôm nay mới là ngày 24 tháng mười một năm Bính Ngọ. Còn hơn một tháng nữa mới đến Tết Nguyên đán.
 CẢNH [chuyện]: Tết Đinh Mùi rơi vào thứ Bảy, ngày 6 tháng 2. Năm nay tháng Chạp chỉ có 29 ngày, nên không có ngày 30 Tết.
 CẢNH [chuyện]: Ông Công ông Táo về trời vào thứ Bảy, ngày 30 tháng 1 dương lịch.
 CẢNH [chuyện]: Từ hôm nay, nhiều gia đình bắt đầu tính chuyện dọn dẹp, sắm sửa, lên kế hoạch về quê ăn Tết.

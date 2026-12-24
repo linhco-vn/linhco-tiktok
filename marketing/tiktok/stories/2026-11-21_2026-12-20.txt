@@ -215,7 +215,7 @@ CẢNH [kết]: Nơi bạn ở hôm nay lạnh chưa? Bình luận tỉnh thành
 ### NGÀY: 2026-12-08
 TIÊU ĐỀ: Ngày cuối cùng của tháng Mười
 CẢNH [mở đầu]: Hôm nay là ba mươi tháng Mười âm lịch, ngày cuối cùng của tháng!
-CẢNH [chuyện]: Tháng Mười năm nay là tháng đủ, có 30 ngày. Ngày mai đã sang mùng một tháng Một.
+CẢNH [chuyện]: Tháng Mười năm nay là tháng đủ, có 30 ngày. Ngày mai đã sang mùng một tháng mười một.
 CẢNH [chuyện]: Ngày cuối tháng, nhiều nhà có thói quen lau dọn bàn thờ, chuẩn bị hương hoa cho ngày mùng một.
 CẢNH [chuyện]: Hôm nay lại là Tư Mệnh hoàng đạo, trực Định, một ngày khá đẹp để chốt lại việc còn dở.
 CẢNH [chuyện]: Ký một hợp đồng, chốt một đơn hàng, hay đơn giản là làm xong việc của tháng.
@@ -227,7 +227,7 @@ CẢNH [kết]: Tháng này bạn đã làm xong điều mình định chưa? L�
 
 ### NGÀY: 2026-12-09
 TIÊU ĐỀ: Mùng một và tranh Đông Hồ
-CẢNH [mở đầu]: Mùng một tháng Một âm lịch, và tròn một năm tranh Đông Hồ được UNESCO ghi danh!
+CẢNH [mở đầu]: Mùng một tháng mười một âm lịch, và tròn một năm tranh Đông Hồ được UNESCO ghi danh!
 CẢNH [chuyện]: Ngày 9/12 năm ngoái, nghề làm tranh dân gian Đông Hồ được đưa vào danh sách di sản văn hóa phi vật thể cần bảo vệ khẩn cấp.
 CẢNH [chuyện]: Những bức Đám cưới chuột, Lợn đàn từng treo trong nhà mỗi dịp Tết, in từ ván khắc gỗ lên giấy điệp.
 CẢNH [chuyện]: Hôm nay cũng là ngày mất của nhà thơ Tố Hữu, năm 2002.
@@ -257,7 +257,7 @@ CẢNH [mở đầu]: 33 năm trước, đúng ngày này, Huế trở thành di
 CẢNH [chuyện]: Ngày 11/12/1993, UNESCO ghi danh Quần thể di tích Cố đô Huế.
 CẢNH [chuyện]: Kinh thành, lăng tẩm, đàn Nam Giao của đất cố đô từng là trung tâm của triều Nguyễn suốt hơn một thế kỷ.
 CẢNH [chuyện]: Từ dấu mốc ấy, Việt Nam lần lượt có thêm những di sản thế giới khác.
-CẢNH [chuyện]: Về lịch, hôm nay là mùng ba âm lịch, ngày Tam Nương đầu tiên của tháng Một, gặp trực Nguy.
+CẢNH [chuyện]: Về lịch, hôm nay là mùng ba âm lịch, ngày Tam Nương đầu tiên của tháng mười một, gặp trực Nguy.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Tỵ, chín đến mười một giờ trưa.
 CẢNH [nên làm]: Nên cúng lễ, cầu an, làm việc thiện.
 CẢNH [nên tránh]: Tránh leo cao, đi sông nước và việc mạo hiểm.
@@ -280,7 +280,7 @@ CẢNH [kết]: Cuối tuần này bạn có đi ăn cưới không? Gắn tên 
 ### NGÀY: 2026-12-13
 TIÊU ĐỀ: Chủ Nhật trùng Nguyệt Kỵ
 CẢNH [mở đầu]: Chủ Nhật mà trùng Nguyệt Kỵ: có nên đi chơi xa không?
-CẢNH [chuyện]: Hôm nay mùng năm âm lịch, ngày Nguyệt Kỵ đầu tiên của tháng Một.
+CẢNH [chuyện]: Hôm nay mùng năm âm lịch, ngày Nguyệt Kỵ đầu tiên của tháng mười một.
 CẢNH [chuyện]: Ông bà ta có câu: mùng năm, mười bốn, hai ba. Ba ngày ấy, dân gian khuyên tránh đi xa.
 CẢNH [chuyện]: Có cách giải thích cho rằng đó là những ngày khí trời không thuận, người dễ mệt, việc dễ hao.
 CẢNH [chuyện]: Nhưng hôm nay lại là Minh Đường hoàng đạo, trực Thu: ngày hợp để thu về hơn là đi xa.

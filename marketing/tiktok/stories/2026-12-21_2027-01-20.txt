@@ -6,7 +6,7 @@
 ### NGÀY: 2026-12-21
 TIÊU ĐỀ: Đêm dài nhất năm sắp đến
 CẢNH [mở đầu]: Tối nay là đêm cuối cùng trước Đông Chí, mà hôm nay lại trùng Tam Nương!
-CẢNH [chuyện]: Mười ba tháng Một âm lịch là ngày Tam Nương thứ ba của tháng.
+CẢNH [chuyện]: Mười ba tháng mười một âm lịch là ngày Tam Nương thứ ba của tháng.
 CẢNH [chuyện]: Ngày Kỷ Tỵ, sao Huyền Vũ hắc đạo, trực Chấp, chữ của nắm giữ, vun trồng.
 CẢNH [chuyện]: Ngày mai là Đông Chí. Những ngày này, ngày ngắn nhất và đêm dài nhất trong năm.
 CẢNH [chuyện]: Ở Bắc Bộ, đây thường là lúc rét đậm, nhà nhà quây quần bên bếp lửa.
@@ -31,9 +31,8 @@ CẢNH [tuổi xung]: Ngày Canh Ngọ xung tuổi Tý.
 CẢNH [kết]: Đêm nay là đêm dài nhất năm. Từ mai, ngày sẽ dài ra từng chút. Chúc bạn một ngày nhẹ nhàng!
 
 ### NGÀY: 2026-12-23
-TIÊU ĐỀ: Rằm tháng Một
-CẢNH [mở đầu]: Hôm nay là Rằm tháng Một, trăng tròn giữa những ngày rét nhất năm!
-CẢNH [chuyện]: Tháng Một là tên dân gian gọi tháng mười một âm lịch, đứng ngay trước tháng Chạp.
+TIÊU ĐỀ: Rằm tháng mười một
+CẢNH [mở đầu]: Hôm nay là Rằm tháng mười một, trăng tròn giữa những ngày rét nhất năm!
 CẢNH [chuyện]: Ngày rằm, nhiều nhà thắp hương, dâng hoa quả, mong nửa tháng tới bình an.
 CẢNH [chuyện]: Lịch hôm nay ghi Câu Trận hắc đạo, trực Nguy. Chữ Nguy nhắc người xưa làm gì cũng phải cẩn trọng.
 CẢNH [chuyện]: Bù lại, ngày Nguy lại hợp với cúng lễ, cầu an, làm việc thiện.
@@ -72,7 +71,7 @@ CẢNH [kết]: Năm nay bạn thu hoạch được điều gì đáng nhớ nh�
 ### NGÀY: 2026-12-26
 TIÊU ĐỀ: Chữ Khai gặp Tam Nương
 CẢNH [mở đầu]: Lịch ghi mở cửa, nhưng hôm nay lại là ngày Tam Nương!
-CẢNH [chuyện]: Mười tám âm lịch là ngày Tam Nương thứ tư trong tháng Một.
+CẢNH [chuyện]: Mười tám âm lịch là ngày Tam Nương thứ tư trong tháng mười một.
 CẢNH [chuyện]: Trực Khai là chữ mở: mở cửa hàng, mở việc mới, đón người mới.
 CẢNH [chuyện]: Nhưng ngày còn mang sao Thiên Hình hắc đạo, lại thêm Tam Nương, nên người kỹ tính thường để việc lớn sang ngày khác.
 CẢNH [chuyện]: Thứ Bảy này, mở lòng với một người bạn cũ có khi còn hợp hơn mở cửa hàng.
@@ -125,7 +124,7 @@ CẢNH [kết]: Món đồ nào bạn sẽ bỏ đi trước năm mới? Bình l
 ### NGÀY: 2026-12-30
 TIÊU ĐỀ: Tam Nương áp cuối năm
 CẢNH [mở đầu]: Ngày áp chót của năm lại rơi đúng ngày Tam Nương!
-CẢNH [chuyện]: Hai mươi hai âm lịch là ngày Tam Nương thứ năm trong tháng Một.
+CẢNH [chuyện]: Hai mươi hai âm lịch là ngày Tam Nương thứ năm trong tháng mười một.
 CẢNH [chuyện]: Thêm sao Bạch Hổ hắc đạo, hổ trắng phương Tây, nên dân gian ngại việc vui lớn hôm nay.
 CẢNH [chuyện]: Bù lại, trực Mãn là chữ đầy đủ, hợp với cầu tài, cúng tế, nhập hàng.
 CẢNH [chuyện]: Cuối năm, nhập hàng Tết từ sớm cũng là một cách để năm mới đủ đầy.
@@ -138,7 +137,7 @@ CẢNH [kết]: Nhà bạn đã sắm gì cho Tết chưa? Kể cho mình nghe n
 ### NGÀY: 2026-12-31
 TIÊU ĐỀ: Giao thừa dương lịch trùng Nguyệt Kỵ
 CẢNH [mở đầu]: Đêm nay giao thừa dương lịch, mà hôm nay lại là ngày Nguyệt Kỵ!
-CẢNH [chuyện]: Hai mươi ba âm lịch là ngày Nguyệt Kỵ cuối của tháng Một. Mùng năm, mười bốn, hai ba, dân gian dặn tránh đi xa.
+CẢNH [chuyện]: Hai mươi ba âm lịch là ngày Nguyệt Kỵ cuối của tháng mười một. Mùng năm, mười bốn, hai ba, dân gian dặn tránh đi xa.
 CẢNH [chuyện]: Nhưng lịch cũng ghi Ngọc Đường hoàng đạo, trực Bình, chữ của sự yên ổn.
 CẢNH [chuyện]: Nên lời khuyên rất nhẹ nhàng: đón năm mới gần nhà, bên người thân. Đi chơi thì đi gần, về sớm.
 CẢNH [chuyện]: Việc lớn thì để sang năm mới hẵng tính.
@@ -152,7 +151,7 @@ CẢNH [kết]: Khoảnh khắc giao thừa bạn sẽ ở đâu? Chúc bạn m�
 TIÊU ĐỀ: Năm mới dương lịch, vẫn là năm Ngọ
 CẢNH [mở đầu]: Chúc mừng năm mới 2027! Nhưng theo âm lịch, mình vẫn đang ở năm Bính Ngọ đấy.
 CẢNH [chuyện]: Năm Đinh Mùi chỉ bắt đầu từ mùng một Tết, tức ngày 6/2/2027.
-CẢNH [chuyện]: Hôm nay là hai mươi bốn tháng Một âm lịch, ngày Canh Thìn, sao Thiên Lao hắc đạo.
+CẢNH [chuyện]: Hôm nay là hai mươi bốn tháng mười một âm lịch, ngày Canh Thìn, sao Thiên Lao hắc đạo.
 CẢNH [chuyện]: May là gặp trực Định, chữ của sự vững vàng, hợp để đặt mục tiêu cho cả năm.
 CẢNH [chuyện]: Lịch dặn tránh đi xa, nên ngày nghỉ đầu năm cứ vui chơi gần nhà là đẹp.
 CẢNH [hướng]: Ra ngõ đầu năm, Hỷ Thần ở hướng Tây Bắc, Tài Thần ở hướng Tây Nam.
@@ -189,8 +188,8 @@ CẢNH [tuổi xung]: Ngày Nhâm Ngọ xung tuổi Tý.
 CẢNH [kết]: Bạn có người thân nào tuổi Ngọ không? Gắn tên họ vào đây nhé!
 
 ### NGÀY: 2027-01-04
-TIÊU ĐỀ: Tam Nương cuối cùng của tháng Một
-CẢNH [mở đầu]: Thứ Hai đầu tuần, lại đúng ngày Tam Nương cuối cùng của tháng Một!
+TIÊU ĐỀ: Tam Nương cuối cùng của tháng mười một
+CẢNH [mở đầu]: Thứ Hai đầu tuần, lại đúng ngày Tam Nương cuối cùng của tháng mười một!
 CẢNH [chuyện]: Hai mươi bảy âm lịch là ngày Tam Nương thứ sáu, cũng là ngày cuối trong tháng.
 CẢNH [chuyện]: Ngày Quý Mùi, sao Câu Trận hắc đạo, trực Nguy, chữ của sự cẩn trọng.
 CẢNH [chuyện]: Ba điều cộng lại, người xưa khuyên: đầu tuần cứ làm việc quen tay, đừng mạo hiểm.
@@ -229,8 +228,8 @@ CẢNH [kết]: Lá phiếu đầu tiên của bạn là năm nào? Kể cho mì
 
 ### NGÀY: 2027-01-07
 TIÊU ĐỀ: Mai đã sang tháng Chạp
-CẢNH [mở đầu]: Hôm nay 30 tháng Một âm lịch, ngày cuối cùng trước khi sang tháng Chạp!
-CẢNH [chuyện]: Tháng Một năm nay là tháng đủ, có 30 ngày.
+CẢNH [mở đầu]: Hôm nay 30 tháng mười một âm lịch, ngày cuối cùng trước khi sang tháng Chạp!
+CẢNH [chuyện]: Tháng mười một năm nay là tháng đủ, có 30 ngày.
 CẢNH [chuyện]: Ngày cuối tháng, nhiều nhà lau dọn bàn thờ, chuẩn bị hương hoa cho ngày mùng một.
 CẢNH [chuyện]: Lịch hôm nay ghi Thiên Hình hắc đạo, trực Thu, chữ của thu về, cất giữ.
 CẢNH [chuyện]: Một ngày hợp để thu nợ, chốt sổ, cất gọn những gì của tháng cũ.
@@ -376,7 +375,6 @@ TIÊU ĐỀ: Tháng Giêng, tháng Chạp
 CẢNH [mở đầu]: Tháng đầu năm gọi là tháng Giêng, tháng cuối năm gọi là tháng Chạp. Vì sao vậy?
 CẢNH [chuyện]: Chữ Giêng được cho là đọc trại từ chữ Chính, tức chính nguyệt, tháng đầu năm.
 CẢNH [chuyện]: Còn Chạp được cho là đọc từ chữ Lạp, tên lễ tế cuối năm.
-CẢNH [chuyện]: Tháng mười một thì dân gian gọi gọn là tháng Một, đứng ngay trước tháng Chạp.
 CẢNH [chuyện]: Về lịch, hôm nay ngày Đinh Dậu, Câu Trận hắc đạo, nhưng trực Thành, hợp ký kết, nhập trạch.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Nên khai trương, cưới hỏi, nhập trạch, ký kết.
