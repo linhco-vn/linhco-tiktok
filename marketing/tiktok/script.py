@@ -452,6 +452,11 @@ TOPIC_TAGS = {
     "12 con giáp": "#12congiap #tuvi #congiap #tet2027",
     "Giải mã lịch": "#licham #lichvannien #vanhoaviet #tet",
     "Chuyện xưa": "#lichsuvietnam #hanoi #chuyenxua #vanhoaviet",
+    "Tết Đinh Mùi 2027": "#tet2027 #tetdinhmui #licham #vanhoaviet",
+    "Xem ngày": "#xemngay #ngaytot #licham #phongtuc",
+    "Văn khấn": "#vankhan #tamlinh #phongtuc #vanhoaviet",
+    "Phong thủy": "#phongthuy #huongnha #battrach #nhadep",
+    "Số đẹp": "#sodep #kinhdich #sodienthoai #phongthuy",
 }
 
 
@@ -474,7 +479,10 @@ def build_topic(tid):
             cap = "\n".join([f"{title} 🤔", "", lines[0]["sub"], "",
                               "👉 Xem lịch âm, giờ tốt, giải mộng tại linhco.vn", "",
                               TOPIC_TAGS.get(group, "#vanhoaviet") + " #linhco"])
-            return {"day": {"iso": f"chu-de-{tid}", "topic": tid, "group": group},
+            # Dòng "LINK: đường dẫn | lời dẫn" (tùy chọn): trang đích riêng của video, đè lên trang theo nhóm.
+            lk = re.search(r"^LINK: (https://linhco\.vn/\S*)\s*\|\s*(.+)$", block, re.M)
+            return {"day": {"iso": f"chu-de-{tid}", "topic": tid, "group": group,
+                            **({"link": (lk[1], lk[2].strip())} if lk else {})},
                     "lines": lines, "images": imgs, "title": title, "caption": cap}
     sys.exit(f"Không tìm thấy video chủ đề {tid}")
 
@@ -485,14 +493,18 @@ HOUR_TEXT = {}
 LINK_NHOM = {"Giải mộng": ("https://linhco.vn/giai-mong/", "Tra giấc mơ của bạn"),
              "12 con giáp": ("https://linhco.vn/tu-vi/2027/", "Xem tử vi 2027 tuổi của bạn"),
              "Giải mã lịch": ("https://linhco.vn/lich/", "Xem lịch âm, ngày tốt cả tháng"),
-             "Tết Đinh Mùi 2027": ("https://linhco.vn/tet-2027/", "Lịch Tết, giờ tốt, tuổi xông đất 2027")}
+             "Tết Đinh Mùi 2027": ("https://linhco.vn/tet-2027/", "Lịch Tết, giờ tốt, tuổi xông đất 2027"),
+             "Xem ngày": ("https://linhco.vn/lich/chon-ngay/", "Chọn ngày tốt theo việc và tuổi"),
+             "Văn khấn": ("https://linhco.vn/van-khan/", "Văn khấn đầy đủ các dịp"),
+             "Phong thủy": ("https://linhco.vn/phong-thuy/huong-hop-tuoi/", "Xem hướng hợp tuổi"),
+             "Số đẹp": ("https://linhco.vn/xem-tuoi/so-dep/", "Chấm điểm số điện thoại, biển số")}
 
 
 def link_dich(res):
     """(đường dẫn, lời dẫn) cho dòng link đầu mô tả YouTube."""
     d = res["day"]
     if d.get("topic"):
-        return LINK_NHOM.get(d["group"], ("https://linhco.vn/", "Lịch âm, tử vi, giải mộng"))
+        return d.get("link") or LINK_NHOM.get(d["group"], ("https://linhco.vn/", "Lịch âm, tử vi, giải mộng"))
     if d.get("le"):
         return ("https://linhco.vn/", "Lịch âm, giờ hoàng đạo mỗi ngày")
     s = d["solar"]
