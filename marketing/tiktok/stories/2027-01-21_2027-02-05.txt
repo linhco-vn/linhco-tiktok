@@ -1,0 +1,145 @@
+# Câu chuyện video lịch hằng ngày, 21/1 – 5/2/2027 (tháng Chạp, chuẩn bị Tết).
+# Định dạng: "### NGÀY: YYYY-MM-DD", "TIÊU ĐỀ: …", rồi mỗi dòng "CẢNH [nhãn]: lời đọc".
+# Nhãn: mở đầu, chuyện, giờ tốt, nên làm, nên tránh, tuổi xung, hướng, kết.
+# Số liệu lịch đã đối chiếu dữ liệu linhco.vn. Video lễ (30/1 ông Công ông Táo) nằm riêng trong dac-biet-2027.txt.
+
+### NGÀY: 2027-01-21
+TIÊU ĐỀ: Nguyệt Kỵ gặp chữ Bế
+CẢNH [mở đầu]: Mười bốn tháng Chạp, ngày Nguyệt Kỵ, lịch lại ghi chữ Bế, đóng lại.
+CẢNH [chuyện]: Mùng năm, mười bốn, hai mươi ba là ba ngày Nguyệt Kỵ trong tháng, dân gian ngại khởi sự việc lớn.
+CẢNH [chuyện]: Ngày Canh Tý, sao Thiên Hình hắc đạo, trực Bế hợp với việc kết thúc, khép lại.
+CẢNH [chuyện]: Hôm nay hợp để làm cho xong việc cũ: trả nốt món nợ nhỏ, chốt sổ, sửa lại chỗ hỏng trong nhà.
+CẢNH [chuyện]: Còn mở hàng, đi xa hay nhận chức mới thì để ngày khác.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
+CẢNH [nên làm]: Nên đắp đê, lấp hố, sửa tường, làm cho xong việc dang dở.
+CẢNH [nên tránh]: Tránh khai trương, xuất hành, nhậm chức.
+CẢNH [tuổi xung]: Ngày Canh Tý xung tuổi Ngọ.
+CẢNH [kết]: Trước Tết, bạn còn việc gì phải làm cho xong? Bình luận nhé!
+
+### NGÀY: 2027-01-22
+TIÊU ĐỀ: Rằm cuối cùng của năm
+CẢNH [mở đầu]: Hôm nay là Rằm tháng Chạp, ngày rằm cuối cùng của năm âm lịch!
+CẢNH [chuyện]: Nhiều nhà thắp hương, dâng hoa quả, cảm ơn một năm bình an trước khi bước vào những ngày bận rộn nhất.
+CẢNH [chuyện]: Ngày Tân Sửu, sao Chu Tước hắc đạo, nhưng trực Kiến là chữ khởi đầu, hợp xuất hành, gặp gỡ.
+CẢNH [chuyện]: Mâm cúng rằm không cần cầu kỳ: nén hương, đĩa quả, bình hoa, lòng thành là đủ.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Tỵ, chín đến mười một giờ sáng, và giờ Thân, ba đến năm giờ chiều.
+CẢNH [nên làm]: Nên xuất hành, khai trương, cưới hỏi, nhậm chức.
+CẢNH [nên tránh]: Tránh động thổ, đào giếng, an táng.
+CẢNH [tuổi xung]: Ngày Tân Sửu xung tuổi Mùi.
+CẢNH [kết]: Rằm tháng Chạp nhà bạn cúng gì? Kể cho mình nghe nhé!
+
+### NGÀY: 2027-01-23
+TIÊU ĐỀ: Tủ vàng gặp chữ Trừ
+CẢNH [mở đầu]: Ngày hoàng đạo Kim Quỹ, trực Trừ: ngày đẹp để dọn nhà đón Tết!
+CẢNH [chuyện]: Kim Quỹ nghĩa là tủ vàng, sao hoàng đạo gắn với của cải, tích trữ.
+CẢNH [chuyện]: Trực Trừ là chữ của bỏ đi cái cũ: dọn dẹp, chữa bệnh, bỏ thói quen xấu.
+CẢNH [chuyện]: Cuối tuần này, lau bàn thờ, giặt rèm, dọn tủ là vừa khớp với lịch.
+CẢNH [chuyện]: Cưới hỏi, khai trương hay đi xa thì lịch dặn chọn ngày khác.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Mùi, một đến ba giờ chiều.
+CẢNH [nên làm]: Nên dọn dẹp, chữa bệnh, cúng giải hạn, bỏ thói xấu.
+CẢNH [nên tránh]: Tránh cưới hỏi, khai trương, đi xa.
+CẢNH [tuổi xung]: Ngày Nhâm Dần xung tuổi Thân.
+CẢNH [kết]: Nhà bạn dọn Tết chưa, hay để sát ngày mới dọn? Bình luận nhé!
+
+### NGÀY: 2027-01-24
+TIÊU ĐỀ: Chủ Nhật sắm Tết
+CẢNH [mở đầu]: Chủ Nhật hoàng đạo, trực Mãn, chữ đầy đủ: hợp đi sắm Tết, nhập hàng!
+CẢNH [chuyện]: Kim Đường là nhà vàng, sao hoàng đạo sáng sủa, hợp với việc cầu tài.
+CẢNH [chuyện]: Trực Mãn là đầy, hợp cúng tế, mở kho, nhập hàng.
+CẢNH [chuyện]: Người buôn bán hay chọn những ngày như hôm nay để nhập hàng Tết cho đủ đầy.
+CẢNH [chuyện]: Kiện tụng hay nhận chức mới thì lịch khuyên để dịp khác.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
+CẢNH [nên làm]: Nên cầu tài, cúng tế, mở kho, nhập hàng.
+CẢNH [nên tránh]: Tránh kiện tụng, nhậm chức, chữa bệnh.
+CẢNH [tuổi xung]: Ngày Quý Mão xung tuổi Dậu.
+CẢNH [kết]: Món đầu tiên bạn sắm cho Tết năm nay là gì? Bình luận nhé!
+
+### NGÀY: 2027-01-25
+TIÊU ĐỀ: Tam Nương đầu tuần
+CẢNH [mở đầu]: Mười tám tháng Chạp trùng Tam Nương, việc lớn nên cân nhắc.
+CẢNH [chuyện]: Mùng ba, mùng bảy, mười ba, mười tám, hai hai, hai bảy là sáu ngày Tam Nương mỗi tháng.
+CẢNH [chuyện]: Ngày Giáp Thìn, sao Bạch Hổ hắc đạo, trực Bình, hợp với việc thường ngày.
+CẢNH [chuyện]: Đi làm, mua sắm nhỏ, sửa lại đồ trong nhà vẫn bình thường.
+CẢNH [chuyện]: Cưới hỏi, ký hợp đồng lớn thì người xưa chờ qua ngày này.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Thân, ba đến năm giờ chiều.
+CẢNH [nên làm]: Hợp với việc thường ngày, giao dịch nhỏ, sửa sang.
+CẢNH [nên tránh]: Việc trọng đại nên chọn ngày khác.
+CẢNH [tuổi xung]: Ngày Giáp Thìn xung tuổi Tuất.
+CẢNH [kết]: Bạn có kiêng ngày Tam Nương không? Bình luận cho mình biết nhé!
+
+### NGÀY: 2027-01-26
+TIÊU ĐỀ: Mùa cưới cuối năm
+CẢNH [mở đầu]: Ngọc Đường hoàng đạo, trực Định: ngày đẹp cho cưới hỏi, ký kết!
+CẢNH [chuyện]: Ngọc Đường là nhà ngọc, sao hoàng đạo sáng sủa, việc vui dễ thuận.
+CẢNH [chuyện]: Trực Định là chữ vững vàng, hợp cưới hỏi, ký kết, nhập học, mua bán.
+CẢNH [chuyện]: Tháng Chạp là mùa cưới, nhiều đôi chọn cưới trước Tết để cùng nhau đón năm mới.
+CẢNH [chuyện]: Kiện tụng hay đi xa thì lịch khuyên để dịp khác.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
+CẢNH [nên làm]: Nên cưới hỏi, ký kết, nhập học, mua bán.
+CẢNH [nên tránh]: Tránh kiện tụng, xuất hành xa.
+CẢNH [tuổi xung]: Ngày Ất Tỵ xung tuổi Hợi.
+CẢNH [kết]: Tháng này bạn đi mấy đám cưới rồi? Bình luận một con số nhé!
+
+### NGÀY: 2027-01-27
+TIÊU ĐỀ: Ngày Chấp, giữ việc cho chắc
+CẢNH [mở đầu]: Hắc đạo Thiên Lao, nhưng trực Chấp lại hợp xây sửa, trồng cây.
+CẢNH [chuyện]: Thiên Lao là sao hắc đạo, dân gian ngại xuất hành, dời nhà hôm nay.
+CẢNH [chuyện]: Trực Chấp là chữ nắm giữ, vun trồng, hợp xây dựng, trồng cây, tuyển người.
+CẢNH [chuyện]: Sửa nốt bức tường, sơn lại cánh cửa hay trồng thêm chậu cây đón Tết đều hợp.
+CẢNH [chuyện]: Chuyển nhà hay đi xa thì để ngày khác.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
+CẢNH [nên làm]: Nên xây dựng, trồng cây, tuyển người, sửa nhà.
+CẢNH [nên tránh]: Tránh xuất hành, dời nhà, mở kho.
+CẢNH [tuổi xung]: Ngày Bính Ngọ xung tuổi Tý.
+CẢNH [kết]: Tết này nhà bạn chơi cây gì? Đào, quất hay mai? Bình luận nhé!
+
+### NGÀY: 2027-01-28
+TIÊU ĐỀ: Ngày Phá, bỏ đồ cũ
+CẢNH [mở đầu]: Trực Phá: ngày hợp nhất trong tháng để bỏ đồ cũ, đồ hỏng trước Tết!
+CẢNH [chuyện]: Ngày Đinh Mùi, sao Huyền Vũ hắc đạo, việc vui lớn nên tránh.
+CẢNH [chuyện]: Trực Phá là chữ phá bỏ, hợp phá dỡ nhà cũ, dọn bỏ đồ hỏng.
+CẢNH [chuyện]: Quần áo cũ, đồ vỡ, giấy tờ hết dùng: dọn đi cho nhà thoáng đón năm mới.
+CẢNH [chuyện]: Cưới hỏi, khai trương, ký kết thì lịch khuyên chọn ngày khác.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Tỵ, chín đến mười một giờ sáng, và giờ Thân, ba đến năm giờ chiều.
+CẢNH [nên làm]: Nên phá dỡ nhà cũ, dọn bỏ đồ hỏng.
+CẢNH [nên tránh]: Tránh cưới hỏi, khai trương, ký kết, việc lớn.
+CẢNH [tuổi xung]: Ngày Đinh Mùi xung tuổi Sửu.
+CẢNH [kết]: Món đồ cũ nào bạn tiếc mãi không nỡ bỏ? Bình luận nhé!
+
+### NGÀY: 2027-01-29
+TIÊU ĐỀ: Lau nhà Tết, cẩn thận chỗ cao
+CẢNH [mở đầu]: Hôm nay trùng Tam Nương, trực Nguy: dọn Tết thì cẩn thận chỗ cao!
+CẢNH [chuyện]: Hai mươi hai tháng Chạp là ngày Tam Nương thứ năm trong tháng.
+CẢNH [chuyện]: Ngày có sao Tư Mệnh hoàng đạo, hợp cúng lễ, cầu an, làm việc thiện.
+CẢNH [chuyện]: Trực Nguy là chữ nguy hiểm, lịch dặn tránh leo cao, đi sông nước, việc mạo hiểm.
+CẢNH [chuyện]: Lau quạt trần, tháo rèm, treo đèn Tết thì nhớ có người giữ thang nhé.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Mùi, một đến ba giờ chiều.
+CẢNH [nên làm]: Nên cúng lễ, cầu an, làm việc thiện.
+CẢNH [nên tránh]: Tránh leo cao, đi sông nước, việc mạo hiểm.
+CẢNH [tuổi xung]: Ngày Mậu Thân xung tuổi Dần.
+CẢNH [kết]: Gửi video này cho người hay trèo cao dọn nhà trong gia đình bạn nhé!
+
+### NGÀY: 2027-01-30
+TIÊU ĐỀ: Hai mươi ba tháng Chạp
+CẢNH [mở đầu]: Hai mươi ba tháng Chạp, ngày tiễn ông Công ông Táo về trời!
+CẢNH [chuyện]: Hôm nay cũng là ngày Nguyệt Kỵ, và sao Câu Trận hắc đạo.
+CẢNH [chuyện]: Bù lại, trực Thành là chữ thành tựu, lịch ghi hợp khai trương, cưới hỏi, nhập trạch.
+CẢNH [chuyện]: Nhiều nhà cúng ông Táo từ sáng, xong trước giờ Ngọ.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
+CẢNH [nên làm]: Nên khai trương, cưới hỏi, nhập trạch, ký kết.
+CẢNH [nên tránh]: Tránh kiện tụng, tranh chấp.
+CẢNH [tuổi xung]: Ngày Kỷ Dậu xung tuổi Mão.
+CẢNH [kết]: Nhà bạn thả cá chép ở đâu? Bình luận nhé!
+
+### NGÀY: 2027-01-31
+TIÊU ĐỀ: Rồng xanh gặp chữ Thu
+CẢNH [mở đầu]: Chủ Nhật cuối tháng Một, Thanh Long hoàng đạo gặp trực Thu: ngày hợp thu về!
+CẢNH [chuyện]: Thanh Long là rồng xanh phương Đông, sao đứng đầu vòng thần ngày.
+CẢNH [chuyện]: Trực Thu là chữ của mùa gặt: thu hoạch, thu nợ, nhập hàng, cất giữ.
+CẢNH [chuyện]: Sát Tết, đây là lúc thu tiền hàng, cất giữ đồ Tết cho gọn.
+CẢNH [chuyện]: Khai trương hay đi xa thì lịch dặn để dịp khác.
+CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Thân, ba đến năm giờ chiều.
+CẢNH [nên làm]: Nên thu hoạch, thu nợ, nhập hàng, cất giữ.
+CẢNH [nên tránh]: Tránh khai trương, an táng, đi xa.
+CẢNH [tuổi xung]: Ngày Canh Tuất xung tuổi Thìn.
+CẢNH [kết]: Còn bao nhiêu việc nữa là nhà bạn xong Tết? Bình luận nhé!

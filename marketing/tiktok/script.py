@@ -308,7 +308,7 @@ def cau_hoi(d, do, avoid, bo=None):
     Ngày còn lại: hỏi việc nên TRÁNH đầu tiên. Không có việc nào hỏi được thì giữ câu tìm kiếm cũ."""
     l = d["lunar"]
     if not l.get("leap") and (l["day"] in (1, 15) or (l["day"], l["month"]) in LE_AM):
-        dip = (ngay_le(d) or [""])[0]
+        dip = {(23, 12): "cúng ông Táo"}.get((l["day"], l["month"])) or (ngay_le(d) or [""])[0]  # tên dài thì gọi gọn
         if dip and len(dip) <= 26:
             return f"{dip[:1].upper() + dip[1:]}: nên làm gì?"
     tot = d["hoangDao"] and not d.get("tamNuong") and not d.get("nguyetKy")
