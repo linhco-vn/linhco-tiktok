@@ -163,9 +163,9 @@ def build(d: dict, le=False) -> dict:
             return {"day": d, "lines": lines, "images": imgs, "title": title, "caption": cap}
         else:  # dòng đầu mô tả khớp cách người xem gõ tìm: "hôm nay ngày ... nên làm gì"
             s = d["solar"]
-            hook = (f"Lịch âm hôm nay {d['weekday']} {s['day']}/{s['month']}/{s['year']}: nên làm gì, kiêng gì? "
-                    + title + ("" if title[-1:] in ".!?…" else "."))
-        return {"day": d, "lines": lines, "images": imgs, "title": title,
+            hoi = lines[0]["title"]
+            hook = f"Lịch âm hôm nay {d['weekday']} {s['day']}/{s['month']}/{s['year']}. {hoi} {lines[0]['sub'].split('. ', 1)[-1]}"
+        return {"day": d, "lines": lines, "images": imgs, "title": title, **({} if le else {"hoi": lines[0]["title"]}),
                 "caption": caption(d, hook, hours, do, avoid)}
     return build_template(d)
 
@@ -204,18 +204,9 @@ def de_hieu(items, n):
 
 
 # Ngày lễ lớn trong năm, đọc ở đầu video lịch hằng ngày (chỉ nêu tên, không kể chuyện: chuyện để video lễ riêng).
-LE_DUONG = {
-    (1, 1): "Tết Dương lịch", (9, 1): "Ngày Học sinh, Sinh viên Việt Nam", (3, 2): "Ngày thành lập Đảng Cộng sản Việt Nam",
-    (14, 2): "Lễ Tình nhân", (14, 3): "Ngày Valentine Trắng", (27, 2): "Ngày Thầy thuốc Việt Nam", (8, 3): "Ngày Quốc tế Phụ nữ",
-    (26, 3): "Ngày thành lập Đoàn Thanh niên Cộng sản Hồ Chí Minh",
-    (30, 4): "Ngày Giải phóng miền Nam, thống nhất đất nước", (1, 5): "Ngày Quốc tế Lao động",
-    (7, 5): "Ngày chiến thắng Điện Biên Phủ", (19, 5): "Ngày sinh Chủ tịch Hồ Chí Minh", (1, 6): "Ngày Quốc tế Thiếu nhi",
-    (21, 6): "Ngày Báo chí Cách mạng Việt Nam", (28, 6): "Ngày Gia đình Việt Nam", (27, 7): "Ngày Thương binh, Liệt sĩ",
-    (19, 8): "Ngày Cách mạng Tháng Tám", (2, 9): "Quốc khánh", (10, 10): "Ngày Giải phóng Thủ đô",
-    (13, 10): "Ngày Doanh nhân Việt Nam", (20, 10): "Ngày Phụ nữ Việt Nam", (20, 11): "Ngày Nhà giáo Việt Nam",
-    (23, 11): "Ngày Di sản Văn hóa Việt Nam", (19, 12): "Ngày Toàn quốc kháng chiến",
-    (22, 12): "Ngày thành lập Quân đội nhân dân Việt Nam", (24, 12): "Đêm Giáng sinh", (25, 12): "Lễ Giáng sinh",
-}
+# Số liệu YouTube 12/2026: video lịch ghép lễ Tây, ngày kỷ niệm (Giáng sinh…) bị xem ít hẳn. Người xem đến để biết
+# hôm nay nên làm gì, kiêng gì, nên video lịch chỉ nhắc dịp gắn với lịch âm, cúng bái; dương lịch chỉ giữ Tết Dương lịch.
+LE_DUONG = {(1, 1): "Tết Dương lịch"}
 LE_AM = {  # (ngày, tháng) âm lịch, chỉ tháng thường (không nhuận)
     (1, 1): "Mùng Một Tết Nguyên đán", (2, 1): "Mùng Hai Tết", (3, 1): "Mùng Ba Tết", (15, 1): "Tết Nguyên tiêu, Rằm tháng Giêng",
     (3, 3): "Tết Hàn thực", (10, 3): "Giỗ Tổ Hùng Vương", (15, 4): "Lễ Phật đản", (5, 5): "Tết Đoan ngọ",
@@ -542,7 +533,9 @@ def youtube(res):
         tags = ["linhco.vn", d["group"].lower(), "văn hóa việt", "lịch âm", res["title"].lower()]
     else:
         s, l = d["solar"], d["lunar"]
-        story = res.get("title") or first
+        # Đuôi tiêu đề là câu hỏi thực dụng (video lịch xem nhiều nhất 12/2026: "Hôm nay hợp làm việc gì?",
+        # "Thứ Sáu nên làm gì, kiêng gì?"); tên chuyện kể kiểu "Giáng sinh và chữ Thu" kéo view xuống.
+        story = res.get("hoi") or res.get("title") or first
         title = f"Lịch Âm {s['day']:02d}/{s['month']:02d}/{s['year']} – {l['day']}/{l['month']} Âm Lịch, Giờ Hoàng Đạo | {story}"
         if len(title) > 92:
             title = f"Lịch Âm {s['day']:02d}/{s['month']:02d}/{s['year']} – {l['day']}/{l['month']} Âm, Giờ Hoàng Đạo"

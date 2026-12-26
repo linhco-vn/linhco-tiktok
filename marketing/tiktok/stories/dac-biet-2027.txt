@@ -1,48 +1,6 @@
 # Kịch bản VIDEO NGÀY LỄ năm 2027 (video thứ hai, làm thêm bên cạnh video lịch hằng ngày, không thay thế).
 # Ảnh của video lễ để ở assets/le/<ngày>/. Video CHỈ kể sự kiện: không có phần lịch (giờ tốt, nên làm, tuổi xung…).
 
-### NGÀY: 2027-02-03
-TIÊU ĐỀ: 97 năm, bắt đầu từ một hội nghị bí mật
-CẢNH [mở đầu]: 97 năm trước, ở Hương Cảng, một hội nghị bí mật đã làm thay đổi vận mệnh dân tộc Việt Nam.
-CẢNH [chuyện]: Đầu thế kỷ hai mươi, đất nước chìm trong cảnh mất nước. Nhiều phong trào yêu nước nổ ra, nhưng lần lượt thất bại vì chưa tìm được con đường đúng.
-CẢNH [chuyện]: Ngày 5/6/1911, từ bến Nhà Rồng, người thanh niên Nguyễn Tất Thành rời Tổ quốc, ra đi tìm đường cứu nước.
-CẢNH [chuyện]: Tháng 12 năm 1920, tại Đại hội Tours ở Pháp, Nguyễn Ái Quốc bỏ phiếu tán thành gia nhập Quốc tế Cộng sản, trở thành một trong những người sáng lập Đảng Cộng sản Pháp.
-CẢNH [chuyện]: Năm 1922, Người cùng các chiến sĩ thuộc địa ra tờ báo Le Paria, Người cùng khổ, tố cáo tội ác của chủ nghĩa thực dân.
-CẢNH [chuyện]: Ở Quảng Châu, Người mở lớp huấn luyện cho thanh niên yêu nước. Những bài giảng ấy được in thành cuốn Đường Kách mệnh năm 1927.
-CẢNH [chuyện]: Tháng 3 năm 1929, chi bộ cộng sản đầu tiên ở Việt Nam ra đời tại một ngôi nhà nhỏ trên phố Hàm Long, Hà Nội. Ngay trong năm ấy, ba tổ chức cộng sản lần lượt xuất hiện.
-CẢNH [chuyện]: Đầu năm 1930, tại Cửu Long, Hương Cảng, Nguyễn Ái Quốc chủ trì hội nghị hợp nhất các tổ chức cộng sản, thành lập Đảng Cộng sản Việt Nam. Ngày 3/2 sau này được chọn làm ngày kỷ niệm thành lập Đảng.
-CẢNH [chuyện]: Ngay năm 1930, phong trào Xô viết Nghệ Tĩnh bùng lên. Những đoàn người cầm cờ đỏ đứng dậy đấu tranh.
-CẢNH [chuyện]: Ngày 28/1/1941, sau 30 năm xa Tổ quốc, Người trở về Pác Bó, Cao Bằng.
-CẢNH [chuyện]: Tháng 5 năm 1941, Mặt trận Việt Minh ra đời, tập hợp mọi người Việt Nam yêu nước.
-CẢNH [chuyện]: Ngày 19/8/1945, cuộc mít tinh trước Nhà hát Lớn trở thành cuộc khởi nghĩa giành chính quyền ở Hà Nội.
-CẢNH [chuyện]: Ngày 2/9/1945, tại Quảng trường Ba Đình, Chủ tịch Hồ Chí Minh đọc bản Tuyên ngôn Độc lập, khai sinh nước Việt Nam Dân chủ Cộng hòa.
-CẢNH [chuyện]: Chín năm kháng chiến chống Pháp. Những đoàn xe đạp thồ của dân công nối dài lên Điện Biên.
-CẢNH [chuyện]: Ngày 7/5/1954, chiến dịch Điện Biên Phủ toàn thắng.
-CẢNH [chuyện]: Ngày 10/10/1954, những đoàn quân tiến về tiếp quản Thủ đô.
-CẢNH [chuyện]: Người Hà Nội đổ ra đường, cờ hoa rợp phố đón đoàn quân trở về.
-CẢNH [chuyện]: Đất nước tạm chia hai miền. Từ năm 1959, con đường Trường Sơn được mở xuyên qua núi rừng.
-CẢNH [chuyện]: Những đoàn xe vượt bom đạn, chở người và vũ khí vào chi viện cho miền Nam.
-CẢNH [chuyện]: Trưa 30/4/1975, xe tăng húc đổ cổng Dinh Độc Lập. Đất nước thống nhất.
-CẢNH [chuyện]: Sau chiến tranh là những năm tháng khó khăn. Thời bao cấp, nhiều gia đình sống bằng tem phiếu, xếp hàng mua từng cân gạo.
-CẢNH [chuyện]: Tháng 12 năm 1986, Đại hội Đảng lần thứ sáu quyết định đường lối Đổi mới.
-CẢNH [chuyện]: Nền kinh tế bắt đầu chuyển mình, đời sống người dân dần đổi khác.
-CẢNH [chuyện]: Hôm nay, những khu đô thị mới mọc lên, đất nước bước vào chặng đường phát triển mới.
-CẢNH [chuyện]: Từ hội nghị nhỏ năm ấy, đã 97 năm trôi qua.
-CẢNH [kết]: Mừng 97 năm ngày thành lập Đảng Cộng sản Việt Nam, 3/2/1930 – 3/2/2027. Lưu video này để nhớ ngày 3/2. Lịch âm mỗi ngày có tại linhco.vn.
-
-### NGÀY: 2027-01-01
-TIÊU ĐỀ: Chào năm 2027
-CẢNH [mở đầu]: Chào năm 2027! Hôm nay thứ Sáu, ngày đầu tiên của năm mới dương lịch.
-CẢNH [chuyện]: Tết Dương lịch năm nay rơi vào thứ Sáu, nhiều người được nghỉ liền ba ngày cuối tuần.
-CẢNH [chuyện]: Với nhiều người, đây là lúc mở cuốn sổ mới, viết ra những dự định đầu tiên của năm.
-CẢNH [chuyện]: Theo âm lịch, hôm nay mới là ngày 24 tháng mười một năm Bính Ngọ. Còn hơn một tháng nữa mới đến Tết Nguyên đán.
-CẢNH [chuyện]: Tết Đinh Mùi rơi vào thứ Bảy, ngày 6 tháng 2. Năm nay tháng Chạp chỉ có 29 ngày, nên không có ngày 30 Tết.
-CẢNH [chuyện]: Ông Công ông Táo về trời vào thứ Bảy, ngày 30 tháng 1 dương lịch.
-CẢNH [chuyện]: Từ hôm nay, nhiều gia đình bắt đầu tính chuyện dọn dẹp, sắm sửa, lên kế hoạch về quê ăn Tết.
-CẢNH [chuyện]: Ông bà ta tin rằng khởi đầu thuận thì cả năm thuận. Một lời chào vui vẻ, một bữa cơm ấm đã là khởi đầu đẹp.
-CẢNH [chuyện]: Năm mới, hãy đặt một mong ước nhỏ nhưng làm được: ngủ sớm hơn, gọi về nhà nhiều hơn, đọc thêm một cuốn sách.
-CẢNH [kết]: Linh Cơ chúc bạn năm 2027 bình an, mạnh khỏe, mọi điều như ý. Theo dõi kênh để không lỡ các mốc Tết sắp tới nhé!
-
 ### NGÀY: 2027-01-30
 TIÊU ĐỀ: Hôm nay tiễn ông Công ông Táo về trời
 CẢNH [mở đầu]: Hôm nay 23 tháng Chạp, ngày tiễn ông Công ông Táo về trời. Nhà bạn đã chuẩn bị mâm cúng chưa?
@@ -82,17 +40,6 @@ CẢNH [chuyện]: Mâm cỗ Tết miền Bắc có bánh chưng, giò lụa, d�
 CẢNH [chuyện]: Nhiều người chọn giờ tốt, hướng tốt để xuất hành, đi lễ chùa đầu năm, cầu một năm bình an.
 CẢNH [kết]: Giờ xuất hành và hướng tốt ngày mùng Một có tại linhco.vn. Linh Cơ kính chúc bạn năm Đinh Mùi an khang, thịnh vượng!
 
-### NGÀY: 2027-02-14
-TIÊU ĐỀ: Valentine năm nay trùng mùng 9 Tết
-CẢNH [mở đầu]: Hôm nay 14 tháng 2, Lễ Tình nhân. Năm nay lại trùng mùng 9 Tết, ngày vía Ngọc Hoàng!
-CẢNH [chuyện]: Theo dân gian, mùng 9 tháng Giêng là ngày vía Ngọc Hoàng Thượng đế. Nhiều người đi lễ cầu bình an.
-CẢNH [chuyện]: Còn ngày Valentine bắt nguồn từ phương Tây, gắn với tên thánh Valentine, nay đã thành ngày bày tỏ yêu thương ở khắp nơi.
-CẢNH [chuyện]: Ở Việt Nam, Valentine không chỉ dành cho các đôi yêu nhau. Nhiều người tặng hoa cho mẹ, cho vợ, cho người thân.
-CẢNH [chuyện]: Năm nay, ngày yêu thương rơi giữa những ngày Tết, khi gia đình vẫn còn đông đủ.
-CẢNH [chuyện]: Món quà đẹp nhất có khi chỉ là cùng nhau đi lễ đầu năm, một bữa cơm chung, một lời cảm ơn chân thành.
-CẢNH [chuyện]: Ở Nhật Bản, Hàn Quốc còn có Valentine Trắng ngày 14 tháng 3, để người nhận quà đáp lại.
-CẢNH [kết]: Chúc bạn một ngày Valentine ấm áp và năm mới nhiều yêu thương. Văn khấn mùng 9 có tại linhco.vn.
-
 ### NGÀY: 2027-02-20
 TIÊU ĐỀ: Lễ quanh năm không bằng Rằm tháng Giêng
 CẢNH [mở đầu]: Hôm nay là Rằm tháng Giêng, Tết Nguyên tiêu, đêm trăng tròn đầu tiên của năm Đinh Mùi.
@@ -104,13 +51,3 @@ CẢNH [chuyện]: Rằm tháng Giêng cũng là Ngày thơ Việt Nam. Từ nă
 CẢNH [chuyện]: Dưới trăng rằm, người ta đọc thơ, thả đèn, chúc nhau một năm tròn đầy như trăng.
 CẢNH [kết]: Văn khấn Rằm tháng Giêng có tại linhco.vn. Chúc bạn và gia đình một năm tròn đầy, an vui!
 
-### NGÀY: 2027-02-27
-TIÊU ĐỀ: Lương y như từ mẫu
-CẢNH [mở đầu]: Hôm nay 27 tháng 2, Ngày Thầy thuốc Việt Nam. Bạn đã gửi lời cảm ơn đến ai chưa?
-CẢNH [chuyện]: Ngày 27 tháng 2 năm 1955, Chủ tịch Hồ Chí Minh gửi thư cho Hội nghị cán bộ ngành y tế.
-CẢNH [chuyện]: Trong thư, Người căn dặn: lương y phải như từ mẫu, người thầy thuốc phải thương người bệnh như mẹ hiền thương con.
-CẢNH [chuyện]: Từ đó, ngày 27 tháng 2 trở thành Ngày Thầy thuốc Việt Nam.
-CẢNH [chuyện]: Y học Việt Nam có những bậc thầy lớn, như danh y Hải Thượng Lãn Ông Lê Hữu Trác, người để lại bộ sách y học đồ sộ và những lời dạy về y đức.
-CẢNH [chuyện]: Hôm nay, các bác sĩ, điều dưỡng vẫn trực đêm, vẫn lên vùng cao, vẫn ở bên người bệnh lúc khó khăn nhất.
-CẢNH [chuyện]: Một lời cảm ơn, một bó hoa, hay đơn giản là tin tưởng và đến khám đúng hẹn, cũng là cách trân trọng họ.
-CẢNH [kết]: Linh Cơ kính chúc các thầy thuốc luôn mạnh khỏe, bình an. Lưu video để nhớ ngày 27/2 nhé!
