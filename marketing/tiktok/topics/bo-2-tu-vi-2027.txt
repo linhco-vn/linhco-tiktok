@@ -130,21 +130,21 @@ CẢNH [kết]: Bạn sinh năm nào? Nhập năm sinh và giới tính trên li
 NHÓM: 12 con giáp
 TIÊU ĐỀ: Tuổi Thìn 1964 và 2000 phạm Kim Lâu, nam 1988 dễ hao tiền
 CẢNH [mở đầu]: Tuổi Thìn năm 2027: sinh 1964 và 2000 phạm Kim Lâu; nam 1988 dễ hao tiền. Bạn sinh năm nào?
-ẢNH: Con rồng vàng uốn lượn chạm trổ trên nền đỏ rực rỡ ngày xuân.
+ẢNH: Rồng vàng cận cảnh trên nền đỏ rực, tạo cảm giác nổi bật cho ảnh bìa.
 CẢNH [chuyện]: Tin vui trước: tuổi Thìn năm 2027 không gặp Tam Tai.
-ẢNH: Lư hương đồng cổ tỏa làn khói trầm thơm nhẹ trong gian thờ.
+ẢNH: Người đàn ông bên bến sông thở phào dưới nắng đẹp, không khí nhẹ nhõm.
 CẢNH [chuyện]: Giờ xem từng năm sinh, nam nữ khác nhau.
-ẢNH: Mâm ngũ quả và đĩa hoa tươi dâng cúng ngày đầu năm.
+ẢNH: Một người đàn ông và một người phụ nữ đứng cạnh nhau trong sân nhà ngày Tết.
 CẢNH [chuyện]: Tuổi Giáp Thìn 1964: nam gặp sao La Hầu, cẩn trọng lời nói, thị phi; nữ gặp sao Kế Đô, đề phòng buồn phiền, thị phi.
-ẢNH: Góc hiên nhà cổ với cành đào thắm và đôi câu đối đỏ.
+ẢNH: Vợ chồng lớn tuổi mang vẻ lo lắng, phía sau là cảnh bàn tán và căng thẳng.
 CẢNH [chuyện]: Tuổi Giáp Thìn năm 2027 phạm Kim Lâu, dân gian khuyên nên kiêng kỵ chuyện làm nhà hay cưới hỏi.
-ẢNH: Ngôi nhà ba gian mái ngói đỏ bên rặng tre thanh bình.
+ẢNH: Hai vợ chồng băn khoăn trước nền móng nhà mới và các mâm lễ màu đỏ.
 CẢNH [chuyện]: Tuổi Mậu Thìn 1988: nam gặp sao Thái Bạch, dễ hao tiền, chi tiêu cẩn trọng; nữ gặp sao Thái Âm, tài lộc và danh tiếng tốt.
-ẢNH: Phố cổ nhộn nhịp người đi sắm lễ xuân, cờ hoa rực rỡ.
+ẢNH: Người đàn ông cầm ví rỗng bên hóa đơn, còn người phụ nữ vui vẻ nhận quà cùng gia đình.
 CẢNH [chuyện]: Tuổi Canh Thìn 2000: nam gặp sao La Hầu, cẩn trọng giấy tờ; nữ gặp sao Kế Đô, đề phòng thị phi. Cũng phạm Kim Lâu, cưới hỏi nên xem kỹ.
-ẢNH: Người trẻ đi lễ chùa đầu năm, tay nâng cành lộc xuân.
+ẢNH: Đôi bạn trẻ xem giấy tờ trống trước nền móng nhà, phía xa có người xì xào.
 CẢNH [kết]: Bạn sinh năm nào? Nhập năm sinh và giới tính trên linhco.vn để biết sao của riêng mình và ngày cúng sao hằng tháng nhé!
-ẢNH: Cổng tam quan cổ kính ngập sắc xuân, rực rỡ đào mai đón Tết.
+ẢNH: Bàn tay cầm điện thoại màn hình trống trong không gian nhà Việt ấm áp ngày Tết.
 
 ### VIDEO: tv27-ti
 NHÓM: 12 con giáp
