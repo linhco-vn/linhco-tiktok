@@ -4,6 +4,7 @@ Mọi số liệu lấy từ day.json (bộ tính chung của app và web); file
 Mỗi dòng có: scene (cảnh hình), sub (phụ đề hiển thị), tts (câu đưa vào giọng đọc).
 Dùng: python script.py day.json > script.json
 """
+import datetime as dt
 import glob
 import json
 import os
@@ -203,6 +204,7 @@ DE_HIEU = [
     (("kiện tụng", "tranh chấp"), "tranh chấp, kiện tụng"),
     (("chữa bệnh",), "khám chữa bệnh"),
     (("dọn dẹp", "dọn bỏ"), "dọn dẹp nhà cửa"),
+    (("dời nhà", "chuyển nhà", "nhập trạch"), "chuyển nhà"),
     (("cầu an", "cúng", "làm việc thiện"), "lễ bái, làm việc thiện"),
     (("nhập học",), "học hành"),
     (("việc mạo hiểm", "leo cao", "sông nước"), "việc mạo hiểm"),
@@ -283,11 +285,24 @@ HOI_VIEC = {
     "bắt đầu việc mới": "bắt đầu việc mới", "nhận việc mới": "nhận việc mới", "việc hỷ": "cưới hỏi",
     "mua bán, ký kết": "ký hợp đồng", "đi xa": "đi xa", "sửa sang nhà cửa": "sửa nhà",
     "khám chữa bệnh": "đi khám bệnh", "dọn dẹp nhà cửa": "dọn dẹp nhà cửa", "học hành": "nhập học",
-    "lễ bái, làm việc thiện": "đi lễ, làm việc thiện",
+    "lễ bái, làm việc thiện": "đi lễ, làm việc thiện", "chuyển nhà": "chuyển nhà",
 }
 
 
-def cau_hoi(d, do, avoid):
+def hoi_hom_qua():
+    """Câu hỏi mở đầu của hôm qua (build.py ghi dữ liệu hôm qua vào tệp, đường dẫn trong biến HOM_QUA), để hôm nay không hỏi lại y hệt."""
+    p = os.environ.get("HOM_QUA")
+    if not p or not os.path.exists(p):
+        return None
+    try:
+        q = json.load(open(p, encoding="utf-8"))
+        tach = lambda x: [v.strip() for v in x.split(",") if v.strip()][:4]
+        return cau_hoi(q, tach(q["shouldDo"]), tach(q["shouldAvoid"]))
+    except Exception:
+        return None
+
+
+def cau_hoi(d, do, avoid, bo=None):
     """Câu hỏi mở đầu theo dữ liệu ngày. Rằm, mùng Một, ngày lễ âm lịch: hỏi theo dịp đó.
     Ngày tốt (hoàng đạo, không Tam Nương): hỏi việc HỢP đầu tiên (câu trả lời là "có").
     Ngày còn lại: hỏi việc nên TRÁNH đầu tiên. Không có việc nào hỏi được thì giữ câu tìm kiếm cũ."""
@@ -297,10 +312,16 @@ def cau_hoi(d, do, avoid):
         if dip and len(dip) <= 26:
             return f"{dip[:1].upper() + dip[1:]}: nên làm gì?"
     tot = d["hoangDao"] and not d.get("tamNuong") and not d.get("nguyetKy")
+    s = d["solar"]
+    so_ngay = dt.date(s["year"], s["month"], s["day"]).toordinal()
     for nhom in ((do, avoid) if tot else (avoid,)):
-        for v in de_hieu(nhom, 2):  # đúng 2 việc câu mở đọc lên, để câu hỏi được trả lời ngay
-            if v in HOI_VIEC:
-                return f"Hôm nay có nên {HOI_VIEC[v]}?"
+        # đúng 2 việc câu mở đọc lên, để câu hỏi được trả lời ngay. Có 2 việc hỏi được thì ngày chẵn/lẻ lấy luân phiên,
+        # để hai ngày liền nhau cùng kiêng một việc (vd 1/1 và 2/1/2027 cùng tránh đi xa) không ra cùng một câu hỏi.
+        hoi = sorted(HOI_VIEC[v] for v in de_hieu(nhom, 2) if v in HOI_VIEC)  # xếp cố định để luân phiên không phụ thuộc thứ tự lịch ghi
+        if bo:  # trùng câu hôm qua thì đổi sang việc khác nếu có
+            hoi = [h for h in hoi if f"Hôm nay có nên {h}?" != bo] or hoi
+        if hoi:
+            return f"Hôm nay có nên {hoi[so_ngay % len(hoi)]}?"
     return "Hôm nay nên làm gì, kiêng gì?"
 
 
@@ -358,7 +379,7 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     k_ket = n_ch if moi else last
     k_bia = n_ch + 1 + len(cards) if moi else 0
     the_img = {k: (n_ch + 1 + i if moi else last) for i, k in enumerate(cards)}
-    hoi = cau_hoi(d, do, avoid)
+    hoi = cau_hoi(d, do, avoid, hoi_hom_qua())
     tl = tra_loi(d, hoi, do, avoid)
     s = d["solar"]
     # Chữ lớn khung đầu (TikTok hay lấy làm ảnh bìa): câu hỏi thẳng vào việc người xem định làm, đọc lên rồi trả lời NGAY.

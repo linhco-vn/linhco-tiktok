@@ -3,6 +3,7 @@
 Dùng: python build.py [YYYY-MM-DD] [--silent]
 Kết quả ở thư mục out/: linhco-YYYY-MM-DD.mp4, kich-ban.txt (kịch bản + mô tả để đăng), script.json.
 """
+import datetime as dt
 import json
 import os
 import subprocess
@@ -30,6 +31,16 @@ def main():
         day_json = os.path.join(OUT, "day.json")
         with open(day_json, "w", encoding="utf-8") as f:
             run(["node", "--experimental-strip-types", os.path.join(HERE, "day.mjs")] + args[:1], stdout=f)
+        # Dữ liệu hôm qua: để câu hỏi mở đầu hôm nay không trùng hôm qua (script.hoi_hom_qua).
+        try:
+            hom_nay = json.load(open(day_json, encoding="utf-8"))["solar"]
+            hq = (dt.date(hom_nay["year"], hom_nay["month"], hom_nay["day"]) - dt.timedelta(days=1)).isoformat()
+            hq_json = os.path.join(OUT, "hom-qua.json")
+            with open(hq_json, "w", encoding="utf-8") as f:
+                run(["node", "--experimental-strip-types", os.path.join(HERE, "day.mjs"), hq], stdout=f)
+            os.environ["HOM_QUA"] = hq_json
+        except Exception as e:
+            print("Không lấy được dữ liệu hôm qua:", e, file=sys.stderr)
         le = "--le" in sys.argv  # video ngày lễ: kịch bản stories/dac-biet-*.txt, ảnh assets/le/
         with open(script_json, "w", encoding="utf-8") as f:
             r = subprocess.run([sys.executable, os.path.join(HERE, "script.py"), day_json] + (["--le"] if le else []), stdout=f)
