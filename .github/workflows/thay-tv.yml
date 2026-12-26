@@ -1,0 +1,59 @@
+name: Thay video tử vi đã hẹn
+# Chạy tay sau khi dựng lại video chủ đề (dung-chu-de.yml): với mỗi cặp ngày:mã,
+#  1. xóa bài đã hẹn mà CHƯA LÊN của video tử vi ngày đó (YouTube riêng tư chưa tới giờ, Facebook chưa công khai),
+#  2. chép video mới từ release chu-de-<mã> vào dang-<ngày> (tv.mp4, tv.txt, tv-yt.json, tv-kb.txt), bỏ hen-tv/xong-tv,
+#  3. hen-gio.yml lượt sau tự tải và hẹn lại 12:00. Bài nào không xóa được thì DỪNG ngày đó, giữ nguyên bản cũ.
+on:
+  workflow_dispatch:
+    inputs:
+      cap:
+        description: "Các cặp ngày:mã cách nhau bởi dấu cách (vd: 2026-12-27:tv27-dan)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dang-bai
+  cancel-in-progress: false
+
+jobs:
+  thay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      CAP: ${{ inputs.cap }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Thay video
+        run: |
+          loi=0
+          for c in $CAP; do
+            [[ "$c" =~ ^(20[0-9]{2}-[0-9]{2}-[0-9]{2}):([a-z0-9][a-z0-9-]{0,23})$ ]] || { echo "::error::Cặp không hợp lệ: $c"; loi=1; continue; }
+            ngay=${BASH_REMATCH[1]}; ma=${BASH_REMATCH[2]}; tag="dang-$ngay"
+            echo "== $ngay ← $ma"
+            rm -rf moi && mkdir moi
+            gh release download "chu-de-$ma" -p video.mp4 -p video.txt -p video-yt.json -D moi || { echo "::error::Chưa có video chu-de-$ma"; loi=1; continue; }
+            gh release view "$tag" --json assets -q '.assets[].name' > assets.txt || { echo "::error::Không có $tag"; loi=1; continue; }
+            ok=1
+            if grep -qx hen-tv.json assets.txt; then
+              gh release download "$tag" -p hen-tv.json -O hen.json --clobber
+              while read -r kenh id; do
+                node tools/xoa_hen.mjs "$kenh" "$id" || ok=0
+              done < <(node -e 'for(const r of JSON.parse(require("fs").readFileSync("hen.json","utf8")))if(r.id)console.log(r.kenh,r.id)')
+            fi
+            if [ "$ok" != 1 ]; then echo "::error::$ngay: có bài không xóa được, giữ nguyên bản cũ"; loi=1; continue; fi
+            cp moi/video.mp4 tv.mp4; cp moi/video.txt tv.txt; cp moi/video.txt tv-kb.txt; cp moi/video-yt.json tv-yt.json
+            gh release upload "$tag" tv.mp4 tv.txt tv-kb.txt tv-yt.json --clobber
+            for f in hen-tv.json xong-tv.txt mail-tv.txt; do if grep -qx "$f" assets.txt; then gh release delete-asset "$tag" "$f" -y; fi; done
+            echo "$ngay: đã thay bằng $ma ($(head -1 tv.txt))"
+          done
+          exit $loi
