@@ -145,6 +145,7 @@ def kich_ban(le=False):
             continue
         txt = open(f, encoding="utf-8").read()
         for block in re.split(r"^### NGÀY: ", txt, flags=re.M)[1:]:
+            block = block.split("\n### ", 1)[0]  # khối "### TIKTOK:" (bản TikTok riêng, dùng chung ảnh) không tính vào
             iso = block.split("\n", 1)[0].strip()
             tieu_de = (re.search(r"^TIÊU ĐỀ: (.*)$", block, re.M) or [None, ""])[1].strip()
             canh = [(k.strip(), t.strip()) for k, t in re.findall(r"^CẢNH \[([^\]]+)\]: (.*)$", block, re.M)]

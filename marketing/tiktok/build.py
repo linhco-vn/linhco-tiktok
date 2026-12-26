@@ -42,15 +42,16 @@ def main():
         except Exception as e:
             print("Không lấy được dữ liệu hôm qua:", e, file=sys.stderr)
         le = "--le" in sys.argv  # video ngày lễ: kịch bản stories/dac-biet-*.txt, ảnh assets/le/
+        tt = "--tt" in sys.argv  # bản TikTok riêng: khối '### TIKTOK: <ngày>' trong stories/*.txt
         with open(script_json, "w", encoding="utf-8") as f:
-            r = subprocess.run([sys.executable, os.path.join(HERE, "script.py"), day_json] + (["--le"] if le else []), stdout=f)
-        if le and r.returncode == 3:
-            print("Ngày này không có video lễ – bỏ qua", file=sys.stderr)
+            r = subprocess.run([sys.executable, os.path.join(HERE, "script.py"), day_json] + (["--le"] if le else []) + (["--tt"] if tt else []), stdout=f)
+        if (le or tt) and r.returncode == 3:
+            print("Ngày này không có " + ("video lễ" if le else "bản TikTok riêng") + " – bỏ qua", file=sys.stderr)
             return
         r.check_returncode()
     script = json.load(open(script_json, encoding="utf-8"))
     iso = script["day"]["iso"]
-    name = ("le-" if script["day"].get("le") else "") + iso
+    name = ("le-" if script["day"].get("le") else "tt-" if "--tt" in sys.argv else "") + iso
     special = os.path.join(HERE, "special_days.txt")
     if not script["day"].get("le") and os.path.exists(special) and iso in open(special, encoding="utf-8").read().split():
         print(f"{iso} là ngày đặc biệt, video làm riêng – bỏ qua", file=sys.stderr)

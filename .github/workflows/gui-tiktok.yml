@@ -57,15 +57,18 @@ jobs:
           for ten in ngay le tv; do
             grep -qx "$ten.mp4" assets.txt || continue
             if grep -qx "mail-$ten.txt" assets.txt; then echo "$tag/$ten: đã gửi thư từ trước, bỏ qua"; continue; fi
+            # Video lịch có bản TikTok riêng (tt.mp4) thì gửi bản đó; YouTube, Facebook vẫn đăng ngay.mp4.
+            nguon="$ten"
+            if [ "$ten" = ngay ] && grep -qx "tt.mp4" assets.txt; then nguon=tt; echo "$tag: gửi bản TikTok riêng (tt.mp4)"; fi
             case "$ten" in
               ngay) gio=00:00; f="linhco-$ngay.mp4"; tieu="" ;;
               le) gio=07:00; f="linhco-le-$ngay.mp4"; tieu="" ;;
               tv) gio=12:00; f="linhco-tv-$ngay.mp4"; tieu="video tử vi $thu" ;;
             esac
             rm -rf g && mkdir g
-            gh release download "$tag" -p "$ten.mp4" -O "g/$f"
-            if grep -qx "$ten-kb.txt" assets.txt; then gh release download "$tag" -p "$ten-kb.txt" -O g/kb.txt
-            else gh release download "$tag" -p "$ten.txt" -O g/kb.txt; fi
+            gh release download "$tag" -p "$nguon.mp4" -O "g/$f"
+            if grep -qx "$nguon-kb.txt" assets.txt; then gh release download "$tag" -p "$nguon-kb.txt" -O g/kb.txt
+            else gh release download "$tag" -p "$nguon.txt" -O g/kb.txt; fi
             # Bỏ phần YouTube nếu kịch bản cũ còn (YouTube đã tự đăng).
             python3 -c 'import sys;t=open(sys.argv[1],encoding="utf-8").read();t=t.split("========== YOUTUBE")[0].rstrip()+"\n";t=t if "MÔ TẢ TIKTOK" in t else "========== MÔ TẢ TIKTOK (chép nguyên khối) ==========\n\n"+t;open(sys.argv[1],"w",encoding="utf-8").write(t)' g/kb.txt
             { printf 'ĐĂNG TIKTOK: %s, khoảng %s\n\n' "$thu" "$gio"; cat g/kb.txt; } > g/thu.txt

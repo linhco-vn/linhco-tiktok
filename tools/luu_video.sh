@@ -2,6 +2,7 @@
 # Lưu video vừa dựng vào GitHub Release để lệnh tự đăng (dang-bai.yml) lấy được.
 #   Video ngày:  tag dang-YYYY-MM-DD, tệp ngay.mp4 + ngay.txt (mô tả) + ngay-yt.json (tiêu đề/mô tả/thẻ YouTube)
 #   Video lễ:    tag dang-YYYY-MM-DD, tệp le.mp4 + le.txt
+#   Bản TikTok riêng: tag dang-YYYY-MM-DD, tệp tt.mp4 + tt-kb.txt (chỉ gửi Gmail TikTok; YouTube, Facebook vẫn dùng ngay.mp4)
 #   Video chủ đề: tag chu-de-<mã>, tệp video.mp4 + video.txt
 #   Kèm <ten>-kb.txt (kịch bản gửi Gmail): gui-tiktok.yml gửi thư TikTok lúc 18:00 hôm trước ngày đăng.
 # Dùng: tools/luu_video.sh <thư mục out> (đọc linhco-*.mp4 và script.json trong đó)
@@ -13,6 +14,7 @@ for f in "$dir"/linhco-*.mp4; do
   case "$stem" in
     chu-de-*) tag="$stem"; ten=video; tieu="Video chủ đề ${stem#chu-de-}" ;;
     le-*) tag="dang-${stem#le-}"; ten=le; tieu="Video ${stem#le-}" ;;
+    tt-*) tag="dang-${stem#tt-}"; ten=tt; tieu="Video ${stem#tt-}" ;;
     *) tag="dang-$stem"; ten=ngay; tieu="Video $stem" ;;
   esac
   tmp=$(mktemp -d)

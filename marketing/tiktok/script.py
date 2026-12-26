@@ -100,16 +100,18 @@ def is_le(f):
 HOI_RIENG = {}  # iso → (câu hỏi, câu trả lời) do kịch bản đặt riêng (dòng HỎI:/ĐÁP:), đè lên câu tự sinh
 
 
-def load_story(iso, le=False):
+def load_story(iso, le=False, tt=False):
     """Tìm câu chuyện viết sẵn cho ngày iso: le=True lấy kịch bản video lễ, le=False lấy kịch bản video hằng ngày.
-    Dòng tùy chọn 'HỎI: …' và 'ĐÁP: …' đặt câu mở đầu riêng cho ngày đó (vd Chủ nhật mùa cưới)."""
+    Dòng tùy chọn 'HỎI: …' và 'ĐÁP: …' đặt câu mở đầu riêng cho ngày đó (vd Chủ nhật mùa cưới).
+    tt=True: lấy khối '### TIKTOK: <ngày>' (bản riêng cho TikTok, dùng chung ảnh với video lịch ngày đó)."""
     for f in sorted(glob.glob(os.path.join(HERE, "stories", "*.txt"))):
         if is_le(f) != le:
             continue
         txt = open(f, encoding="utf-8").read()
-        for block in re.split(r"^### NGÀY: ", txt, flags=re.M)[1:]:
+        for block in re.split(r"^### TIKTOK: " if tt else r"^### NGÀY: ", txt, flags=re.M)[1:]:
             if block.split("\n", 1)[0].strip() != iso:
                 continue
+            block = block.split("\n### ", 1)[0]  # khối TIKTOK/NGÀY khác ngay sau không lẫn vào
             title = (re.search(r"^TIÊU ĐỀ: (.*)$", block, re.M) or [None, ""])[1].strip()
             scenes = [(LABEL[a.strip()], b.strip()) for a, b in re.findall(r"^CẢNH \[([^\]]+)\]: (.*)$", block, re.M)]
             h, a = re.search(r"^HỎI: (.*)$", block, re.M), re.search(r"^ĐÁP: (.*)$", block, re.M)
@@ -156,8 +158,10 @@ def gio_doc(d):
     return f"Giờ hoàng đạo hôm nay: {', '.join(parts)}."
 
 
-def build(d: dict, le=False) -> dict:
-    st = load_story(d["iso"], le)
+def build(d: dict, le=False, tt=False) -> dict:
+    st = load_story(d["iso"], le, tt)
+    if tt and not st:
+        return None  # ngày này không có bản TikTok riêng: TikTok dùng chung video lịch
     if le:
         if not st or not images_for(d["iso"], True):
             return None  # không có kịch bản lễ, hoặc chưa có ảnh lễ (ảnh lễ do người dùng tự làm) → không làm video lễ
@@ -181,7 +185,8 @@ def build(d: dict, le=False) -> dict:
         imgs = images_for(d["iso"], le)
         if not le:
             lines = lich_truoc(d, title, lines, len(imgs), do, avoid)
-            kiem_anh(d["iso"], lines)
+            if not tt:  # bản TikTok viết lời khác, ảnh dùng chung theo thứ tự cảnh
+                kiem_anh(d["iso"], lines)
         if le:
             hook = title + ("" if title[-1:] in ".!?…" else ".") + " " + scenes[0][1]
             s = d["solar"]
@@ -625,9 +630,9 @@ if __name__ == "__main__":
     if sys.argv[1] == "--topic":
         res = build_topic(sys.argv[2])
     else:
-        res = build(json.load(open(sys.argv[1], encoding="utf-8")), le="--le" in sys.argv)
+        res = build(json.load(open(sys.argv[1], encoding="utf-8")), le="--le" in sys.argv, tt="--tt" in sys.argv)
         if res is None:
-            sys.exit(3)  # không có kịch bản video lễ cho ngày này
+            sys.exit(3)  # không có kịch bản video lễ / bản TikTok riêng cho ngày này
     res["youtube"] = youtube(res)
     res["youtube"]["link"], res["youtube"]["link_chu"] = link_dich(res)
     json.dump(res, sys.stdout, ensure_ascii=False, indent=1)

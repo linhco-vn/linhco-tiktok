@@ -154,6 +154,18 @@ jobs:
             python marketing/tiktok/build.py
           fi
 
+      - name: Dựng bản TikTok riêng (nếu có)
+        # Ngày có khối '### TIKTOK: <ngày>' trong stories/*.txt: dựng thêm bản lời/tiêu đề riêng cho TikTok (tt.mp4).
+        # YouTube, Facebook, Instagram, Threads vẫn dùng video lịch chung. Lỗi ở đây không chặn video chung.
+        if: ${{ !inputs.topic }}
+        continue-on-error: true
+        env:
+          IN_DATE: ${{ inputs.date }}
+        run: |
+          args=()
+          [[ "$IN_DATE" =~ ^[0-9]{4}-[0-9]{2}-[0-9]{2}$ ]] && args=("$IN_DATE")
+          OUT_DIR="$OUT_DIR/tt" python marketing/tiktok/build.py "${args[@]}" --tt
+
       - name: Dựng video ngày lễ (nếu có)
         # Ngày có kịch bản trong stories/dac-biet-*.txt thì làm thêm video lễ, gửi thư riêng. Video lịch hằng ngày vẫn làm như thường.
         # Lỗi ở đây không chặn video hằng ngày; thư video hằng ngày sẽ ghi chú để bạn biết.
@@ -180,6 +192,7 @@ jobs:
         run: |
           tools/luu_video.sh "$OUT_DIR"
           [ -d "$OUT_DIR/le" ] && tools/luu_video.sh "$OUT_DIR/le" || true
+          [ -d "$OUT_DIR/tt" ] && tools/luu_video.sh "$OUT_DIR/tt" || true
 
       - name: Lưu video mẫu để xem lại (1 ngày)
         if: ${{ inputs.mau }}
