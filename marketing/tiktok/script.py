@@ -111,6 +111,25 @@ def load_story(iso, le=False):
     return None
 
 
+def kiem_anh(iso, lines):
+    """Ảnh vẽ trước có mo-ta.json ghi lời đọc của từng ảnh. Câu chuyện kể phải đi đúng ảnh vẽ cho nó:
+    sửa kịch bản (thêm/bớt câu) sau khi vẽ sẽ làm lệch cả ảnh bìa, thẻ lịch → dừng, không dựng video sai."""
+    p = os.path.join(HERE, "assets", "days", iso, "mo-ta.json")
+    if not os.path.exists(p):
+        return
+    import difflib
+    mo = json.load(open(p, encoding="utf-8"))
+    for ln in lines:
+        i = ln.get("imgi")
+        if ln["scene"] != "story" or i is None or i >= len(mo) or ln["sub"].startswith("Hôm nay là "):
+            continue
+        cu = mo[i].get("loi_doc", "")
+        if cu.startswith(("Cảnh cuối", "Minh họa", "Ảnh bìa")):
+            sys.exit(f"Ảnh lệch lời {iso}: câu '{ln['sub'][:40]}' rơi vào ảnh {mo[i]['anh']} vẽ cho '{cu[:40]}'")
+        if difflib.SequenceMatcher(None, cu.lower(), ln["sub"].lower()).ratio() < 0.5:
+            sys.exit(f"Ảnh lệch lời {iso}: câu '{ln['sub'][:40]}' rơi vào ảnh {mo[i]['anh']} vẽ cho '{cu[:40]}'")
+
+
 def images_for(iso, le=False):
     d = os.path.join(HERE, "assets", "le" if le else "days", iso)
     return sorted(glob.glob(os.path.join(d, "*.jpg")))
@@ -154,6 +173,7 @@ def build(d: dict, le=False) -> dict:
         imgs = images_for(d["iso"], le)
         if not le:
             lines = lich_truoc(d, title, lines, len(imgs), do, avoid)
+            kiem_anh(d["iso"], lines)
         if le:
             hook = title + ("" if title[-1:] in ".!?…" else ".") + " " + scenes[0][1]
             s = d["solar"]
