@@ -13,7 +13,16 @@ if (!st) ra({ bo_qua: "không còn video này" });
 if (st.privacyStatus !== "private" || !st.publishAt) ra({ bo_qua: "không phải video hẹn giờ", privacy: st.privacyStatus });
 if (Date.parse(st.publishAt) <= Date.now() + 5 * 60e3) ra({ loi: "sát giờ hoặc đã qua giờ, không hoãn", publishAt: st.publishAt }, 1);
 const than = { id, status: { privacyStatus: "private", license: st.license, embeddable: st.embeddable, publicStatsViewable: st.publicStatsViewable, selfDeclaredMadeForKids: st.selfDeclaredMadeForKids ?? false, ...(st.containsSyntheticMedia !== undefined ? { containsSyntheticMedia: st.containsSyntheticMedia } : {}) } };
-const r = await fetch("https://www.googleapis.com/youtube/v3/videos?part=status", { method: "PUT", headers: H, body: JSON.stringify(than) });
-const j = await r.json().catch(() => ({}));
-if (!r.ok) ra({ loi: `YouTube: ${j.error?.message || r.status}` }, 1);
-ra({ ok: true, hoan: true, cu: st.publishAt, privacy: j.status?.privacyStatus, publishAt: j.status?.publishAt ?? null });
+const dat = async (than) => {
+  const r = await fetch("https://www.googleapis.com/youtube/v3/videos?part=status", { method: "PUT", headers: H, body: JSON.stringify(than) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) ra({ loi: `YouTube: ${j.error?.message || r.status}` }, 1);
+  return j.status || {};
+};
+// Bỏ giờ hẹn: gửi publishAt null. YouTube đôi khi vẫn giữ giờ cũ → dời giờ hẹn ra xa (31/12/2027), vẫn riêng tư.
+let s2 = await dat({ ...than, status: { ...than.status, publishAt: null } });
+if (s2.publishAt && Date.parse(s2.publishAt) < Date.parse("2027-12-01T00:00:00Z"))
+  s2 = await dat({ ...than, status: { ...than.status, publishAt: "2027-12-31T05:00:00Z" } });
+if (s2.privacyStatus !== "private" || (s2.publishAt && Date.parse(s2.publishAt) < Date.parse("2027-12-01T00:00:00Z")))
+  ra({ loi: "chưa hoãn được", privacy: s2.privacyStatus, publishAt: s2.publishAt }, 1);
+ra({ ok: true, hoan: true, cu: st.publishAt, privacy: s2.privacyStatus, publishAt: s2.publishAt ?? null });

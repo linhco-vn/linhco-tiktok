@@ -10,6 +10,9 @@ on:
       so_ngay:
         description: "Xét bao nhiêu ngày tới (tính cả hôm nay, tối đa 30)"
         default: "14"
+      ma_yt:
+        description: "(Tùy chọn) chỉ hoãn các mã video YouTube này, cách nhau bởi dấu cách"
+        default: ""
 
 permissions:
   contents: write
@@ -28,6 +31,7 @@ jobs:
       YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
       YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
       SO_NGAY: ${{ inputs.so_ngay || '14' }}
+      MA_YT: ${{ inputs.ma_yt }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -37,6 +41,10 @@ jobs:
         run: |
           [[ "$SO_NGAY" =~ ^[0-9]{1,2}$ && "$SO_NGAY" -le 30 ]] || { echo "::error::Số ngày không hợp lệ"; exit 1; }
           loi=0
+          if [ -n "$MA_YT" ]; then
+            for id in $MA_YT; do node tools/hoan_yt.mjs "$id" || loi=1; done
+            exit $loi
+          fi
           for i in $(seq 0 "$SO_NGAY"); do
             ngay=$(TZ=Asia/Ho_Chi_Minh date -d "+$i day" +%Y-%m-%d); tag="dang-$ngay"
             gh release view "$tag" --json assets -q '.assets[].name' > assets.txt 2>/dev/null || continue
