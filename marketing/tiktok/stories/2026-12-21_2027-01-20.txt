@@ -82,17 +82,19 @@ CẢNH [tuổi xung]: Ngày Giáp Tuất xung tuổi Thìn.
 CẢNH [kết]: Lâu rồi bạn chưa gọi cho ai? Hôm nay nhắn cho họ một câu nhé.
 
 ### NGÀY: 2026-12-27
-TIÊU ĐỀ: Chủ Nhật khép sổ cuối năm
-CẢNH [mở đầu]: Chủ Nhật cuối cùng của năm 2026, và lịch ghi một chữ rất hợp: Bế, đóng lại!
-CẢNH [chuyện]: Trực Bế là chữ cuối trong vòng mười hai trực, hợp với việc kết thúc, khép lại.
-CẢNH [chuyện]: Ngày gặp sao Chu Tước, chim lửa phương Nam, dân gian gắn với thị phi, lời qua tiếng lại.
-CẢNH [chuyện]: Nên hôm nay hợp để ngồi xuống, nhìn lại một năm đã qua, hơn là mở thêm việc mới.
-CẢNH [chuyện]: Việc gì còn dang dở, cố làm cho xong trước khi sang năm mới.
+TIÊU ĐỀ: Chủ Nhật mùa cưới
+HỎI: Mùa cưới: hôm nay cưới có sao không?
+ĐÁP: Ngày hắc đạo, nên làm lễ vào giờ tốt.
+CẢNH [mở đầu]: Cuối năm mùa cưới, Chủ Nhật này đi đâu cũng gặp rạp cưới, cổng hoa.
+CẢNH [chuyện]: Lịch ghi ngày Ất Hợi, trực Bế, sao Chu Tước, là ngày hắc đạo.
+CẢNH [chuyện]: Nhưng các cụ dạy: ngày chưa thật đẹp thì chọn giờ đẹp mà làm lễ.
+CẢNH [chuyện]: Đón dâu giờ Thìn buổi sáng, hoặc làm lễ giờ Ngọ, giờ Mùi buổi trưa là thuận.
+CẢNH [chuyện]: Sao Chu Tước gắn với lời qua tiếng lại, ngày vui nên nói lời hay, nhường nhịn nhau.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Nên đắp đê, lấp hố, sửa tường, làm cho xong việc dang dở.
 CẢNH [nên tránh]: Tránh khai trương, xuất hành, nhậm chức.
 CẢNH [tuổi xung]: Ngày Ất Hợi xung tuổi Tỵ.
-CẢNH [kết]: Năm 2026 của bạn, gói gọn trong một chữ là gì? Bình luận nhé!
+CẢNH [kết]: Tuần này bạn đi mấy đám cưới rồi? Bình luận nhé!
 
 ### NGÀY: 2026-12-28
 TIÊU ĐỀ: Tuần cuối năm mở bằng chữ Kiến

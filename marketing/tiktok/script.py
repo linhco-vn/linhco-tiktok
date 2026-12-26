@@ -97,8 +97,12 @@ def is_le(f):
     return os.path.basename(f).startswith("dac-biet")
 
 
+HOI_RIENG = {}  # iso → (câu hỏi, câu trả lời) do kịch bản đặt riêng (dòng HỎI:/ĐÁP:), đè lên câu tự sinh
+
+
 def load_story(iso, le=False):
-    """Tìm câu chuyện viết sẵn cho ngày iso: le=True lấy kịch bản video lễ, le=False lấy kịch bản video hằng ngày."""
+    """Tìm câu chuyện viết sẵn cho ngày iso: le=True lấy kịch bản video lễ, le=False lấy kịch bản video hằng ngày.
+    Dòng tùy chọn 'HỎI: …' và 'ĐÁP: …' đặt câu mở đầu riêng cho ngày đó (vd Chủ nhật mùa cưới)."""
     for f in sorted(glob.glob(os.path.join(HERE, "stories", "*.txt"))):
         if is_le(f) != le:
             continue
@@ -108,6 +112,9 @@ def load_story(iso, le=False):
                 continue
             title = (re.search(r"^TIÊU ĐỀ: (.*)$", block, re.M) or [None, ""])[1].strip()
             scenes = [(LABEL[a.strip()], b.strip()) for a, b in re.findall(r"^CẢNH \[([^\]]+)\]: (.*)$", block, re.M)]
+            h, a = re.search(r"^HỎI: (.*)$", block, re.M), re.search(r"^ĐÁP: (.*)$", block, re.M)
+            if h and a and not le:
+                HOI_RIENG[iso] = (h[1].strip(), a[1].strip())
             return title, scenes
     return None
 
@@ -379,8 +386,11 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     k_ket = n_ch if moi else last
     k_bia = n_ch + 1 + len(cards) if moi else 0
     the_img = {k: (n_ch + 1 + i if moi else last) for i, k in enumerate(cards)}
-    hoi = cau_hoi(d, do, avoid, hoi_hom_qua())
-    tl = tra_loi(d, hoi, do, avoid)
+    if d["iso"] in HOI_RIENG:
+        hoi, tl = HOI_RIENG[d["iso"]]
+    else:
+        hoi = cau_hoi(d, do, avoid, hoi_hom_qua())
+        tl = tra_loi(d, hoi, do, avoid)
     s = d["solar"]
     # Chữ lớn khung đầu (TikTok hay lấy làm ảnh bìa): câu hỏi thẳng vào việc người xem định làm, đọc lên rồi trả lời NGAY.
     out = [{"scene": "title", "title": hoi, "sub": f"{d['weekday']}, {s['day']}/{s['month']}. {tl}", "tts": say(hoi + " " + tl), "imgi": k_bia}]
