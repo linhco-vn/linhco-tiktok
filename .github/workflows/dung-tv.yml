@@ -1,0 +1,58 @@
+name: Tạm dừng video tử vi
+# Chạy tay: gỡ video tử vi (tv.mp4) khỏi lịch đăng các ngày tới.
+#  - YouTube đã hẹn: bỏ giờ công chiếu, để riêng tư (không xóa).
+#  - Facebook: đang là Bản nháp (FB_NHAP=1) nên để nguyên, không ai thấy.
+#  - Đổi tv.mp4 thành tv-hoan.mp4 trong release: hen-gio.yml, dang-bai.yml, gui-tiktok.yml không còn thấy video tử vi.
+#    Muốn đăng lại: đổi tên tv-hoan.mp4 về tv.mp4 và xóa xong-tv.txt, hen-tv.json.
+on:
+  workflow_dispatch:
+    inputs:
+      so_ngay:
+        description: "Xét bao nhiêu ngày tới (tính cả hôm nay, tối đa 30)"
+        default: "14"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dang-bai
+  cancel-in-progress: false
+
+jobs:
+  dung:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      SO_NGAY: ${{ inputs.so_ngay || '14' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Gỡ video tử vi
+        run: |
+          [[ "$SO_NGAY" =~ ^[0-9]{1,2}$ && "$SO_NGAY" -le 30 ]] || { echo "::error::Số ngày không hợp lệ"; exit 1; }
+          loi=0
+          for i in $(seq 0 "$SO_NGAY"); do
+            ngay=$(TZ=Asia/Ho_Chi_Minh date -d "+$i day" +%Y-%m-%d); tag="dang-$ngay"
+            gh release view "$tag" --json assets -q '.assets[].name' > assets.txt 2>/dev/null || continue
+            grep -qx tv.mp4 assets.txt || continue
+            echo "== $ngay"
+            ok=1
+            if grep -qx hen-tv.json assets.txt; then
+              gh release download "$tag" -p hen-tv.json -O hen.json --clobber
+              for id in $(node -e 'for(const r of JSON.parse(require("fs").readFileSync("hen.json","utf8")))if(r.kenh==="yt"&&r.id)console.log(r.id)'); do
+                node tools/hoan_yt.mjs "$id" || ok=0
+              done
+            fi
+            if [ "$ok" != 1 ]; then echo "::error::$ngay: chưa hoãn được YouTube, giữ nguyên"; loi=1; continue; fi
+            gh release download "$tag" -p tv.mp4 -O tv-hoan.mp4 --clobber
+            gh release upload "$tag" tv-hoan.mp4 --clobber
+            gh release delete-asset "$tag" tv.mp4 -y
+            echo "$ngay: đã gỡ video tử vi ($(gh release download "$tag" -p tv.txt -O - 2>/dev/null | head -1))"
+          done
+          exit $loi
