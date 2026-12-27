@@ -39,6 +39,10 @@ for (const v of pub) {
       const r = await get(`${A}&startDate=2026-01-01&endDate=${den}&metrics=audienceWatchRatio,relativeRetentionPerformance&dimensions=elapsedVideoTimeRatio&filters=video==${v.id}`);
       o.giu_chan = (r.rows || []).map((x) => [x[0], +x[1].toFixed(3), +(x[2] ?? 0).toFixed(3)]);
     } catch (e) { o.giu_chan_loi = e.message; }
+    try { // view theo từng ngày (ngày theo giờ Thái Bình Dương của YouTube Analytics, dữ liệu trễ 1–2 ngày)
+      const r = await get(`${A}&startDate=${v.snippet.publishedAt.slice(0, 10)}&endDate=${den}&metrics=views&dimensions=day&sort=day&filters=video==${v.id}`);
+      o.theo_ngay = r.rows || [];
+    } catch (e) { o.theo_ngay_loi = e.message; }
   }
   out.video.push(o);
 }
