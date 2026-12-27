@@ -199,7 +199,7 @@ CẢNH [kết]: Nhà bạn đã sắm gì cho Tết chưa? Kể mình nghe nhé!
 
 ### NGÀY: 2026-12-31
 TIÊU ĐỀ: Giao thừa dương lịch, ngày hoàng đạo
-HỎI: Giao thừa dương lịch, đón năm mới thế nào cho đẹp?
+HỎI: Giao thừa Tây, nên đón năm mới ở đâu?
 ĐÁP: Ngày hoàng đạo, đón gần nhà, về sớm là đẹp.
 CẢNH [mở đầu]: Đêm nay giao thừa dương lịch, mà hôm nay lại là ngày Nguyệt Kỵ!
 CẢNH [chuyện]: Hai mươi ba âm lịch là ngày Nguyệt Kỵ cuối của tháng mười một. Mùng năm, mười bốn, hai ba, dân gian dặn tránh đi xa.
