@@ -143,6 +143,8 @@ CẢNH [kết]: Năm mới bạn muốn bắt đầu điều gì? Bình luận n
 
 ### NGÀY: 2026-12-29
 TIÊU ĐỀ: Ngày Trừ, dọn nhà cuối năm
+HỎI: Còn 3 ngày hết năm, dọn nhà được không?
+ĐÁP: Được, ngày hoàng đạo, trực Trừ hợp dọn dẹp.
 CẢNH [mở đầu]: Năm cũ chỉ còn ba ngày, và hôm nay là ngày đẹp để dọn nhà!
 CẢNH [chuyện]: Trực Trừ là chữ trừ bỏ, gạt đi cái cũ, cái không còn cần.
 CẢNH [chuyện]: Lại gặp Kim Đường hoàng đạo, nhà vàng, một ngày sáng sủa.
@@ -229,6 +231,8 @@ CẢNH [kết]: Khoảnh khắc giao thừa bạn sẽ ở đâu? Bình luận n
 
 ### NGÀY: 2027-01-01
 TIÊU ĐỀ: Năm mới dương lịch, vẫn là năm Ngọ
+HỎI: Tết Dương lịch, hôm nay nên làm gì?
+ĐÁP: Trực Định, hợp ký kết, mua bán, đặt mục tiêu.
 CẢNH [mở đầu]: Chúc mừng năm mới 2027! Nhưng theo âm lịch, mình vẫn đang ở năm Bính Ngọ đấy.
 CẢNH [chuyện]: Năm Đinh Mùi chỉ bắt đầu từ mùng một Tết, tức ngày 6/2/2027.
 CẢNH [chuyện]: Hôm nay là hai mươi bốn tháng mười một âm lịch, ngày Canh Thìn, sao Thiên Lao hắc đạo.
