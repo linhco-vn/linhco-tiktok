@@ -168,12 +168,14 @@ CẢNH [tuổi xung]: Ai tuổi Mùi thì hôm nay nên nhường nhịn hơn.
 CẢNH [kết]: Món đồ nào bạn sẽ bỏ đi trước năm mới? Bình luận nhé!
 
 ### NGÀY: 2026-12-30
-TIÊU ĐỀ: Tam Nương áp cuối năm
-CẢNH [mở đầu]: Ngày áp chót của năm lại rơi đúng ngày Tam Nương!
-CẢNH [chuyện]: Hai mươi hai âm lịch là ngày Tam Nương thứ năm trong tháng mười một.
-CẢNH [chuyện]: Thêm sao Bạch Hổ hắc đạo, hổ trắng phương Tây, nên dân gian ngại việc vui lớn hôm nay.
-CẢNH [chuyện]: Bù lại, trực Mãn là chữ đầy đủ, hợp với cầu tài, cúng tế, nhập hàng.
+TIÊU ĐỀ: Áp chót năm, ngày hợp sắm Tết
+HỎI: Áp chót năm, hôm nay sắm Tết được không?
+ĐÁP: Được, trực Mãn hợp cầu tài, nhập hàng.
+CẢNH [mở đầu]: Áp chót năm, hôm nay là ngày hợp sắm sửa, nhập hàng Tết!
+CẢNH [chuyện]: Trực Mãn là chữ đầy đủ, hợp với cầu tài, cúng tế, nhập hàng.
 CẢNH [chuyện]: Cuối năm, nhập hàng Tết từ sớm cũng là một cách để năm mới đủ đầy.
+CẢNH [chuyện]: Chỉ có điều hôm nay trùng Tam Nương, lại gặp sao Bạch Hổ.
+CẢNH [chuyện]: Nên cưới hỏi, việc vui lớn thì để ngày khác, còn sắm Tết cứ yên tâm.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Tỵ, chín đến mười một giờ trưa.
 CẢNH [nên làm]: Nên cầu tài, cúng tế, mở kho, nhập hàng.
 CẢNH [nên tránh]: Tránh kiện tụng, nhậm chức, chữa bệnh.
@@ -196,10 +198,12 @@ CẢNH [tuổi xung]: Ai tuổi Thân thì hôm nay nên cẩn thận hơn.
 CẢNH [kết]: Nhà bạn đã sắm gì cho Tết chưa? Kể mình nghe nhé!
 
 ### NGÀY: 2026-12-31
-TIÊU ĐỀ: Giao thừa dương lịch trùng Nguyệt Kỵ
-CẢNH [mở đầu]: Đêm nay giao thừa dương lịch, mà hôm nay lại là ngày Nguyệt Kỵ!
-CẢNH [chuyện]: Hai mươi ba âm lịch là ngày Nguyệt Kỵ cuối của tháng mười một. Mùng năm, mười bốn, hai ba, dân gian dặn tránh đi xa.
-CẢNH [chuyện]: Nhưng lịch cũng ghi Ngọc Đường hoàng đạo, trực Bình, chữ của sự yên ổn.
+TIÊU ĐỀ: Giao thừa dương lịch, ngày hoàng đạo
+HỎI: Giao thừa dương lịch, đón năm mới thế nào cho đẹp?
+ĐÁP: Ngày hoàng đạo, đón gần nhà, về sớm là đẹp.
+CẢNH [mở đầu]: Đêm nay giao thừa dương lịch, và hôm nay là ngày hoàng đạo Ngọc Đường!
+CẢNH [chuyện]: Ngọc Đường là nhà ngọc, sao hoàng đạo sáng sủa. Trực Bình là chữ của sự yên ổn.
+CẢNH [chuyện]: Chỉ có điều hai mươi ba âm lịch là ngày Nguyệt Kỵ, dân gian dặn tránh đi xa.
 CẢNH [chuyện]: Nên lời khuyên rất nhẹ nhàng: đón năm mới gần nhà, bên người thân. Đi chơi thì đi gần, về sớm.
 CẢNH [chuyện]: Việc lớn thì để sang năm mới hẵng tính.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
@@ -254,8 +258,10 @@ CẢNH [tuổi xung]: Ai tuổi Tuất thì hôm nay nên cẩn thận hơn.
 CẢNH [kết]: Mục tiêu số một năm 2027 của bạn là gì? Bình luận nhé!
 
 ### NGÀY: 2027-01-02
-TIÊU ĐỀ: Ngày Chấp, giữ lời hứa đầu năm
-CẢNH [mở đầu]: Ngày thứ hai của năm mới, lời hứa hôm qua còn giữ được không?
+TIÊU ĐỀ: Đầu năm mới, ngày hợp trồng cây, sửa nhà
+HỎI: Đầu năm mới, có nên sửa nhà, trồng cây?
+ĐÁP: Nên, trực Chấp hợp xây dựng, trồng cây.
+CẢNH [mở đầu]: Ngày thứ hai của năm mới, hợp để trồng cây, sửa nhà!
 CẢNH [chuyện]: Hôm nay là trực Chấp, chữ của nắm giữ, vun trồng.
 CẢNH [chuyện]: Người xưa chọn ngày Chấp để xây dựng, trồng cây, sửa nhà, những việc cần bền bỉ.
 CẢNH [chuyện]: Ngày gặp sao Huyền Vũ hắc đạo, nên việc xuất hành, dời nhà thì lịch dặn để dịp khác.

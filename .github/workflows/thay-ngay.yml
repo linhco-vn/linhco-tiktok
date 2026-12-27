@@ -1,0 +1,55 @@
+name: Thay video lịch đã hẹn
+# Chạy tay SAU khi đã dựng lại ngay.mp4 (tiktok.yml) cho các ngày cần thay: với mỗi ngày,
+#  1. xóa bài đã hẹn mà CHƯA LÊN của video lịch ngày đó (YouTube riêng tư chưa tới giờ, Facebook chưa công khai),
+#  2. bỏ hen-ngay.json / xong-ngay.txt trong release dang-<ngày> (giữ mail-ngay.txt: TikTok gửi riêng),
+#  3. hen-gio.yml lượt sau tự tải ngay.mp4 mới và hẹn lại. Bài nào không xóa được thì DỪNG ngày đó, giữ nguyên bản cũ.
+on:
+  workflow_dispatch:
+    inputs:
+      ngay:
+        description: "Các ngày cách nhau bởi dấu cách (vd: 2026-12-30 2026-12-31)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dang-bai
+  cancel-in-progress: false
+
+jobs:
+  thay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      NGAY: ${{ inputs.ngay }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Xóa bài đã hẹn
+        run: |
+          loi=0
+          for ngay in $NGAY; do
+            [[ "$ngay" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::Ngày không hợp lệ: $ngay"; loi=1; continue; }
+            tag="dang-$ngay"; echo "== $ngay"
+            gh release view "$tag" --json assets -q '.assets[].name' > assets.txt || { echo "::error::Không có $tag"; loi=1; continue; }
+            grep -qx ngay.mp4 assets.txt || { echo "::error::$ngay: chưa có ngay.mp4"; loi=1; continue; }
+            ok=1
+            if grep -qx hen-ngay.json assets.txt; then
+              gh release download "$tag" -p hen-ngay.json -O hen.json --clobber
+              while read -r kenh id; do
+                node tools/xoa_hen.mjs "$kenh" "$id" || ok=0
+              done < <(node -e 'for(const r of JSON.parse(require("fs").readFileSync("hen.json","utf8")))if(r.id)console.log(r.kenh,r.id)')
+            fi
+            if [ "$ok" != 1 ]; then echo "::error::$ngay: có bài không xóa được, giữ nguyên"; loi=1; continue; fi
+            for f in hen-ngay.json xong-ngay.txt; do if grep -qx "$f" assets.txt; then gh release delete-asset "$tag" "$f" -y; fi; done
+            echo "$ngay: đã xóa bài hẹn cũ, chờ hen-gio tải lại"
+          done
+          exit $loi
