@@ -1,0 +1,79 @@
+name: Bản nháp Facebook thành bài hẹn giờ
+# Chạy tay một lần khi thôi FB_NHAP: với các ngày cho trước, video nào trên Facebook chỉ là BẢN NHÁP
+# (hen-<ten>.json có mục fb không kèm giờ hẹn) thì xóa bản nháp, rồi tải lại thành bài hẹn đúng giờ
+# (ngày 00:00, lễ 07:00, tử vi 12:00 giờ VN). Giờ đã qua hoặc còn dưới 20 phút thì đăng ngay.
+# Chỉ đụng Facebook: YouTube, Instagram, Threads giữ nguyên.
+on:
+  workflow_dispatch:
+    inputs:
+      ngay:
+        description: "Các ngày cách nhau bởi dấu cách (vd: 2026-12-29 2026-12-30)"
+        required: true
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dang-bai
+  cancel-in-progress: false
+
+jobs:
+  lam:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GH_TOKEN: ${{ github.token }}
+      FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+      FB_PAGE_ID: ${{ secrets.FB_PAGE_ID }}
+      FB_NHAP: ${{ vars.FB_NHAP }}
+      NGAY: ${{ inputs.ngay }}
+      REPO: ${{ github.repository }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Xóa nháp, hẹn lại
+        run: |
+          [ "$FB_NHAP" != 1 ] || { echo "::error::FB_NHAP vẫn là 1"; exit 1; }
+          loi=0
+          for ngay in $NGAY; do
+            [[ "$ngay" =~ ^20[0-9]{2}-[0-9]{2}-[0-9]{2}$ ]] || { echo "::error::Ngày không hợp lệ: $ngay"; loi=1; continue; }
+            tag="dang-$ngay"
+            gh release view "$tag" --json assets -q '.assets[].name' > assets.txt 2>/dev/null || { echo "$tag: không có"; continue; }
+            for ten in ngay le tv; do
+              grep -qx "hen-$ten.json" assets.txt || continue
+              gh release download "$tag" -p "hen-$ten.json" -O hen.json --clobber
+              ids=$(node -e 'for(const r of JSON.parse(require("fs").readFileSync("hen.json","utf8")))if(r.kenh==="fb"&&!r.hen)console.log(r.id)')
+              [ -n "$ids" ] || continue
+              ok=1
+              for id in $ids; do
+                r=$(node tools/xoa_hen.mjs fb "$id") || ok=0
+                echo "$tag/$ten xóa nháp: $r"
+              done
+              [ "$ok" = 1 ] || { echo "::error::$tag/$ten: không xóa được nháp, giữ nguyên"; loi=1; continue; }
+              # Bỏ fb khỏi hen-*.json và xong-*.txt
+              node -e 'const fs=require("fs");const h=JSON.parse(fs.readFileSync("hen.json","utf8")).filter(r=>!(r.kenh==="fb"&&!r.hen));fs.writeFileSync("hen-'"$ten"'.json",JSON.stringify(h,null,1))'
+              da=$(gh release download "$tag" -p "xong-$ten.txt" -O - 2>/dev/null || true)
+              da=$(echo "$da" | tr ',' '\n' | grep . | grep -vx fb | paste -sd, -)
+              printf '%s' "$da" > "xong-$ten.txt"
+              gh release upload "$tag" "xong-$ten.txt" "hen-$ten.json" --clobber
+              # Tải lại lên Facebook
+              case "$ten" in le) gio=07:00 ;; tv) gio=12:00 ;; *) gio=00:00 ;; esac
+              con=$(( $(date -d "$ngay $gio +0700" +%s) - $(date +%s) ))
+              hen=""; [ "$con" -gt 1200 ] && hen="${ngay}T${gio}:00+07:00"
+              rm -rf dang && mkdir dang
+              gh release download "$tag" -p "$ten.mp4" -p "$ten.txt" -D dang
+              url=$(gh api "repos/$REPO/releases/tags/$tag" -q ".assets[] | select(.name==\"$ten.mp4\") | .browser_download_url")
+              out=$(mktemp)
+              KENH=fb DA_DANG="$da" HEN_GIO="$hen" GITHUB_OUTPUT="$out" node tools/dang_bai.mjs "dang/$ten.mp4" "dang/$ten.txt" "$url" > kq.txt || loi=1
+              echo "$tag/$ten đăng lại (${hen:-ngay}): $(cat kq.txt)"
+              xong=$(sed -n 's/^xong=//p' "$out")
+              if [[ ",$xong," == *",fb,"* ]]; then
+                echo "$da,fb" | tr ',' '\n' | grep . | sort -u | paste -sd, > "xong-$ten.txt"
+                node -e 'const fs=require("fs");const p="hen-'"$ten"'.json";const h=JSON.parse(fs.readFileSync(p,"utf8"));for(const l of fs.readFileSync("kq.txt","utf8").split("\n")){try{const r=JSON.parse(l);if(r.ok&&r.id&&r.kenh==="fb")h.push({kenh:"fb",id:r.id,hen:r.hen||"ngay"})}catch{}}fs.writeFileSync(p,JSON.stringify(h,null,1))'
+                gh release upload "$tag" "xong-$ten.txt" "hen-$ten.json" --clobber
+              else echo "::error::$tag/$ten: chưa đăng lại được Facebook (dang-bai/hen-gio sẽ thử tiếp)"; loi=1; fi
+            done
+          done
+          exit $loi
