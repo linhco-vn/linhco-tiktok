@@ -27,7 +27,7 @@ const A = "https://youtubeanalytics.googleapis.com/v2/reports?ids=channel==MINE"
 const den = new Date(Date.now() + 864e5).toISOString().slice(0, 10);
 let an = {};
 try {
-  const m = "views,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained";
+  const m = "views,engagedViews,estimatedMinutesWatched,averageViewDuration,averageViewPercentage,likes,comments,shares,subscribersGained";
   const r = await get(`${A}&startDate=2026-01-01&endDate=${den}&metrics=${m}&dimensions=video&filters=video==${pub.map((v) => v.id).join(",")}&maxResults=200`);
   const cols = r.columnHeaders.map((c) => c.name);
   for (const row of r.rows || []) an[row[0]] = Object.fromEntries(cols.map((c, k) => [c, row[k]]));
@@ -43,6 +43,10 @@ for (const v of pub) {
       const r = await get(`${A}&startDate=${v.snippet.publishedAt.slice(0, 10)}&endDate=${den}&metrics=views&dimensions=day&sort=day&filters=video==${v.id}`);
       o.theo_ngay = r.rows || [];
     } catch (e) { o.theo_ngay_loi = e.message; }
+    try { // nguồn lượt xem của riêng video này
+      const r = await get(`${A}&startDate=${v.snippet.publishedAt.slice(0, 10)}&endDate=${den}&metrics=views,engagedViews&dimensions=insightTrafficSourceType&sort=-views&filters=video==${v.id}`);
+      o.nguon = r.rows || [];
+    } catch (e) { o.nguon_loi = e.message; }
   }
   out.video.push(o);
 }
