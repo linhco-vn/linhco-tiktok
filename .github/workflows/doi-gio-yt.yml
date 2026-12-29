@@ -12,6 +12,9 @@ on:
       so_ngay:
         description: "Xét bao nhiêu ngày tới (tối đa 20)"
         default: "20"
+      tu_ngay:
+        description: "Chỉ dời từ ngày này (YYYY-MM-DD), bỏ trống = từ hôm nay"
+        default: ""
 
 permissions:
   contents: write
@@ -32,6 +35,7 @@ jobs:
       TEN: ${{ inputs.ten }}
       GIO: ${{ inputs.gio }}
       SO_NGAY: ${{ inputs.so_ngay }}
+      TU_NGAY: ${{ inputs.tu_ngay }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -43,6 +47,7 @@ jobs:
           loi=0
           for i in $(seq 0 "$SO_NGAY"); do
             ngay=$(TZ=Asia/Ho_Chi_Minh date -d "+$i day" +%Y-%m-%d); tag="dang-$ngay"
+            if [[ -n "$TU_NGAY" && "$ngay" < "$TU_NGAY" ]]; then continue; fi
             gh release download "$tag" -p "hen-$TEN.json" -O h.json --clobber 2>/dev/null || continue
             moi="${ngay}T${GIO}:00+07:00"
             con=$(( $(date -d "$ngay $GIO +0700" +%s) - $(date +%s) ))
