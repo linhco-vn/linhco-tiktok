@@ -173,6 +173,7 @@ CẢNH [kết]: Món đồ nào bạn sẽ bỏ đi trước năm mới? Bình l
 TIÊU ĐỀ: Áp chót năm, ngày hợp sắm Tết
 HỎI: Áp chót năm trúng Tam Nương, sắm Tết được không?
 ĐÁP: Được, Tam Nương chỉ kiêng khởi sự việc lớn.
+CẢNH [mở đầu]: ~ giữ chỗ ảnh, không đọc (trùng câu hỏi): Ngày áp chót của năm lại rơi đúng ngày Tam Nương!
 CẢNH [chuyện]: Hai mươi hai âm lịch là một trong sáu ngày Tam Nương của tháng.
 CẢNH [chuyện]: Thêm sao Bạch Hổ hắc đạo, nên dân gian ngại việc vui lớn như cưới hỏi.
 CẢNH [chuyện]: Bù lại, trực Mãn là chữ đầy đủ, hợp với cầu tài, cúng tế, nhập hàng.
@@ -202,6 +203,7 @@ CẢNH [kết]: Nhà bạn đã sắm gì cho Tết chưa? Kể mình nghe nhé!
 TIÊU ĐỀ: Giao thừa dương lịch, ngày hoàng đạo
 HỎI: Giao thừa Tây, nên đón năm mới ở đâu?
 ĐÁP: Gần nhà, vì hôm nay trúng Nguyệt Kỵ, kiêng đi xa.
+CẢNH [mở đầu]: ~ giữ chỗ ảnh, không đọc (trùng câu trả lời): Đêm nay giao thừa dương lịch, mà hôm nay lại là ngày Nguyệt Kỵ!
 CẢNH [chuyện]: Hai mươi ba âm lịch là ngày Nguyệt Kỵ cuối của tháng mười một. Mùng năm, mười bốn, hai ba, dân gian dặn tránh đi xa.
 CẢNH [chuyện]: Nhưng lịch cũng ghi Ngọc Đường hoàng đạo, trực Bình, chữ của sự yên ổn.
 CẢNH [chuyện]: Nên lời khuyên rất nhẹ nhàng: đón năm mới gần nhà, bên người thân. Đi chơi thì đi gần, về sớm.

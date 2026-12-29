@@ -17,7 +17,7 @@
 # 9. Tam Nương (mùng 3, 7, 13, 18, 22, 27) và Nguyệt Kỵ (5, 14, 23) cứ vài ngày lại có: chỉ đưa lên câu mở khi trùng dịp lạ
 #    (cuối năm, sát Tết…). Nhắc tới thì giải thích một câu ("ngày dân gian kiêng khởi sự việc lớn"); không nói "Tam Nương thứ mấy trong tháng".
 # 10. Không khuyên tránh chữa bệnh, khám bệnh: code bỏ các việc này khỏi thẻ và lời đọc.
-# 11. Câu mở đã nói gì thì câu chuyện đầu không nhắc lại y hệt.
+# 11. Câu mở đã nói gì thì câu chuyện đầu không nhắc lại y hệt. Ngày đã vẽ ảnh thì không xóa dòng CẢNH (ảnh xếp theo vị trí): thêm "~ " đầu lời để giữ chỗ, không đọc.
 
 ### NGÀY: 2027-01-21
 TIÊU ĐỀ: Nguyệt Kỵ gặp chữ Bế

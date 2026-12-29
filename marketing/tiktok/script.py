@@ -517,6 +517,8 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     # Câu chuyện nhắc lại ≥2 việc đã đọc ở thẻ nên làm / nên tránh thì bỏ (góp ý 29/12/2026: nói lặp làm người xem chán).
     # Mỗi câu giữ ảnh riêng (imgi) nên bỏ câu không làm lệch ảnh các câu khác.
     da_doc = [v.lower() for k in ("do", "avoid") for ln in the[k] for v in (R_viec(ln["sub"]) or [])]
+    # Dòng bắt đầu bằng "~" chỉ giữ chỗ ảnh đã vẽ (ảnh xếp theo vị trí: bỏ hẳn dòng sẽ lệch ảnh bìa, ảnh thẻ), không đọc.
+    chuyen = [c for c in chuyen if not c["sub"].startswith("~")]
     chuyen = [c for c in chuyen if sum(v in c["sub"].lower() for v in da_doc) < 2] or chuyen[:1]
     # Chuyện kể: giữ theo thứ tự tới khi chạm ngân sách (luôn giữ ít nhất 1 câu).
     con = NGAN_SACH - sum(map(am_tiet, out + ket))
