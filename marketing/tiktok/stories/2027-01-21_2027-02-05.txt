@@ -2,6 +2,15 @@
 # Định dạng: "### NGÀY: YYYY-MM-DD", "TIÊU ĐỀ: …", rồi mỗi dòng "CẢNH [nhãn]: lời đọc".
 # Nhãn: mở đầu, chuyện, giờ tốt, nên làm, nên tránh, tuổi xung, hướng, kết.
 # Số liệu lịch đã đối chiếu dữ liệu linhco.vn. Video lễ (30/1 ông Công ông Táo) nằm riêng trong dac-biet-2027.txt.
+#
+# QUY TẮC VIẾT (từ 29/12/2026, theo số liệu quảng bá TikTok: 31% bỏ trước giây 2, thêm 38% bỏ ở giây 2–6; và góp ý 12 người xem giả lập):
+# 1. Câu mở hỏi gì thì câu thứ hai trả lời ĐÚNG điều đó. Không hứa "bỏ ngay thứ này" rồi trả lời bằng thuật ngữ.
+# 2. Việc dùng được ngay đưa lên đầu: việc tránh, việc hợp, tuổi xung. Can chi, sao, trực chỉ nói khi giải thích được bằng việc cụ thể.
+# 3. Giờ tốt nói bằng giờ đồng hồ ("năm đến bảy giờ sáng"), tối đa 2 giờ; đủ 6 giờ đã có trên thẻ. Code tự đổi nếu câu chỉ có tên giờ.
+# 4. Không nhắc lại ý đã nói: câu chuyện nhắc ≥2 việc của thẻ nên làm / nên tránh sẽ bị code bỏ.
+# 5. Nói tránh việc gì thì có lối ra: code tự thêm "Muốn X, chờ thứ … ngày …" nếu 14 ngày tới có ngày hợp.
+# 6. Kết bằng lý do để lưu hoặc theo dõi (vd "Lưu lại, mai đi chợ Tết xem giờ"), không mời vào web; câu hỏi bình luận phải dễ trả lời.
+# 7. Lời cho người trung niên, người buôn bán, các mẹ các bà; tránh việc chỉ người trẻ làm (xóa ảnh trong máy…).
 
 ### NGÀY: 2027-01-21
 TIÊU ĐỀ: Nguyệt Kỵ gặp chữ Bế
