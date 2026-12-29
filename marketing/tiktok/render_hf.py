@@ -237,12 +237,12 @@ def title_moi(p, ln, d, dur, fx):
         fx.append((f"#{p}sp{k}", {"x": 0, "y": 0, "opacity": 1, "scale": rnd.uniform(.6, 1.4)},
                    {"x": math.cos(math.radians(ang)) * dist, "y": math.sin(math.radians(ang)) * dist, "opacity": 0, "scale": 0.2, "ease": "power2.out", "immediateRender": False},
                    0.4 + rnd.uniform(0, 0.2), rnd.uniform(0.7, 1.1)))
-    # Câu hỏi dài (2–3 dòng) thì nhỏ chữ lại để đáy chữ không chạm phụ đề (câu mở y 1130, câu chuyện y 1100).
+    # Câu hỏi dài (2–3 dòng) thì nhỏ chữ lại để đáy chữ không chạm phụ đề (tâm phụ đề câu mở y 1215).
     for fs in (84, 72, 64, 56):
         th, lh = lines_html(title, "serif", fs, 900), round(fs * 1.24)
-        if 932 + (th.count("<br>") + 1) * lh <= 1092:
+        if 926 + (th.count("<br>") + 1) * lh <= 1088:
             break
-    out += (f'<div id="{p}t" class="serif stroke" style="position:absolute;left:{CX - 460}px;top:932px;width:920px;text-align:center;'
+    out += (f'<div id="{p}t" class="serif stroke" style="position:absolute;left:{CX - 460}px;top:926px;width:920px;text-align:center;'
             f'font-size:{fs}px;line-height:{lh}px;white-space:nowrap">{th}</div>')
     fx.append((f"#{p}t", {"opacity": 0, "scale": 0.9}, {"opacity": 1, "scale": 1, "ease": "back.out(1.6)"}, 0.6, 0.5))
     return out
@@ -793,7 +793,8 @@ def build_html(script, scenes, total, proj):
         vd = max(0.5, sc["dur"] - R.LEAD - R.GAP)
         tot = sum(len(x) for x in parts)
         t0 = sc["start"] + R.LEAD - 0.1
-        y = 1100 if kind == "story" else (1130 if kind == "title" else R.SUB_Y)
+        # y là TÂM phụ đề. Cảnh mở đầu hạ xuống 1215 (đáy 3 dòng ≈1340, trên băng đáy 1440) để câu hỏi chữ to có chỗ.
+        y = 1100 if kind == "story" else ((1215 if MOI else 1130) if kind == "title" else R.SUB_Y)
         acc = 0.0
         # Giờ đọc thật của từng chữ (CHU_KHOP=1, đo bằng Whisper trong tts.py): [[tỉ lệ ký tự, giây], ...]
         pts = sc.get("words") if MOI else None
