@@ -9,8 +9,15 @@
 # 3. Giờ tốt nói bằng giờ đồng hồ ("năm đến bảy giờ sáng"), tối đa 2 giờ; đủ 6 giờ đã có trên thẻ. Code tự đổi nếu câu chỉ có tên giờ.
 # 4. Không nhắc lại ý đã nói: câu chuyện nhắc ≥2 việc của thẻ nên làm / nên tránh sẽ bị code bỏ.
 # 5. Nói tránh việc gì thì có lối ra: code tự thêm "Muốn X, chờ thứ … ngày …" nếu 14 ngày tới có ngày hợp.
-# 6. Kết bằng lý do để lưu hoặc theo dõi (vd "Lưu lại, mai đi chợ Tết xem giờ"), không mời vào web; câu hỏi bình luận phải dễ trả lời.
+# 6. Kết bằng lý do để lưu hoặc theo dõi (vd "Lưu lại, mai đi chợ Tết xem giờ"), không mời vào web. Không hỏi bình luận: code bỏ câu kết có "?", "bình luận", "kể mình"…
 # 7. Lời cho người trung niên, người buôn bán, các mẹ các bà; tránh việc chỉ người trẻ làm (xóa ảnh trong máy…).
+# (thêm 29/12/2026, theo đánh giá của ChatGPT, Gemini về video 30/12)
+# 8. Không tự đá nhau: ngày Tam Nương / Nguyệt Kỵ / hắc đạo mà vẫn hợp việc thì ĐÁP nói luôn cả hai vế ("sắm Tết được, việc lớn nên dời").
+#    ĐÁP chỉ có "Được/Có/Nên" vào ngày xấu thì code tự thêm ", việc lớn nên dời".
+# 9. Tam Nương (mùng 3, 7, 13, 18, 22, 27) và Nguyệt Kỵ (5, 14, 23) cứ vài ngày lại có: chỉ đưa lên câu mở khi trùng dịp lạ
+#    (cuối năm, sát Tết…). Nhắc tới thì giải thích một câu ("ngày dân gian kiêng khởi sự việc lớn"); không nói "Tam Nương thứ mấy trong tháng".
+# 10. Không khuyên tránh chữa bệnh, khám bệnh: code bỏ các việc này khỏi thẻ và lời đọc.
+# 11. Câu mở đã nói gì thì câu chuyện đầu không nhắc lại y hệt.
 
 ### NGÀY: 2027-01-21
 TIÊU ĐỀ: Nguyệt Kỵ gặp chữ Bế

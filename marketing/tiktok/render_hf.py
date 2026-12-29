@@ -134,11 +134,11 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#3a0b0d}
 .page .lu .tx{text-align:left}
 .page .lu .t1{font-size:34px;font-weight:700;color:#4a3426;line-height:44px}
 .page .lu .t2{font-size:30px;color:#7a6550;line-height:40px}
-.legend{position:absolute;left:0;width:100%;display:grid;grid-template-columns:repeat(3,240px);justify-content:center;gap:12px 14px}
-.chip{display:flex;align-items:center;justify-content:center;gap:10px;height:60px;border-radius:40px;background:linear-gradient(180deg,#fff3d1,#f3d98f);
+.legend{position:absolute;left:0;width:100%;display:grid;grid-template-columns:repeat(3,262px);justify-content:center;gap:12px 14px}
+.chip{display:flex;align-items:center;justify-content:center;gap:10px;height:70px;border-radius:40px;background:linear-gradient(180deg,#fff3d1,#f3d98f);
   border:2px solid #c9a24f;box-shadow:0 3px 8px rgba(120,80,20,.25)}
-.chip .c1{font-family:'Playfair Display',serif;font-weight:700;font-size:34px;color:#7e1d1d}
-.chip .c2{font-size:27px;font-weight:700;color:#4a3426;font-variant-numeric:lining-nums}
+.chip .c1{font-family:'Playfair Display',serif;font-weight:700;font-size:41px;color:#7e1d1d}
+.chip .c2{font-size:33px;font-weight:700;color:#4a3426;font-variant-numeric:lining-nums}
 .stroke{color:#f3e4b8;text-shadow:0 0 2px #280808,3px 3px 0 #280808,-3px 3px 0 #280808,3px -3px 0 #280808,-3px -3px 0 #280808,0 6px 18px rgba(0,0,0,.6)}
 """
 
@@ -501,13 +501,13 @@ def hours_moi(p, d, dur, fx):
     NL = 86 if tem else 176
     needle = (f'<g id="{p}hand"><path d="M{C - 6} {C - 58} L{C} {C - NL} L{C + 6} {C - 58} Z" fill="#7e1d1d" stroke="#e8c46a" stroke-width="2"/>'
               f'<circle cx="{C}" cy="{C - NL - 6}" r="9" fill="#e8c46a" stroke="#7e1d1d" stroke-width="3"/></g>')
-    DS, DT = 460, 136  # cỡ và vị trí la bàn trong khung (460: khung kết thúc trên phụ đề y≈1210, hàng giờ không bị phụ đề đè)
+    DS, DT = 440, 136  # (440 từ 29/12: hàng giờ chữ to hơn, cao 70) cỡ và vị trí la bàn trong khung (460: khung kết thúc trên phụ đề y≈1210, hàng giờ không bị phụ đề đè)
     svg = (f'<svg width="{DS}" height="{DS}" viewBox="0 0 640 640" style="position:absolute;left:{(880 - DS) // 2}px;top:{DT}px">{defs}{g}{petals}{needle}{center}{labels}</svg>')
     chips = "".join(f'<div class="chip" id="{p}ch{h["index"]}"><span class="c1">{E(h["chi"])}</span>'
                     f'<span class="c2">{E(h["range"].replace("-", "–"))}</span></div>' for h in hours)
     rows = max(1, (len(hours) + 2) // 3)
     LT = DT + DS + 18
-    H_ = LT + rows * 60 + (rows - 1) * 12 + 46
+    H_ = LT + rows * 70 + (rows - 1) * 12 + 46
     inner = (f'<div class="atitle" style="top:40px;font-size:56px;line-height:68px">Giờ hoàng đạo</div>{orn(360, 112)}{svg}'
              f'<div class="legend" style="top:{LT}px">{chips}</div>')
     out = art_frame(f"{p}c", CX, 380 + H_ // 2, 880, H_, inner)  # mép trên cố định y=380, đáy tránh phụ đề

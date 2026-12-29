@@ -158,7 +158,18 @@ def gio_doc(d):
     return f"Giờ hoàng đạo hôm nay: {', '.join(parts)}."
 
 
+# Việc về sức khỏe không đưa vào nên làm / nên tránh (góp ý 29/12/2026: "tránh chữa bệnh" có thể khiến người xem
+# hoãn đi khám). Bỏ khỏi lời đọc, thẻ và mô tả.
+SUC_KHOE = ("chữa bệnh", "khám bệnh", "châm cứu", "uống thuốc", "bốc thuốc", "phẫu thuật", "mổ", "chữa trị", "trị bệnh")
+
+
+def bo_suc_khoe(chuoi):
+    return ", ".join(x.strip() for x in (chuoi or "").split(",") if x.strip() and not any(k in x.lower() for k in SUC_KHOE))
+
+
 def build(d: dict, le=False, tt=False) -> dict:
+    if not le:
+        d = dict(d, shouldDo=bo_suc_khoe(d.get("shouldDo")), shouldAvoid=bo_suc_khoe(d.get("shouldAvoid")))
     st = load_story(d["iso"], le, tt)
     if tt and not st:
         return None  # ngày này không có bản TikTok riêng: TikTok dùng chung video lịch
@@ -214,7 +225,6 @@ DE_HIEU = [
     (("xây dựng", "sửa nhà", "sửa sang", "động thổ", "sửa tường"), "sửa sang nhà cửa"),
     (("an táng",), "việc tang"),
     (("kiện tụng", "tranh chấp"), "tranh chấp, kiện tụng"),
-    (("chữa bệnh",), "khám chữa bệnh"),
     (("dọn dẹp", "dọn bỏ"), "dọn dẹp nhà cửa"),
     (("dời nhà", "chuyển nhà", "nhập trạch"), "chuyển nhà"),
     (("cầu an", "cúng", "làm việc thiện"), "lễ bái, làm việc thiện"),
@@ -296,7 +306,7 @@ def cau_mo(d, do, avoid):
 HOI_VIEC = {
     "bắt đầu việc mới": "bắt đầu việc mới", "nhận việc mới": "nhận việc mới", "việc hỷ": "cưới hỏi",
     "mua bán, ký kết": "ký hợp đồng", "đi xa": "đi xa", "sửa sang nhà cửa": "sửa nhà",
-    "khám chữa bệnh": "đi khám bệnh", "dọn dẹp nhà cửa": "dọn dẹp nhà cửa", "học hành": "nhập học",
+"dọn dẹp nhà cửa": "dọn dẹp nhà cửa", "học hành": "nhập học",
     "lễ bái, làm việc thiện": "đi lễ, làm việc thiện", "chuyển nhà": "chuyển nhà",
 }
 
@@ -403,7 +413,7 @@ def doc_gio_dong_ho(sub):
 
 
 # Việc không gợi ý "chờ ngày khác" (nhạy cảm hoặc không ai muốn chờ để làm).
-KHONG_GOI_Y = ("táng", "tang", "kiện", "tố tụng", "tranh chấp", "phá", "mạo hiểm", "việc lớn")
+KHONG_GOI_Y = ("táng", "tang", "kiện", "tố tụng", "tranh chấp", "phá", "mạo hiểm", "việc lớn") + SUC_KHOE
 
 
 def ngay_thay(d):
@@ -425,6 +435,19 @@ def ngay_thay(d):
                 s = q["solar"]
                 return f"Muốn {v}, chờ {lower_first(q['weekday'])} {s['day']}/{s['month']}."
     return None
+
+
+def loc_suc_khoe(ln):
+    """Bỏ việc về sức khỏe khỏi câu nên làm / nên tránh: 'Tránh kiện tụng, nhậm chức, chữa bệnh.' → 'Tránh kiện tụng, nhậm chức.'
+    Câu chỉ còn tiền tố thì bỏ cả câu (trả None)."""
+    m = re.match(r"^(nên làm|nên tránh|hôm nay hợp|hôm nay nên|hợp với|hợp|nên|tránh|kiêng|không nên)\s*:?\s*", ln["sub"], re.I)
+    dau = m.group(0) if m else ""
+    ds = [x.strip() for x in re.split(r",|\s+và\s+", ln["sub"][len(dau):].rstrip(" .!")) if x.strip()]
+    ds = [x for x in ds if not any(k in x.lower() for k in SUC_KHOE)]
+    if not ds:
+        return None
+    sub = dau + (", ".join(ds[:-1]) + " và " + ds[-1] if len(ds) > 2 and " và " in ln["sub"] else ", ".join(ds)) + "."
+    return dict(ln, sub=sub, tts=say(sub))
 
 
 def lich_truoc(d, title, lines, n_img, do, avoid):
@@ -455,6 +478,11 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     the_img = {k: (n_ch + 1 + i if moi else last) for i, k in enumerate(cards)}
     if d["iso"] in HOI_RIENG:
         hoi, tl = HOI_RIENG[d["iso"]]
+        # Ngày Tam Nương / Nguyệt Kỵ / hắc đạo mà câu trả lời chỉ nói "Được" thì phần chuyện sau sẽ đá câu mở
+        # (góp ý 29/12/2026: "vừa bảo nhập hàng, vừa bảo ngại việc lớn"). Nói luôn giới hạn ngay câu trả lời.
+        xau = d.get("tamNuong") or d.get("nguyetKy") or not d["hoangDao"]
+        if xau and re.match(r"(được|có|nên)\b", tl, re.I) and not re.search(r"việc lớn|dời|để hôm|ngày khác|nhưng", tl, re.I):
+            tl = tl.rstrip(" .!") + ", việc lớn nên dời."
     else:
         hoi = cau_hoi(d, do, avoid, hoi_hom_qua())
         tl = tra_loi(d, hoi, do, avoid)
@@ -467,6 +495,10 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
         out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": k_bia})
     for k in ("do", "avoid", "hours", "xung"):  # hướng xuất hành: chỉ ghi trong mô tả, không đọc
         for ln in the[k]:
+            if k in ("do", "avoid") and any(x in ln["sub"].lower() for x in SUC_KHOE):
+                ln = loc_suc_khoe(ln)
+                if not ln:
+                    continue
             if k == "hours" and gio_ngan(d) and not doc_gio_dong_ho(ln["sub"]):
                 ln = dict(ln, sub=gio_ngan(d), tts=say(gio_ngan(d)))
             out.append(dict(ln, imgi=the_img.get(k, last)))
@@ -477,7 +509,9 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     # Câu kết: lời riêng của ngày (nếu có), rồi một lý do để theo dõi. Bỏ câu mời vào web cuối video
     # (góp ý 29/12/2026: nghe như quảng cáo; linhco.vn vẫn ở băng đáy và mô tả).
     moi = "Theo dõi để mỗi sáng có lịch mới nhé!"
-    ket = [dict(ln, imgi=k_ket) for ln in ket][:1] or [{"scene": "cta", "sub": "Bạn tuổi gì? Bình luận nhé.", "tts": say("Bạn tuổi gì? Bình luận nhé."), "imgi": k_ket}]
+    # Bỏ câu hỏi bình luận (góp ý 29/12/2026: "Nhà bạn sắm gì cho Tết?" không liên quan lịch, kéo dài cảnh cuối).
+    hoi_bl = re.compile(r"\?|bình luận|kể (cho )?mình|gắn tên|viết vào", re.I)
+    ket = [dict(ln, imgi=k_ket) for ln in ket if not hoi_bl.search(ln["sub"])][:1]
     if not any(re.search(r"theo dõi|lưu", x["sub"], re.I) for x in ket):
         ket.append({"scene": "cta", "sub": moi, "tts": say(moi), "imgi": k_ket})
     # Câu chuyện nhắc lại ≥2 việc đã đọc ở thẻ nên làm / nên tránh thì bỏ (góp ý 29/12/2026: nói lặp làm người xem chán).

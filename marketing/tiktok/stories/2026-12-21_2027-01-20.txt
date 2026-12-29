@@ -171,11 +171,10 @@ CẢNH [kết]: Món đồ nào bạn sẽ bỏ đi trước năm mới? Bình l
 
 ### NGÀY: 2026-12-30
 TIÊU ĐỀ: Áp chót năm, ngày hợp sắm Tết
-HỎI: Áp chót năm, hôm nay sắm Tết được không?
-ĐÁP: Được, trực Mãn hợp cầu tài, nhập hàng.
-CẢNH [mở đầu]: Ngày áp chót của năm lại rơi đúng ngày Tam Nương!
-CẢNH [chuyện]: Hai mươi hai âm lịch là ngày Tam Nương thứ năm trong tháng mười một.
-CẢNH [chuyện]: Thêm sao Bạch Hổ hắc đạo, hổ trắng phương Tây, nên dân gian ngại việc vui lớn hôm nay.
+HỎI: Áp chót năm trúng Tam Nương, sắm Tết được không?
+ĐÁP: Được, Tam Nương chỉ kiêng khởi sự việc lớn.
+CẢNH [chuyện]: Hai mươi hai âm lịch là một trong sáu ngày Tam Nương của tháng.
+CẢNH [chuyện]: Thêm sao Bạch Hổ hắc đạo, nên dân gian ngại việc vui lớn như cưới hỏi.
 CẢNH [chuyện]: Bù lại, trực Mãn là chữ đầy đủ, hợp với cầu tài, cúng tế, nhập hàng.
 CẢNH [chuyện]: Cuối năm, nhập hàng Tết từ sớm cũng là một cách để năm mới đủ đầy.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Tỵ, chín đến mười một giờ trưa.
@@ -188,8 +187,8 @@ CẢNH [kết]: Nhà bạn đã sắm gì cho Tết chưa? Kể cho mình nghe n
 TIÊU ĐỀ: Áp chót năm trúng Tam Nương
 HỎI: Áp chót năm lại trúng ngày Tam Nương!
 ĐÁP: Việc vui để hôm khác, sắm Tết thì được.
-CẢNH [mở đầu]: Ngày áp chót của năm lại rơi đúng Tam Nương.
-CẢNH [chuyện]: Hai mươi hai âm lịch, Tam Nương cuối cùng của tháng.
+CẢNH [mở đầu]: Tam Nương là ngày dân gian kiêng khởi sự việc lớn.
+CẢNH [chuyện]: Hai mươi hai âm lịch là một trong sáu ngày Tam Nương của tháng.
 CẢNH [chuyện]: Thêm sao Bạch Hổ, nên cưới hỏi, mừng vui lớn thì dời lại.
 CẢNH [chuyện]: Bù lại là chữ Mãn, nghĩa là đầy, hợp cầu tài.
 CẢNH [chuyện]: Đi chợ sắm Tết, nhập hàng từ sớm là vừa đẹp.
@@ -202,8 +201,7 @@ CẢNH [kết]: Nhà bạn đã sắm gì cho Tết chưa? Kể mình nghe nhé!
 ### NGÀY: 2026-12-31
 TIÊU ĐỀ: Giao thừa dương lịch, ngày hoàng đạo
 HỎI: Giao thừa Tây, nên đón năm mới ở đâu?
-ĐÁP: Ngày hoàng đạo, đón gần nhà, về sớm là đẹp.
-CẢNH [mở đầu]: Đêm nay giao thừa dương lịch, mà hôm nay lại là ngày Nguyệt Kỵ!
+ĐÁP: Gần nhà, vì hôm nay trúng Nguyệt Kỵ, kiêng đi xa.
 CẢNH [chuyện]: Hai mươi ba âm lịch là ngày Nguyệt Kỵ cuối của tháng mười một. Mùng năm, mười bốn, hai ba, dân gian dặn tránh đi xa.
 CẢNH [chuyện]: Nhưng lịch cũng ghi Ngọc Đường hoàng đạo, trực Bình, chữ của sự yên ổn.
 CẢNH [chuyện]: Nên lời khuyên rất nhẹ nhàng: đón năm mới gần nhà, bên người thân. Đi chơi thì đi gần, về sớm.
@@ -218,7 +216,7 @@ CẢNH [kết]: Khoảnh khắc giao thừa bạn sẽ ở đâu? Chúc bạn m�
 TIÊU ĐỀ: Giao thừa Tây trúng Nguyệt Kỵ
 HỎI: Giao thừa Tây trúng Nguyệt Kỵ, có nên đi chơi?
 ĐÁP: Đi gần, về sớm là được.
-CẢNH [mở đầu]: Đêm nay giao thừa dương lịch, mà hôm nay lại là Nguyệt Kỵ.
+CẢNH [mở đầu]: Nguyệt Kỵ là ngày dân gian kiêng đi xa, khởi sự việc lớn.
 CẢNH [chuyện]: Mùng năm, mười bốn, hai ba, đi chơi cũng thiệt nữa là đi buôn.
 CẢNH [chuyện]: Nhưng lịch cũng ghi Ngọc Đường hoàng đạo, chữ Bình là yên ổn.
 CẢNH [chuyện]: Nên đón năm mới gần nhà, bên người thân là đẹp nhất.
@@ -232,7 +230,7 @@ CẢNH [kết]: Khoảnh khắc giao thừa bạn sẽ ở đâu? Bình luận n
 ### NGÀY: 2027-01-01
 TIÊU ĐỀ: Năm mới dương lịch, vẫn là năm Ngọ
 HỎI: Tết Dương lịch, hôm nay nên làm gì?
-ĐÁP: Trực Định, hợp ký kết, mua bán, đặt mục tiêu.
+ĐÁP: Hợp ký kết, mua bán; đi xa thì để hôm khác.
 CẢNH [mở đầu]: Chúc mừng năm mới 2027! Nhưng theo âm lịch, mình vẫn đang ở năm Bính Ngọ đấy.
 CẢNH [chuyện]: Năm Đinh Mùi chỉ bắt đầu từ mùng một Tết, tức ngày 6/2/2027.
 CẢNH [chuyện]: Hôm nay là hai mươi bốn tháng mười một âm lịch, ngày Canh Thìn, sao Thiên Lao hắc đạo.
@@ -264,7 +262,7 @@ CẢNH [kết]: Mục tiêu số một năm 2027 của bạn là gì? Bình lu�
 ### NGÀY: 2027-01-02
 TIÊU ĐỀ: Đầu năm mới, ngày hợp trồng cây, sửa nhà
 HỎI: Đầu năm mới, có nên sửa nhà, trồng cây?
-ĐÁP: Nên, trực Chấp hợp xây dựng, trồng cây.
+ĐÁP: Nên, hôm nay hợp xây sửa, trồng cây; đi xa để hôm khác.
 CẢNH [mở đầu]: Ngày thứ hai của năm mới, hợp để trồng cây, sửa nhà!
 CẢNH [chuyện]: Hôm nay là trực Chấp, chữ của nắm giữ, vun trồng.
 CẢNH [chuyện]: Người xưa chọn ngày Chấp để xây dựng, trồng cây, sửa nhà, những việc cần bền bỉ.
@@ -280,7 +278,7 @@ CẢNH [kết]: Bạn sẽ vun trồng thói quen nào trong năm nay? Bình lu�
 TIÊU ĐỀ: Lời hứa đầu năm còn không
 HỎI: Mới qua một ngày, lời hứa đầu năm còn không?
 ĐÁP: Ngày Chấp, hợp giữ lời.
-CẢNH [mở đầu]: Ngày thứ hai của năm mới, lời hứa hôm qua còn giữ được không?
+CẢNH [mở đầu]: Ngày thứ hai của năm mới, lời hứa vẫn còn nóng hổi.
 CẢNH [chuyện]: Hôm nay gặp chữ Chấp, nghĩa là nắm giữ, vun trồng.
 CẢNH [chuyện]: Ông bà mình chọn ngày Chấp để trồng cây, sửa nhà, làm việc cần bền.
 CẢNH [chuyện]: Có sao Huyền Vũ, nên đi xa, chuyển nhà thì để hôm khác.
