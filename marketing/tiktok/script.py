@@ -367,10 +367,11 @@ def _buoi(h):
     return "đêm" if h < 3 or h >= 23 else "sáng" if h < 11 else "trưa" if h < 13 else "chiều" if h < 18 else "tối"
 
 
-def khung_gio(index):
-    """Giờ con giáp → giờ đồng hồ đọc được: Mão → '5 đến 7 giờ sáng', Ngọ → '11 giờ trưa đến 1 giờ chiều'."""
+def khung_gio(index, den=None):
+    """Giờ con giáp → giờ đồng hồ đọc được: Mão → '5 đến 7 giờ sáng', Ngọ → '11 giờ trưa đến 1 giờ chiều'.
+    den: giờ con giáp cuối khi gộp các giờ liền nhau (Thìn + Tỵ → '7 đến 11 giờ trưa')."""
     a = (index * 2 - 1) % 24
-    b = (a + 2) % 24
+    b = ((index if den is None else den) * 2 + 1) % 24
     if _buoi(a) == _buoi(b):
         return f"{_gio12(a)} đến {_gio12(b)} giờ {_buoi(a)}"
     return f"{_gio12(a)} giờ {_buoi(a)} đến {_gio12(b)} giờ {_buoi(b)}"
@@ -383,7 +384,10 @@ def gio_ngan(d):
     ngay = [h for h in hs if 3 <= h["index"] <= 9] or hs
     if not ngay:
         return ""
-    return "Giờ đẹp: " + " và ".join(khung_gio(h["index"]) for h in ngay[:2]) + "."
+    ix = [h["index"] for h in ngay[:2]]
+    if len(ix) == 2 and ix[1] == ix[0] + 1:  # hai giờ liền nhau đọc gộp một khung
+        return f"Giờ đẹp: {khung_gio(ix[0], ix[1])}."
+    return "Giờ đẹp: " + " và ".join(khung_gio(i) for i in ix) + "."
 
 
 def R_viec(sub):
