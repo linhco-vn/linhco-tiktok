@@ -496,7 +496,7 @@ def hours_moi(p, d, dur, fx):
     NL = 86 if tem else 176
     needle = (f'<g id="{p}hand"><path d="M{C - 6} {C - 58} L{C} {C - NL} L{C + 6} {C - 58} Z" fill="#7e1d1d" stroke="#e8c46a" stroke-width="2"/>'
               f'<circle cx="{C}" cy="{C - NL - 6}" r="9" fill="#e8c46a" stroke="#7e1d1d" stroke-width="3"/></g>')
-    DS, DT = 540, 136  # cỡ và vị trí la bàn trong khung
+    DS, DT = 460, 136  # cỡ và vị trí la bàn trong khung (460: khung kết thúc trên phụ đề y≈1210, hàng giờ không bị phụ đề đè)
     svg = (f'<svg width="{DS}" height="{DS}" viewBox="0 0 640 640" style="position:absolute;left:{(880 - DS) // 2}px;top:{DT}px">{defs}{g}{petals}{needle}{center}{labels}</svg>')
     chips = "".join(f'<div class="chip" id="{p}ch{h["index"]}"><span class="c1">{E(h["chi"])}</span>'
                     f'<span class="c2">{E(h["range"].replace("-", "–"))}</span></div>' for h in hours)
@@ -505,7 +505,7 @@ def hours_moi(p, d, dur, fx):
     H_ = LT + rows * 60 + (rows - 1) * 12 + 46
     inner = (f'<div class="atitle" style="top:40px;font-size:56px;line-height:68px">Giờ hoàng đạo</div>{orn(360, 112)}{svg}'
              f'<div class="legend" style="top:{LT}px">{chips}</div>')
-    out = art_frame(f"{p}c", CX, 790, 880, H_, inner)
+    out = art_frame(f"{p}c", CX, 380 + H_ // 2, 880, H_, inner)  # mép trên cố định y=380, đáy tránh phụ đề
     fx.append((f"#{p}c", {"opacity": 0, "scale": 0.94}, {"opacity": 1, "scale": 1, "ease": "back.out(1.4)"}, 0, 0.5))
     fx.append((f"#{p}rays", {"rotation": 0, "svgOrigin": f"{C} {C}"}, {"rotation": 60, "ease": "none"}, 0, dur))
     for h in hours:

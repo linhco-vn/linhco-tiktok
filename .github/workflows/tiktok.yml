@@ -240,3 +240,14 @@ jobs:
           if ls "$OUT_DIR"/le/linhco-le-*.mp4 >/dev/null 2>&1; then
             python marketing/tiktok/send_mail.py "$OUT_DIR"/le/linhco-le-*.mp4 "$OUT_DIR/le/kich-ban.txt"
           fi
+
+      - name: Báo video dựng bằng bản dự phòng
+        # Mẫu mới (HyperFrames) lỗi, kể cả bị chặn vì chữ đè, thì video vẫn được dựng bằng bản cũ và vẫn lưu, gửi như thường;
+        # bước này cho lượt chạy báo LỖI để không lặng lẽ đăng bản cũ nhiều ngày liền.
+        if: ${{ always() }}
+        run: |
+          loi=0
+          for f in "$OUT_DIR/du-phong.txt" "$OUT_DIR/tt/du-phong.txt"; do
+            if [ -f "$f" ]; then echo "::error::Video dựng bằng bản dự phòng (mẫu cũ): $(head -c 300 "$f")"; loi=1; fi
+          done
+          exit $loi
