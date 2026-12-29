@@ -41,6 +41,19 @@ def main():
             os.environ["HOM_QUA"] = hq_json
         except Exception as e:
             print("Không lấy được dữ liệu hôm qua:", e, file=sys.stderr)
+        # Dữ liệu 14 ngày tới: nói tránh việc gì thì chỉ luôn ngày gần nhất hợp việc đó (script.ngay_thay).
+        try:
+            h0 = dt.date(hom_nay["year"], hom_nay["month"], hom_nay["day"])
+            toi = []
+            for k in range(1, 15):
+                r = subprocess.run(["node", "--experimental-strip-types", os.path.join(HERE, "day.mjs"), (h0 + dt.timedelta(days=k)).isoformat()],
+                                   capture_output=True, text=True, encoding="utf-8", check=True)
+                toi.append(json.loads(r.stdout))
+            nt_json = os.path.join(OUT, "ngay-toi.json")
+            json.dump(toi, open(nt_json, "w", encoding="utf-8"), ensure_ascii=False)
+            os.environ["NGAY_TOI"] = nt_json
+        except Exception as e:
+            print("Không lấy được dữ liệu 14 ngày tới:", e, file=sys.stderr)
         le = "--le" in sys.argv  # video ngày lễ: kịch bản stories/dac-biet-*.txt, ảnh assets/le/
         tt = "--tt" in sys.argv  # bản TikTok riêng: khối '### TIKTOK: <ngày>' trong stories/*.txt
         with open(script_json, "w", encoding="utf-8") as f:

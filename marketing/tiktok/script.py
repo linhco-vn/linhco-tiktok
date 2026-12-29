@@ -131,7 +131,7 @@ def kiem_anh(iso, lines):
     mo = json.load(open(p, encoding="utf-8"))
     for ln in lines:
         i = ln.get("imgi")
-        if ln["scene"] != "story" or i is None or i >= len(mo) or ln["sub"].startswith("Hôm nay là "):
+        if ln["scene"] != "story" or i is None or i >= len(mo) or ln["sub"].startswith("Hôm nay là ") or ln.get("them"):
             continue
         cu = mo[i].get("loi_doc", "")
         if cu.startswith(("Cảnh cuối", "Minh họa", "Ảnh bìa")):
@@ -359,10 +359,68 @@ def tra_loi(d, hoi, do, avoid):
     return "Ngày hoàng đạo, ngày tốt." if tot else f"{xau[:1].upper() + xau[1:]}, việc lớn nên thận trọng."
 
 
+def _gio12(h):
+    return 12 if h % 12 == 0 else h % 12
+
+
+def _buoi(h):
+    return "đêm" if h < 3 or h >= 23 else "sáng" if h < 11 else "trưa" if h < 13 else "chiều" if h < 18 else "tối"
+
+
+def khung_gio(index):
+    """Giờ con giáp → giờ đồng hồ đọc được: Mão → '5 đến 7 giờ sáng', Ngọ → '11 giờ trưa đến 1 giờ chiều'."""
+    a = (index * 2 - 1) % 24
+    b = (a + 2) % 24
+    if _buoi(a) == _buoi(b):
+        return f"{_gio12(a)} đến {_gio12(b)} giờ {_buoi(a)}"
+    return f"{_gio12(a)} giờ {_buoi(a)} đến {_gio12(b)} giờ {_buoi(b)}"
+
+
 def gio_ngan(d):
-    """Giờ hoàng đạo đọc gọn: chỉ tên giờ (khung giờ cụ thể đã hiện trên thẻ)."""
-    tot = [h["chi"] for h in d["goodHours"]]
-    return f"Giờ tốt: {', '.join(tot)}." if tot else ""
+    """Giờ đẹp đọc bằng giờ đồng hồ (người xem không nhớ giờ Dần, giờ Mão là mấy giờ – góp ý 29/12/2026):
+    đọc tối đa 2 giờ ban ngày (Mão → Dậu), đủ 6 giờ đã hiện trên thẻ."""
+    hs = d["goodHours"]
+    ngay = [h for h in hs if 3 <= h["index"] <= 9] or hs
+    if not ngay:
+        return ""
+    return "Giờ đẹp: " + " và ".join(khung_gio(h["index"]) for h in ngay[:2]) + "."
+
+
+def R_viec(sub):
+    """Các việc trong câu nên làm / nên tránh (cùng cách tách với render.viec_trong_loi)."""
+    t = re.sub(r"^(nên làm|nên tránh|hôm nay hợp|hôm nay nên|hợp với|hợp|nên|tránh|kiêng|không nên)\s*:?\s*", "", (sub or "").strip(), flags=re.I).rstrip(" .!")
+    ds = [x.strip() for x in re.split(r",|\s+và\s+", t) if x.strip()]
+    return ds if 1 <= len(ds) <= 4 and all(len(x) <= 28 for x in ds) else None
+
+
+def doc_gio_dong_ho(sub):
+    """Câu giờ tốt viết sẵn đã nói giờ đồng hồ chưa (vd 'giờ Mão, năm đến bảy giờ sáng')."""
+    return bool(re.search(r"\d|giờ (sáng|trưa|chiều|tối)", sub or ""))
+
+
+# Việc không gợi ý "chờ ngày khác" (nhạy cảm hoặc không ai muốn chờ để làm).
+KHONG_GOI_Y = ("táng", "tang", "kiện", "tố tụng", "tranh chấp", "phá", "mạo hiểm", "việc lớn")
+
+
+def ngay_thay(d):
+    """Nói tránh việc gì thì chỉ luôn ngày gần nhất hợp làm việc đó (góp ý 29/12/2026: 'không mở hàng hôm nay
+    thì ngày nào?'). Đọc dữ liệu 14 ngày tới do build.py ghi (biến NGAY_TOI). Không tìm được thì trả None."""
+    p = os.environ.get("NGAY_TOI")
+    if not p or not os.path.exists(p):
+        return None
+    try:
+        toi = json.load(open(p, encoding="utf-8"))
+    except Exception:
+        return None
+    tach = lambda x: [v.strip() for v in (x or "").split(",") if v.strip()]
+    for v in tach(d.get("shouldAvoid"))[:4]:
+        if any(k in v.lower() for k in KHONG_GOI_Y):
+            continue
+        for q in toi:
+            if v in tach(q.get("shouldDo")):
+                s = q["solar"]
+                return f"Muốn {v}, chờ {lower_first(q['weekday'])} {s['day']}/{s['month']}."
+    return None
 
 
 def lich_truoc(d, title, lines, n_img, do, avoid):
@@ -405,13 +463,23 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
         out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": k_bia})
     for k in ("do", "avoid", "hours", "xung"):  # hướng xuất hành: chỉ ghi trong mô tả, không đọc
         for ln in the[k]:
-            if k == "hours" and gio_ngan(d):
+            if k == "hours" and gio_ngan(d) and not doc_gio_dong_ho(ln["sub"]):
                 ln = dict(ln, sub=gio_ngan(d), tts=say(gio_ngan(d)))
             out.append(dict(ln, imgi=the_img.get(k, last)))
-    # Câu kết: lời mời riêng của ngày (nếu có) + mời xem hợp tuổi trên web (kéo người xem về linhco.vn).
-    moi = "Xem ngày hợp tuổi bạn tại linhco.vn nhé!"
+        if k == "avoid" and the[k]:
+            c = ngay_thay(d)
+            if c:  # câu riêng trên ảnh của thẻ nên tránh (không đổi danh sách trên thẻ)
+                out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": the_img.get(k, last), "them": True})
+    # Câu kết: lời riêng của ngày (nếu có), rồi một lý do để theo dõi. Bỏ câu mời vào web cuối video
+    # (góp ý 29/12/2026: nghe như quảng cáo; linhco.vn vẫn ở băng đáy và mô tả).
+    moi = "Theo dõi để mỗi sáng có lịch mới nhé!"
     ket = [dict(ln, imgi=k_ket) for ln in ket][:1] or [{"scene": "cta", "sub": "Bạn tuổi gì? Bình luận nhé.", "tts": say("Bạn tuổi gì? Bình luận nhé."), "imgi": k_ket}]
-    ket.append({"scene": "cta", "sub": moi, "tts": say(moi), "imgi": k_ket})
+    if not any(re.search(r"theo dõi|lưu", x["sub"], re.I) for x in ket):
+        ket.append({"scene": "cta", "sub": moi, "tts": say(moi), "imgi": k_ket})
+    # Câu chuyện nhắc lại ≥2 việc đã đọc ở thẻ nên làm / nên tránh thì bỏ (góp ý 29/12/2026: nói lặp làm người xem chán).
+    # Mỗi câu giữ ảnh riêng (imgi) nên bỏ câu không làm lệch ảnh các câu khác.
+    da_doc = [v.lower() for k in ("do", "avoid") for ln in the[k] for v in (R_viec(ln["sub"]) or [])]
+    chuyen = [c for c in chuyen if sum(v in c["sub"].lower() for v in da_doc) < 2] or chuyen[:1]
     # Chuyện kể: giữ theo thứ tự tới khi chạm ngân sách (luôn giữ ít nhất 1 câu).
     con = NGAN_SACH - sum(map(am_tiet, out + ket))
     for i, c in enumerate(chuyen):
