@@ -171,8 +171,8 @@ CẢNH [kết]: Món đồ nào bạn sẽ bỏ đi trước năm mới? Bình l
 
 ### NGÀY: 2026-12-30
 TIÊU ĐỀ: Áp chót năm, ngày hợp sắm Tết
-HỎI: Áp chót năm trúng Tam Nương, sắm Tết được không?
-ĐÁP: Được, Tam Nương chỉ kiêng khởi sự việc lớn.
+HỎI: Áp chót năm, nên làm gì, kiêng gì?
+ĐÁP: Nên sắm Tết, cầu tài; tránh cưới hỏi, việc lớn.
 CẢNH [mở đầu]: ~ giữ chỗ ảnh, không đọc (trùng câu hỏi): Ngày áp chót của năm lại rơi đúng ngày Tam Nương!
 CẢNH [chuyện]: Hai mươi hai âm lịch là một trong sáu ngày Tam Nương của tháng.
 CẢNH [chuyện]: Thêm sao Bạch Hổ hắc đạo, nên dân gian ngại việc vui lớn như cưới hỏi.
@@ -201,8 +201,8 @@ CẢNH [kết]: Nhà bạn đã sắm gì cho Tết chưa? Kể mình nghe nhé!
 
 ### NGÀY: 2026-12-31
 TIÊU ĐỀ: Giao thừa dương lịch, ngày hoàng đạo
-HỎI: Giao thừa Tây, nên đón năm mới ở đâu?
-ĐÁP: Gần nhà, vì hôm nay trúng Nguyệt Kỵ, kiêng đi xa.
+HỎI: Giao thừa Tây, nên làm gì, kiêng gì?
+ĐÁP: Việc thường ngày thì được; kiêng đi xa, đón năm mới gần nhà.
 CẢNH [mở đầu]: ~ giữ chỗ ảnh, không đọc (trùng câu trả lời): Đêm nay giao thừa dương lịch, mà hôm nay lại là ngày Nguyệt Kỵ!
 CẢNH [chuyện]: Hai mươi ba âm lịch là ngày Nguyệt Kỵ cuối của tháng mười một. Mùng năm, mười bốn, hai ba, dân gian dặn tránh đi xa.
 CẢNH [chuyện]: Nhưng lịch cũng ghi Ngọc Đường hoàng đạo, trực Bình, chữ của sự yên ổn.
@@ -231,7 +231,7 @@ CẢNH [kết]: Khoảnh khắc giao thừa bạn sẽ ở đâu? Bình luận n
 
 ### NGÀY: 2027-01-01
 TIÊU ĐỀ: Năm mới dương lịch, vẫn là năm Ngọ
-HỎI: Tết Dương lịch, hôm nay nên làm gì?
+HỎI: Tết Dương lịch nên làm gì, kiêng gì?
 ĐÁP: Cưới hỏi, ký kết vẫn hợp, chỉ kiêng đi xa.
 CẢNH [mở đầu]: Chúc mừng năm mới 2027! Nhưng theo âm lịch, mình vẫn đang ở năm Bính Ngọ đấy.
 CẢNH [chuyện]: Năm Đinh Mùi chỉ bắt đầu từ mùng một Tết, tức ngày 6 tháng 2.
@@ -263,8 +263,8 @@ CẢNH [kết]: Mục tiêu số một năm 2027 của bạn là gì? Bình lu�
 
 ### NGÀY: 2027-01-02
 TIÊU ĐỀ: Đầu năm mới, ngày hợp trồng cây, sửa nhà
-HỎI: Đầu năm mới, có nên sửa nhà, trồng cây?
-ĐÁP: Nên, hôm nay hợp xây sửa, trồng cây; đi xa để hôm khác.
+HỎI: Thứ Bảy đầu năm, nên làm gì, kiêng gì?
+ĐÁP: Nên sửa nhà, trồng cây; đi xa để hôm khác.
 CẢNH [mở đầu]: Ngày thứ hai của năm mới, hợp để trồng cây, sửa nhà!
 CẢNH [chuyện]: Hôm nay là trực Chấp, chữ của nắm giữ, vun trồng.
 CẢNH [chuyện]: Người xưa chọn ngày Chấp để xây dựng, trồng cây, sửa nhà, những việc cần bền bỉ.

@@ -333,18 +333,10 @@ def cau_hoi(d, do, avoid, bo=None):
         dip = {(23, 12): "cúng ông Táo"}.get((l["day"], l["month"])) or (ngay_le(d) or [""])[0]  # tên dài thì gọi gọn
         if dip and len(dip) <= 26:
             return f"{dip[:1].upper() + dip[1:]}: nên làm gì?"
-    tot = d["hoangDao"] and not d.get("tamNuong") and not d.get("nguyetKy")
-    s = d["solar"]
-    so_ngay = dt.date(s["year"], s["month"], s["day"]).toordinal()
-    for nhom in ((do, avoid) if tot else (avoid,)):
-        # đúng 2 việc câu mở đọc lên, để câu hỏi được trả lời ngay. Có 2 việc hỏi được thì ngày chẵn/lẻ lấy luân phiên,
-        # để hai ngày liền nhau cùng kiêng một việc (vd 1/1 và 2/1/2027 cùng tránh đi xa) không ra cùng một câu hỏi.
-        hoi = sorted(HOI_VIEC[v] for v in de_hieu(nhom, 2) if v in HOI_VIEC)  # xếp cố định để luân phiên không phụ thuộc thứ tự lịch ghi
-        if bo:  # trùng câu hôm qua thì đổi sang việc khác nếu có
-            hoi = [h for h in hoi if f"Hôm nay có nên {h}?" != bo] or hoi
-        if hoi:
-            return f"Hôm nay có nên {hoi[so_ngay % len(hoi)]}?"
-    return "Hôm nay nên làm gì, kiêng gì?"
+    # Số liệu YouTube 18–29/12/2026: câu hỏi chung "Hôm nay Thứ Sáu nên làm gì, kiêng gì?" 2,3 N, "Hôm nay hợp làm việc gì?" 4,7 N;
+    # câu hỏi một việc hẹp ("cưới có sao không?" 63, "dọn nhà được không?" ~60) người không định làm việc đó lướt qua.
+    # Nên câu mở luôn hỏi chung; tên thứ đổi theo ngày để hai ngày liền nhau không trùng câu.
+    return f"Hôm nay {d['weekday']} nên làm gì, kiêng gì?"
 
 
 # Số liệu YouTube 23/12/2026: video lịch ≤45 s được xem 94%, dài hơn ~70%; người xem bỏ nhiều nhất ở 12 s đầu
@@ -366,6 +358,9 @@ def tra_loi(d, hoi, do, avoid):
         if tot and viec in hop:
             return "Có, ngày hoàng đạo, ngày tốt."
         return f"Không nên, {xau or 'lịch khuyên tránh'}."
+    nen, tranh = de_hieu(do, 1), de_hieu(avoid, 1)
+    if nen and tranh:  # trả lời đúng câu hỏi chung: một việc nên, một việc kiêng
+        return f"Nên {HOI_VIEC.get(nen[0], nen[0])}, tránh {HOI_VIEC.get(tranh[0], tranh[0])}."
     return "Ngày hoàng đạo, ngày tốt." if tot else f"{xau[:1].upper() + xau[1:]}, việc lớn nên thận trọng."
 
 
