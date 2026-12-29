@@ -501,11 +501,13 @@ def hours_moi(p, d, dur, fx):
     NL = 86 if tem else 176
     needle = (f'<g id="{p}hand"><path d="M{C - 6} {C - 58} L{C} {C - NL} L{C + 6} {C - 58} Z" fill="#7e1d1d" stroke="#e8c46a" stroke-width="2"/>'
               f'<circle cx="{C}" cy="{C - NL - 6}" r="9" fill="#e8c46a" stroke="#7e1d1d" stroke-width="3"/></g>')
-    DS, DT = 440, 136  # (440 từ 29/12: hàng giờ chữ to hơn, cao 70) cỡ và vị trí la bàn trong khung (460: khung kết thúc trên phụ đề y≈1210, hàng giờ không bị phụ đề đè)
+    rows = max(1, (len(hours) + 2) // 3)
+    # Hai hàng giờ (4–6 giờ tốt): la bàn nhỏ lại để đáy khung (≈1092) nằm trên phụ đề 2 dòng (tâm 1210, mép trên ≈1122).
+    # Bản 440 cho mọi ngày làm phụ đề đè hàng giờ thứ hai (video 30/12, người dùng chụp lại 29/12/2026).
+    DS, DT = (440 if rows == 1 else 360), 136  # (440 từ 29/12: hàng giờ chữ to hơn, cao 70) cỡ và vị trí la bàn trong khung (460: khung kết thúc trên phụ đề y≈1210, hàng giờ không bị phụ đề đè)
     svg = (f'<svg width="{DS}" height="{DS}" viewBox="0 0 640 640" style="position:absolute;left:{(880 - DS) // 2}px;top:{DT}px">{defs}{g}{petals}{needle}{center}{labels}</svg>')
     chips = "".join(f'<div class="chip" id="{p}ch{h["index"]}"><span class="c1">{E(h["chi"])}</span>'
                     f'<span class="c2">{E(h["range"].replace("-", "–"))}</span></div>' for h in hours)
-    rows = max(1, (len(hours) + 2) // 3)
     LT = DT + DS + 18
     H_ = LT + rows * 70 + (rows - 1) * 12 + 46
     inner = (f'<div class="atitle" style="top:40px;font-size:56px;line-height:68px">Giờ hoàng đạo</div>{orn(360, 112)}{svg}'
