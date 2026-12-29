@@ -4,6 +4,7 @@ Dùng: python render.py script.json timing.json out.mp4
 Phông chữ: FONT_DIR chứa BeVietnamPro-SemiBold.ttf, BeVietnamPro-Bold.ttf, PlayfairDisplay-VF.ttf.
 Toàn bộ hình vẽ bằng mã (không dùng ảnh AI), màu và phông theo nhận diện của web Linh Cơ.
 """
+import re
 import json
 import math
 import os
@@ -404,12 +405,33 @@ def items_of(s):
     return [x.strip() for x in s.split(",") if x.strip()][:4]
 
 
+_TIEN_TO = re.compile(r"^(nên làm|nên tránh|hôm nay hợp|hôm nay nên|hợp với|hợp|nên|tránh|kiêng|không nên)\s*:?\s*", re.I)
+
+
+def viec_trong_loi(sub):
+    """Các việc được ĐỌC trong câu nên làm / nên tránh ("Hợp dọn dẹp, đi khám bệnh, cúng giải hạn.").
+    Thẻ trên hình dùng đúng các việc này để chữ khớp lời; không tách được gọn thì trả None (thẻ lấy dữ liệu ngày)."""
+    t = _TIEN_TO.sub("", (sub or "").strip()).rstrip(" .!")
+    ds = [x.strip() for x in re.split(r",|\s+và\s+", t) if x.strip()]
+    if not 1 <= len(ds) <= 4 or any(len(x) > 28 or re.search(r"\b(vì|nhưng|để|nên|thì)\b", x) for x in ds):
+        return None
+    return ds
+
+
+def the_ngay(d, ln):
+    """Dữ liệu ngày cho thẻ nên làm / nên tránh, với danh sách việc thay bằng đúng các việc trong lời đọc."""
+    ds = viec_trong_loi(ln.get("sub"))
+    if not ds:
+        return d
+    return dict(d, **{"shouldDo" if ln.get("scene") == "do" else "shouldAvoid": ", ".join(ds)})
+
+
 def s_do(base, d, ln, tl, dur):
-    s_list(base, d, ln, tl, dur, "Nên làm", items_of(d["shouldDo"]), GREEN, "✓")
+    s_list(base, d, ln, tl, dur, "Nên làm", items_of(the_ngay(d, ln)["shouldDo"]), GREEN, "✓")
 
 
 def s_avoid(base, d, ln, tl, dur):
-    s_list(base, d, ln, tl, dur, "Nên tránh", items_of(d["shouldAvoid"]), BAD, "✕")
+    s_list(base, d, ln, tl, dur, "Nên tránh", items_of(the_ngay(d, ln)["shouldAvoid"]), BAD, "✕")
 
 
 DIRS = {"Chính Bắc": 0, "Đông Bắc": 45, "Chính Đông": 90, "Đông Nam": 135, "Chính Nam": 180, "Tây Nam": 225, "Chính Tây": 270, "Tây Bắc": 315}

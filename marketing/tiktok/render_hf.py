@@ -540,6 +540,8 @@ def hours_moi(p, d, dur, fx):
 def scene_html(i, sc, d):
     """HTML của một cảnh + danh sách hiệu ứng (selector, kiểu, thời điểm trong cảnh, thông số)."""
     ln, kind, dur = sc["line"], sc["line"]["scene"], sc["dur"]
+    if kind in ("do", "avoid"):
+        d = R.the_ngay(d, ln)  # thẻ ghi đúng các việc được đọc
     p = f"s{i}"
     fx = []  # (selector, from_vars, to_vars, at, duration)
     pop = lambda sel, at=0.0, s0=0.9: fx.append((sel, {"opacity": 0, "scale": s0}, {"opacity": 1, "scale": 1, "ease": "back.out(1.6)"}, at, 0.5))
