@@ -232,7 +232,7 @@ CẢNH [kết]: Khoảnh khắc giao thừa bạn sẽ ở đâu? Bình luận n
 ### NGÀY: 2027-01-01
 TIÊU ĐỀ: Năm mới dương lịch, vẫn là năm Ngọ
 HỎI: Tết Dương lịch, hôm nay nên làm gì?
-ĐÁP: Hợp ký kết, mua bán; đi xa thì để hôm khác.
+ĐÁP: Cưới hỏi, ký kết vẫn hợp, chỉ kiêng đi xa.
 CẢNH [mở đầu]: Chúc mừng năm mới 2027! Nhưng theo âm lịch, mình vẫn đang ở năm Bính Ngọ đấy.
 CẢNH [chuyện]: Năm Đinh Mùi chỉ bắt đầu từ mùng một Tết, tức ngày 6 tháng 2.
 CẢNH [chuyện]: Hôm nay là hai mươi bốn tháng mười một âm lịch, ngày Canh Thìn, sao Thiên Lao hắc đạo.
