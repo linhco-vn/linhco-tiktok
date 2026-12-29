@@ -237,8 +237,13 @@ def title_moi(p, ln, d, dur, fx):
         fx.append((f"#{p}sp{k}", {"x": 0, "y": 0, "opacity": 1, "scale": rnd.uniform(.6, 1.4)},
                    {"x": math.cos(math.radians(ang)) * dist, "y": math.sin(math.radians(ang)) * dist, "opacity": 0, "scale": 0.2, "ease": "power2.out", "immediateRender": False},
                    0.4 + rnd.uniform(0, 0.2), rnd.uniform(0.7, 1.1)))
+    # Câu hỏi dài (2–3 dòng) thì nhỏ chữ lại để đáy chữ không chạm phụ đề (câu mở y 1130, câu chuyện y 1100).
+    for fs in (84, 72, 64, 56):
+        th, lh = lines_html(title, "serif", fs, 900), round(fs * 1.24)
+        if 932 + (th.count("<br>") + 1) * lh <= 1092:
+            break
     out += (f'<div id="{p}t" class="serif stroke" style="position:absolute;left:{CX - 460}px;top:932px;width:920px;text-align:center;'
-            f'font-size:84px;line-height:104px;white-space:nowrap">{lines_html(title, "serif", 84, 900)}</div>')
+            f'font-size:{fs}px;line-height:{lh}px;white-space:nowrap">{th}</div>')
     fx.append((f"#{p}t", {"opacity": 0, "scale": 0.9}, {"opacity": 1, "scale": 1, "ease": "back.out(1.6)"}, 0.6, 0.5))
     return out
 
