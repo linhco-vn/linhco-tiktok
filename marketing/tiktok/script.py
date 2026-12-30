@@ -162,9 +162,11 @@ def gio_doc(d):
     return f"Giờ hoàng đạo hôm nay: {', '.join(parts)}."
 
 
-# Việc về sức khỏe không đưa vào nên làm / nên tránh (góp ý 29/12/2026: "tránh chữa bệnh" có thể khiến người xem
-# hoãn đi khám). Bỏ khỏi lời đọc, thẻ và mô tả.
-SUC_KHOE = ("chữa bệnh", "khám bệnh", "châm cứu", "uống thuốc", "bốc thuốc", "phẫu thuật", "mổ", "chữa trị", "trị bệnh")
+# Việc về sức khỏe: từ 30/12/2026 GIỮ NGUYÊN trong nên làm / nên tránh (chủ dự án: "có bệnh thì ngày nào chả phải
+# chữa", người xem tự hiểu). SUC_KHOE để trống nên không lọc gì; danh sách cũ giữ ở VIEC_SUC_KHOE, chỉ dùng để
+# không gợi ý "chờ ngày khác" cho việc chữa bệnh.
+SUC_KHOE = ()
+VIEC_SUC_KHOE = ("chữa bệnh", "khám bệnh", "châm cứu", "uống thuốc", "bốc thuốc", "phẫu thuật", "mổ", "chữa trị", "trị bệnh")
 
 
 def bo_suc_khoe(chuoi):
@@ -412,7 +414,7 @@ def doc_gio_dong_ho(sub):
 
 
 # Việc không gợi ý "chờ ngày khác" (nhạy cảm hoặc không ai muốn chờ để làm).
-KHONG_GOI_Y = ("táng", "tang", "kiện", "tố tụng", "tranh chấp", "phá", "mạo hiểm", "việc lớn") + SUC_KHOE
+KHONG_GOI_Y = ("táng", "tang", "kiện", "tố tụng", "tranh chấp", "phá", "mạo hiểm", "việc lớn") + VIEC_SUC_KHOE
 
 
 def ngay_thay(d):
