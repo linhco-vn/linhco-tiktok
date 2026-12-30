@@ -27,9 +27,9 @@
 #  Ngày đặc biệt muốn video dài hơn: thêm dòng "ĐỘ DÀI: <số âm tiết>" (mặc định 140, khoảng 43 giây).
 
 ### NGÀY: 2027-01-21
-TIÊU ĐỀ: Nguyệt Kỵ gặp chữ Bế
-CẢNH [mở đầu]: Mười bốn tháng Chạp, ngày Nguyệt Kỵ, lịch lại ghi chữ Bế, đóng lại.
-CẢNH [chuyện]: Mùng năm, mười bốn, hai mươi ba là ba ngày Nguyệt Kỵ trong tháng, dân gian ngại khởi sự việc lớn.
+TIÊU ĐỀ: Ngày khép lại việc dang dở
+CẢNH [mở đầu]: Mười bốn tháng Chạp, ngày hợp để khép lại những việc còn dang dở!
+CẢNH [chuyện]: Chỉ lưu ý: mười bốn là một trong ba ngày Nguyệt Kỵ, cùng mùng năm và hai mươi ba, dân gian ngại khởi sự việc lớn.
 CẢNH [chuyện]: Ngày Canh Tý, sao Thiên Hình hắc đạo, trực Bế hợp với việc kết thúc, khép lại.
 CẢNH [chuyện]: Hôm nay hợp để làm cho xong việc cũ: trả nốt món nợ nhỏ, chốt sổ, sửa lại chỗ hỏng trong nhà.
 CẢNH [chuyện]: Còn mở hàng, đi xa hay nhận chức mới thì để ngày khác.
@@ -78,10 +78,10 @@ CẢNH [tuổi xung]: Ngày Quý Mão xung tuổi Dậu.
 CẢNH [kết]: Món đầu tiên bạn sắm cho Tết năm nay là gì? Bình luận nhé!
 
 ### NGÀY: 2027-01-25
-TIÊU ĐỀ: Tam Nương đầu tuần
-CẢNH [mở đầu]: Mười tám tháng Chạp trùng Tam Nương, việc lớn nên cân nhắc.
-CẢNH [chuyện]: Mùng ba, mùng bảy, mười ba, mười tám, hai hai, hai bảy là sáu ngày Tam Nương mỗi tháng.
-CẢNH [chuyện]: Ngày Giáp Thìn, sao Bạch Hổ hắc đạo, trực Bình, hợp với việc thường ngày.
+TIÊU ĐỀ: Đầu tuần yên ổn, làm việc thường ngày
+CẢNH [mở đầu]: Thứ Hai đầu tuần gặp trực Bình, một ngày yên ổn cho việc thường ngày!
+CẢNH [chuyện]: Chỉ lưu ý: mười tám tháng Chạp là một trong sáu ngày Tam Nương của tháng.
+CẢNH [chuyện]: Ngày Giáp Thìn, sao Bạch Hổ hắc đạo, nên việc lớn cứ thong thả.
 CẢNH [chuyện]: Đi làm, mua sắm nhỏ, sửa lại đồ trong nhà vẫn bình thường.
 CẢNH [chuyện]: Cưới hỏi, ký hợp đồng lớn thì người xưa chờ qua ngày này.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Thân, ba đến năm giờ chiều.
@@ -105,8 +105,8 @@ CẢNH [kết]: Tháng này bạn đi mấy đám cưới rồi? Bình luận m�
 
 ### NGÀY: 2027-01-27
 TIÊU ĐỀ: Ngày Chấp, giữ việc cho chắc
-CẢNH [mở đầu]: Hắc đạo Thiên Lao, nhưng trực Chấp lại hợp xây sửa, trồng cây.
-CẢNH [chuyện]: Thiên Lao là sao hắc đạo, dân gian ngại xuất hành, dời nhà hôm nay.
+CẢNH [mở đầu]: Còn mười ngày nữa là Tết, hôm nay hợp sửa sang nhà cửa, trồng cây!
+CẢNH [chuyện]: Chỉ lưu ý: sao Thiên Lao hắc đạo, dân gian ngại xuất hành, dời nhà hôm nay.
 CẢNH [chuyện]: Trực Chấp là chữ nắm giữ, vun trồng, hợp xây dựng, trồng cây, tuyển người.
 CẢNH [chuyện]: Sửa nốt bức tường, sơn lại cánh cửa hay trồng thêm chậu cây đón Tết đều hợp.
 CẢNH [chuyện]: Chuyển nhà hay đi xa thì để ngày khác.
@@ -131,8 +131,8 @@ CẢNH [kết]: Món đồ cũ nào bạn tiếc mãi không nỡ bỏ? Bình lu
 
 ### NGÀY: 2027-01-29
 TIÊU ĐỀ: Lau nhà Tết, cẩn thận chỗ cao
-CẢNH [mở đầu]: Hôm nay trùng Tam Nương, trực Nguy: dọn Tết thì cẩn thận chỗ cao!
-CẢNH [chuyện]: Hai mươi hai tháng Chạp là ngày Tam Nương thứ năm trong tháng.
+CẢNH [mở đầu]: Dọn nhà đón Tết hôm nay thì nhớ một điều: cẩn thận chỗ cao!
+CẢNH [chuyện]: Hai mươi hai tháng Chạp là ngày Tam Nương, việc lớn nên để hôm khác.
 CẢNH [chuyện]: Ngày có sao Tư Mệnh hoàng đạo, hợp cúng lễ, cầu an, làm việc thiện.
 CẢNH [chuyện]: Trực Nguy là chữ nguy hiểm, lịch dặn tránh leo cao, đi sông nước, việc mạo hiểm.
 CẢNH [chuyện]: Lau quạt trần, tháo rèm, treo đèn Tết thì nhớ có người giữ thang nhé.

@@ -417,11 +417,11 @@ CẢNH [tuổi xung]: Ngày Mậu Tý xung tuổi Ngọ.
 CẢNH [kết]: Gắn tên người bạn học thân nhất của bạn vào đây nhé!
 
 ### NGÀY: 2027-01-10
-TIÊU ĐỀ: Tam Nương đầu tiên của tháng Chạp
-CẢNH [mở đầu]: Mùng ba tháng Chạp, ngày Tam Nương đầu tiên của tháng cuối năm!
-CẢNH [chuyện]: Mỗi tháng có sáu ngày Tam Nương: mùng ba, mùng bảy, mười ba, mười tám, hai mươi hai và hai mươi bảy.
+TIÊU ĐỀ: Mùng ba tháng Chạp, lên kế hoạch Tết
+CẢNH [mở đầu]: Mùng ba tháng Chạp gặp trực Kiến, chữ của khởi đầu, hợp để lên kế hoạch cho tháng Tết!
+CẢNH [chuyện]: Chỉ lưu ý: hôm nay là ngày Tam Nương đầu tiên trong sáu ngày của tháng: mùng ba, mùng bảy, mười ba, mười tám, hai mươi hai và hai mươi bảy.
 CẢNH [chuyện]: Tháng Chạp là mùa cưới, nên nhiều nhà xem kỹ để tránh những ngày này.
-CẢNH [chuyện]: Hôm nay lại gặp Chu Tước hắc đạo, dù trực Kiến là chữ khởi đầu.
+CẢNH [chuyện]: Hôm nay lại gặp Chu Tước hắc đạo, nên chỉ khởi đầu những việc nhỏ.
 CẢNH [chuyện]: Chủ Nhật này hợp để lên danh sách việc cần làm trước Tết, hơn là bắt đầu việc lớn.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Tỵ, chín đến mười một giờ trưa.
 CẢNH [nên làm]: Lịch ghi nên xuất hành, khai trương, cưới hỏi, nhậm chức.
@@ -469,9 +469,9 @@ CẢNH [tuổi xung]: Ngày Nhâm Thìn xung tuổi Tuất.
 CẢNH [kết]: Nhà bạn có nhắc nhau cẩn thận tháng củ mật không? Chia sẻ video cho người thân nhé!
 
 ### NGÀY: 2027-01-14
-TIÊU ĐỀ: Ngọc Đường gặp Tam Nương
-CẢNH [mở đầu]: Hoàng đạo, trực Định, nhưng hôm nay vẫn là Tam Nương!
-CẢNH [chuyện]: Mùng bảy là ngày Tam Nương thứ hai của tháng Chạp.
+TIÊU ĐỀ: Ngày hoàng đạo giữa tháng Chạp
+CẢNH [mở đầu]: Giữa tháng Chạp bận rộn, hôm nay lại là một ngày hoàng đạo sáng sủa!
+CẢNH [chuyện]: Chỉ lưu ý: mùng bảy là ngày Tam Nương thứ hai của tháng Chạp.
 CẢNH [chuyện]: Ngọc Đường là nhà ngọc, sao hoàng đạo sáng sủa. Trực Định là chữ vững vàng, ổn định.
 CẢNH [chuyện]: Lịch ghi hợp với cưới hỏi, ký kết, nhưng ai kiêng Tam Nương thì thường dời việc cưới sang ngày khác.
 CẢNH [chuyện]: Tốt hay kiêng, người xem lịch tự cân nhắc theo nếp nhà mình.
