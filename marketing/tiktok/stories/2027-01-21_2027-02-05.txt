@@ -19,6 +19,12 @@
 # 10. Không khuyên tránh chữa bệnh, khám bệnh: code bỏ các việc này khỏi thẻ và lời đọc.
 # 11. Câu mở đã nói gì thì câu chuyện đầu không nhắc lại y hệt. Ngày đã vẽ ảnh thì không xóa dòng CẢNH (ảnh xếp theo vị trí): thêm "~ " đầu lời để giữ chỗ, không đọc.
 # 12. (từ 29/12/2026) Câu mở video lịch luôn hỏi CHUNG "nên làm gì, kiêng gì?", không hỏi một việc hẹp (cưới, dọn nhà…): bài hỏi việc hẹp chỉ ~60 lượt xem.
+# QUY TẮC THÊM (từ 30/12/2026; bài 28/12 mở bằng tin tốt 431 lượt, bài 30/12 dính Tam Nương và ảnh lỗi 23 lượt; giả thuyết, chưa chứng minh):
+#  1. Câu mở và câu chuyện đầu KHÔNG mở bằng tên ngày kỵ (Tam Nương, Nguyệt Kỵ, hắc đạo…). Ngày xấu vẫn mở bằng
+#     điểm tốt hoặc việc nên làm; chuyện kiêng để sau, nói thành lời khuyên nhẹ.
+#  2. Không để một câu chỉ toàn số, đếm ngày ("Hai mươi hai âm lịch là ngày Tam Nương thứ năm…"): ghép với lời khuyên.
+#  3. Vẽ xong phải xem ảnh bìa và ảnh 01–03 trước khi hẹn đăng: ảnh hỏng (mảng màu lạ, tay chân sai) thì vẽ lại.
+#  Ngày đặc biệt muốn video dài hơn: thêm dòng "ĐỘ DÀI: <số âm tiết>" (mặc định 140, khoảng 43 giây).
 
 ### NGÀY: 2027-01-21
 TIÊU ĐỀ: Nguyệt Kỵ gặp chữ Bế

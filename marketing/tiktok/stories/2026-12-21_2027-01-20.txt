@@ -2,6 +2,12 @@
 # Định dạng: "### NGÀY: YYYY-MM-DD", "TIÊU ĐỀ: …", rồi mỗi dòng "CẢNH [nhãn]: lời đọc".
 # Nhãn: mở đầu, chuyện, giờ tốt, nên làm, nên tránh, tuổi xung, hướng, kết. Đặt [hướng] sau cảnh chuyện cuối để ảnh khớp.
 # Số liệu lịch đã đối chiếu dữ liệu linhco.vn. Video lễ (18, 19, 22/12) nằm riêng trong dac-biet-2026.txt.
+# QUY TẮC THÊM (từ 30/12/2026; bài 28/12 mở bằng tin tốt 431 lượt, bài 30/12 dính Tam Nương và ảnh lỗi 23 lượt; giả thuyết, chưa chứng minh):
+#  1. Câu mở và câu chuyện đầu KHÔNG mở bằng tên ngày kỵ (Tam Nương, Nguyệt Kỵ, hắc đạo…). Ngày xấu vẫn mở bằng
+#     điểm tốt hoặc việc nên làm; chuyện kiêng để sau, nói thành lời khuyên nhẹ.
+#  2. Không để một câu chỉ toàn số, đếm ngày ("Hai mươi hai âm lịch là ngày Tam Nương thứ năm…"): ghép với lời khuyên.
+#  3. Vẽ xong phải xem ảnh bìa và ảnh 01–03 trước khi hẹn đăng: ảnh hỏng (mảng màu lạ, tay chân sai) thì vẽ lại.
+#  Ngày đặc biệt muốn video dài hơn: thêm dòng "ĐỘ DÀI: <số âm tiết>" (mặc định 140, khoảng 43 giây).
 
 ### NGÀY: 2026-12-21
 TIÊU ĐỀ: Đêm dài nhất năm sắp đến
@@ -330,11 +336,13 @@ CẢNH [tuổi xung]: Ai tuổi Tý thì hôm nay nên cẩn thận hơn.
 CẢNH [kết]: Nhà bạn có ai tuổi Ngọ không? Gắn tên họ vào đây nhé!
 
 ### NGÀY: 2027-01-04
-TIÊU ĐỀ: Tam Nương cuối cùng của tháng mười một
-CẢNH [mở đầu]: Thứ Hai đầu tuần, lại đúng ngày Tam Nương cuối cùng của tháng mười một!
-CẢNH [chuyện]: Hai mươi bảy âm lịch là ngày Tam Nương thứ sáu, cũng là ngày cuối trong tháng.
-CẢNH [chuyện]: Ngày Quý Mùi, sao Câu Trận hắc đạo, trực Nguy, chữ của sự cẩn trọng.
-CẢNH [chuyện]: Ba điều cộng lại, người xưa khuyên: đầu tuần cứ làm việc quen tay, đừng mạo hiểm.
+TIÊU ĐỀ: Đầu tuần hợp cầu an, làm việc thiện
+HỎI: Thứ Hai đầu tuần hợp làm việc gì?
+ĐÁP: Hợp cúng lễ, cầu an, làm việc thiện; việc lớn để hôm khác.
+CẢNH [mở đầu]: ~ giữ chỗ ảnh, không đọc (trùng câu hỏi): Thứ Hai đầu tuần, một ngày hợp cầu an và làm việc thiện!
+CẢNH [chuyện]: Hai mươi bảy âm lịch là ngày Tam Nương cuối trong tháng, nên việc lớn cứ để hôm khác.
+CẢNH [chuyện]: Ngày Quý Mùi, sao Câu Trận, trực Nguy, chữ của sự cẩn trọng.
+CẢNH [chuyện]: Nên người xưa khuyên: đầu tuần cứ làm việc quen tay, chưa vội mạo hiểm.
 CẢNH [chuyện]: Ngày Nguy lại hợp với cúng lễ, cầu an, làm việc thiện.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Tỵ, chín đến mười một giờ trưa.
 CẢNH [nên làm]: Nên cúng lễ, cầu an, làm việc thiện.
