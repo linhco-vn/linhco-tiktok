@@ -340,7 +340,15 @@ def cau_hoi(d, do, avoid, bo=None):
     # Số liệu YouTube 18–29/12/2026: câu hỏi chung "Hôm nay Thứ Sáu nên làm gì, kiêng gì?" 2,3 N, "Hôm nay hợp làm việc gì?" 4,7 N;
     # câu hỏi một việc hẹp ("cưới có sao không?" 63, "dọn nhà được không?" ~60) người không định làm việc đó lướt qua.
     # Nên câu mở luôn hỏi chung; tên thứ đổi theo ngày để hai ngày liền nhau không trùng câu.
-    return f"Hôm nay {d['weekday']} nên làm gì, kiêng gì?"
+    # 30/12/2026 chủ dự án muốn câu mở đa dạng: vẫn hỏi CHUNG, đổi cách hỏi theo ngày (xoay vòng, hai ngày liền không trùng).
+    s = d["solar"]
+    mau = [f"Hôm nay {d['weekday']} nên làm gì, kiêng gì?",
+           f"Hôm nay {d['weekday']} tốt hay xấu?",
+           f"{d['weekday']} {s['day']}/{s['month']}, làm gì thì thuận?",
+           f"Hôm nay {d['weekday']}, việc gì nên làm, việc gì nên tránh?",
+           f"Xem nhanh lịch {d['weekday']}: nên gì, kiêng gì?"]
+    import datetime as _dt
+    return mau[_dt.date(s["year"], s["month"], s["day"]).toordinal() % len(mau)]
 
 
 # Số liệu YouTube 23/12/2026: video lịch ≤45 s được xem 94%, dài hơn ~70%; người xem bỏ nhiều nhất ở 12 s đầu
@@ -363,8 +371,12 @@ def tra_loi(d, hoi, do, avoid):
             return "Có, ngày hoàng đạo, ngày tốt."
         return f"Không nên, {xau or 'lịch khuyên tránh'}."
     nen, tranh = de_hieu(do, 1), de_hieu(avoid, 1)
+    dau = ""
+    if "tốt hay xấu" in hoi:  # câu hỏi tốt/xấu: nói ngày trước rồi mới nói việc
+        dau = ("Ngày hoàng đạo" if d["hoangDao"] else "Ngày hắc đạo") + (", trùng Tam Nương" if d.get("tamNuong") else "") + ": "
     if nen and tranh:  # trả lời đúng câu hỏi chung: một việc nên, một việc kiêng
-        return f"Nên {HOI_VIEC.get(nen[0], nen[0])}, tránh {HOI_VIEC.get(tranh[0], tranh[0])}."
+        c = f"nên {HOI_VIEC.get(nen[0], nen[0])}, tránh {HOI_VIEC.get(tranh[0], tranh[0])}."
+        return dau + c if dau else c[:1].upper() + c[1:]
     return "Ngày hoàng đạo, ngày tốt." if tot else f"{xau[:1].upper() + xau[1:]}, việc lớn nên thận trọng."
 
 
@@ -411,6 +423,9 @@ def doc_gio_dong_ho(sub):
     return bool(re.search(r"\d|giờ (sáng|trưa|chiều|tối)", sub or ""))
 
 
+VIEC_GAP = r"trọng đại|việc lớn|cưới|hỏi vợ|gả|khai trương|mở hàng|động thổ|chuyển nhà|dời nhà|nhập trạch|xuất hành|đi xa|ký kết|nhậm chức|nhận chức"
+
+
 # Việc không gợi ý "chờ ngày khác" (nhạy cảm hoặc không ai muốn chờ để làm).
 KHONG_GOI_Y = ("táng", "tang", "kiện", "tố tụng", "tranh chấp", "phá", "mạo hiểm", "việc lớn") + SUC_KHOE
 
@@ -432,7 +447,7 @@ def ngay_thay(d):
         for q in toi:
             if v in tach(q.get("shouldDo")):
                 s = q["solar"]
-                return f"Muốn {v}, chờ {lower_first(q['weekday'])} {s['day']}/{s['month']}."
+                return f"Muốn {lower_first(v)}, chờ {lower_first(q['weekday'])} {s['day']}/{s['month']}."
     return None
 
 
@@ -492,7 +507,11 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     if le:  # tên dịp lễ (chỉ nêu tên), câu riêng sau câu mở
         c = f"Hôm nay là {join_vi(le)}."
         out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": k_bia})
-    for k in ("do", "avoid", "hours", "xung"):  # hướng xuất hành: chỉ ghi trong mô tả, không đọc
+    if not the["dir"] and d.get("hyThan") and d.get("taiThan"):  # 30/12/2026: đọc cả hướng xuất hành (trước chỉ ghi mô tả)
+        c = (f"Xuất hành hướng {d['hyThan']} gặp cả Hỷ Thần lẫn Tài Thần." if d["hyThan"] == d["taiThan"]
+             else f"Xuất hành hướng {d['hyThan']} gặp Hỷ Thần, hướng {d['taiThan']} gặp Tài Thần.")
+        the["dir"].append({"scene": "dir", "sub": c, "tts": say(c), "_anh": the_img.get("xung", last)})
+    for k in ("do", "avoid", "hours", "xung", "dir"):
         for ln in the[k]:
             if k == "avoid" and any(x in ln["sub"].lower() for x in SUC_KHOE):
                 ln = loc_suc_khoe(ln)
@@ -500,18 +519,23 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
                     continue
             if k == "hours" and gio_ngan(d) and not doc_gio_dong_ho(ln["sub"]):
                 ln = dict(ln, sub=gio_ngan(d), tts=say(gio_ngan(d)))
-            out.append(dict(ln, imgi=the_img.get(k, last)))
+            out.append(dict(ln, imgi=ln.pop("_anh", None) if "_anh" in ln else the_img.get(k, last)))
         if k == "avoid" and the[k]:
             c = ngay_thay(d)
             if c:  # câu riêng trên ảnh của thẻ nên tránh (không đổi danh sách trên thẻ)
                 out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": the_img.get(k, last), "them": True})
+            # Việc hệ trọng (cưới xin, khai trương…) không dời được thì chọn giờ đẹp trong ngày (chủ dự án 30/12/2026);
+            # câu giờ đẹp đọc ngay sau.
+            if the["hours"] and re.search(VIEC_GAP, " ".join(x["sub"] for x in the[k]), re.I):
+                c = "Việc gấp không dời được thì làm vào giờ đẹp trong ngày."
+                out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": the_img.get(k, last), "them": True})
     # Câu kết: lời riêng của ngày (nếu có), rồi một lý do để theo dõi. Bỏ câu mời vào web cuối video
     # (góp ý 29/12/2026: nghe như quảng cáo; linhco.vn vẫn ở băng đáy và mô tả).
-    moi = "Theo dõi để mỗi sáng có lịch mới nhé!"
+    moi = "Nhớ đăng ký kênh để xem lịch mỗi ngày nhé!"
     # Bỏ câu hỏi bình luận (góp ý 29/12/2026: "Nhà bạn sắm gì cho Tết?" không liên quan lịch, kéo dài cảnh cuối).
     hoi_bl = re.compile(r"\?|bình luận|kể (cho )?mình|gắn tên|viết vào", re.I)
     ket = [dict(ln, imgi=k_ket) for ln in ket if not hoi_bl.search(ln["sub"])][:1]
-    if not any(re.search(r"theo dõi|lưu", x["sub"], re.I) for x in ket):
+    if not any(re.search(r"đăng ký", x["sub"], re.I) for x in ket):
         ket.append({"scene": "cta", "sub": moi, "tts": say(moi), "imgi": k_ket})
     # Câu chuyện nhắc lại ≥2 việc đã đọc ở thẻ nên làm / nên tránh thì bỏ (góp ý 29/12/2026: nói lặp làm người xem chán).
     # Mỗi câu giữ ảnh riêng (imgi) nên bỏ câu không làm lệch ảnh các câu khác.
@@ -519,13 +543,9 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     # Dòng bắt đầu bằng "~" chỉ giữ chỗ ảnh đã vẽ (ảnh xếp theo vị trí: bỏ hẳn dòng sẽ lệch ảnh bìa, ảnh thẻ), không đọc.
     chuyen = [c for c in chuyen if not c["sub"].startswith("~")]
     chuyen = [c for c in chuyen if sum(v in c["sub"].lower() for v in da_doc) < 2] or chuyen[:1]
-    # Chuyện kể: giữ theo thứ tự tới khi chạm ngân sách (luôn giữ ít nhất 1 câu).
-    con = DAI_RIENG.get(d["iso"], NGAN_SACH) - sum(map(am_tiet, out + ket))
-    for i, c in enumerate(chuyen):
-        if i and am_tiet(c) > con:
-            break
-        out.append(c)
-        con -= am_tiet(c)
+    # Chuyện kể: đọc đủ (30/12/2026 chủ dự án: độ dài không bắt buộc, kịch bản hay thì người ta xem hết;
+    # muốn ngắn thì viết kịch bản ngắn, không để code cắt).
+    out.extend(chuyen)
     return out + ket
 
 
