@@ -1,0 +1,29 @@
+name: Đổi tiêu đề video YouTube đã hẹn
+# Chạy tay: đổi tiêu đề một video đã hẹn mà chưa lên (giữ mô tả, thẻ). Video đã công khai thì không đổi.
+on:
+  workflow_dispatch:
+    inputs:
+      id:
+        description: "Mã video YouTube (11 ký tự)"
+        required: true
+      tieu_de:
+        description: "Tiêu đề mới (≤100 ký tự)"
+        required: true
+permissions:
+  contents: read
+jobs:
+  doi:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      YT_CLIENT_ID: ${{ secrets.YT_CLIENT_ID }}
+      YT_CLIENT_SECRET: ${{ secrets.YT_CLIENT_SECRET }}
+      YT_REFRESH_TOKEN: ${{ secrets.YT_REFRESH_TOKEN }}
+      ID: ${{ inputs.id }}
+      TEN: ${{ inputs.tieu_de }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: node tools/doi_ten_yt.mjs "$ID" "$TEN"
