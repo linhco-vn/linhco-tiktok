@@ -16,7 +16,7 @@
 #    ĐÁP chỉ có "Được/Có/Nên" vào ngày xấu thì code tự thêm ", việc lớn nên dời".
 # 9. Tam Nương (mùng 3, 7, 13, 18, 22, 27) và Nguyệt Kỵ (5, 14, 23) cứ vài ngày lại có: chỉ đưa lên câu mở khi trùng dịp lạ
 #    (cuối năm, sát Tết…). Nhắc tới thì giải thích một câu ("ngày dân gian kiêng khởi sự việc lớn"); không nói "Tam Nương thứ mấy trong tháng".
-# 10. Không khuyên tránh chữa bệnh, khám bệnh: code bỏ các việc này khỏi thẻ và lời đọc.
+# 10. Không khuyên tránh chữa bệnh, khám bệnh (ốm thì ngày nào cũng phải chữa): code bỏ khỏi thẻ nên tránh; "nên chữa bệnh" vẫn đọc.
 # 11. Câu mở đã nói gì thì câu chuyện đầu không nhắc lại y hệt. Ngày đã vẽ ảnh thì không xóa dòng CẢNH (ảnh xếp theo vị trí): thêm "~ " đầu lời để giữ chỗ, không đọc.
 # 12. (từ 29/12/2026) Câu mở video lịch luôn hỏi CHUNG "nên làm gì, kiêng gì?", không hỏi một việc hẹp (cưới, dọn nhà…): bài hỏi việc hẹp chỉ ~60 lượt xem.
 # QUY TẮC THÊM (từ 30/12/2026; bài 28/12 mở bằng tin tốt 431 lượt, bài 30/12 dính Tam Nương và ảnh lỗi 23 lượt; giả thuyết, chưa chứng minh):
@@ -33,10 +33,10 @@ CẢNH [mở đầu]: Mười bốn tháng Chạp, ngày hợp để khép lại
 CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (chỉ nêu Tam Nương, Nguyệt Kỵ khi nổi bật): Chỉ lưu ý: mười bốn là một trong ba ngày Nguyệt Kỵ.
 CẢNH [chuyện]: Ngày Canh Tý, sao Thiên Hình hắc đạo, trực Bế hợp với việc kết thúc, khép lại.
 CẢNH [chuyện]: Hôm nay hợp để làm cho xong việc cũ: trả nốt món nợ nhỏ, chốt sổ, sửa lại chỗ hỏng trong nhà.
-CẢNH [chuyện]: Còn mở hàng, đi xa hay nhận chức mới thì để ngày khác.
+CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (bớt kiêng, trùng thẻ nên tránh): Còn mở hàng, đi xa hay nhận chức mới thì để ngày khác.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Nên đắp đê, lấp hố, sửa tường, làm cho xong việc dang dở.
-CẢNH [nên tránh]: Tránh khai trương, xuất hành, nhậm chức.
+CẢNH [nên tránh]: Tránh khai trương, đi xa.
 CẢNH [tuổi xung]: Ngày Canh Tý xung tuổi Ngọ.
 CẢNH [kết]: Trước Tết, bạn còn việc gì phải làm cho xong? Bình luận nhé!
 
@@ -48,7 +48,7 @@ CẢNH [chuyện]: Ngày Tân Sửu, sao Chu Tước hắc đạo, nhưng trực
 CẢNH [chuyện]: Mâm cúng rằm không cần cầu kỳ: nén hương, đĩa quả, bình hoa, lòng thành là đủ.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Tỵ, chín đến mười một giờ sáng, và giờ Thân, ba đến năm giờ chiều.
 CẢNH [nên làm]: Nên xuất hành, khai trương, cưới hỏi, nhậm chức.
-CẢNH [nên tránh]: Tránh động thổ, đào giếng, an táng.
+CẢNH [nên tránh]: Tránh động thổ, đào giếng.
 CẢNH [tuổi xung]: Ngày Tân Sửu xung tuổi Mùi.
 CẢNH [kết]: Rằm tháng Chạp nhà bạn cúng gì? Kể cho mình nghe nhé!
 
@@ -58,10 +58,10 @@ CẢNH [mở đầu]: Ngày hoàng đạo Kim Quỹ, trực Trừ: ngày đẹp 
 CẢNH [chuyện]: Kim Quỹ nghĩa là tủ vàng, sao hoàng đạo gắn với của cải, tích trữ.
 CẢNH [chuyện]: Trực Trừ là chữ của bỏ đi cái cũ: dọn dẹp, chữa bệnh, bỏ thói quen xấu.
 CẢNH [chuyện]: Cuối tuần này, lau bàn thờ, giặt rèm, dọn tủ là vừa khớp với lịch.
-CẢNH [chuyện]: Cưới hỏi, khai trương hay đi xa thì lịch dặn chọn ngày khác.
+CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (bớt kiêng, trùng thẻ nên tránh): Cưới hỏi, khai trương hay đi xa thì lịch dặn chọn ngày khác.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Mùi, một đến ba giờ chiều.
 CẢNH [nên làm]: Nên dọn dẹp, chữa bệnh, cúng giải hạn, bỏ thói xấu.
-CẢNH [nên tránh]: Tránh cưới hỏi, khai trương, đi xa.
+CẢNH [nên tránh]: Tránh cưới hỏi, khai trương.
 CẢNH [tuổi xung]: Ngày Nhâm Dần xung tuổi Thân.
 CẢNH [kết]: Nhà bạn dọn Tết chưa, hay để sát ngày mới dọn? Bình luận nhé!
 
@@ -74,7 +74,7 @@ CẢNH [chuyện]: Người buôn bán hay chọn những ngày như hôm nay đ
 CẢNH [chuyện]: Kiện tụng hay nhận chức mới thì lịch khuyên để dịp khác.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Nên cầu tài, cúng tế, mở kho, nhập hàng.
-CẢNH [nên tránh]: Tránh kiện tụng, nhậm chức, chữa bệnh.
+CẢNH [nên tránh]: Tránh kiện tụng, nhậm chức.
 CẢNH [tuổi xung]: Ngày Quý Mão xung tuổi Dậu.
 CẢNH [kết]: Món đầu tiên bạn sắm cho Tết năm nay là gì? Bình luận nhé!
 
@@ -110,23 +110,23 @@ CẢNH [mở đầu]: Còn mười ngày nữa là Tết, hôm nay hợp sửa s
 CẢNH [chuyện]: Chỉ lưu ý: sao Thiên Lao hắc đạo, dân gian ngại xuất hành, dời nhà hôm nay.
 CẢNH [chuyện]: Trực Chấp là chữ nắm giữ, vun trồng, hợp xây dựng, trồng cây, tuyển người.
 CẢNH [chuyện]: Sửa nốt bức tường, sơn lại cánh cửa hay trồng thêm chậu cây đón Tết đều hợp.
-CẢNH [chuyện]: Chuyển nhà hay đi xa thì để ngày khác.
+CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (bớt kiêng, trùng thẻ nên tránh): Chuyển nhà hay đi xa thì để ngày khác.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Nên xây dựng, trồng cây, tuyển người, sửa nhà.
-CẢNH [nên tránh]: Tránh xuất hành, dời nhà, mở kho.
+CẢNH [nên tránh]: Tránh đi xa, chuyển nhà.
 CẢNH [tuổi xung]: Ngày Bính Ngọ xung tuổi Tý.
 CẢNH [kết]: Tết này nhà bạn chơi cây gì? Đào, quất hay mai? Bình luận nhé!
 
 ### NGÀY: 2027-01-28
 TIÊU ĐỀ: Ngày Phá, bỏ đồ cũ
 CẢNH [mở đầu]: Trực Phá: ngày hợp nhất trong tháng để bỏ đồ cũ, đồ hỏng trước Tết!
-CẢNH [chuyện]: Ngày Đinh Mùi, sao Huyền Vũ hắc đạo, việc vui lớn nên tránh.
+CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (bớt kiêng, trùng thẻ nên tránh): Ngày Đinh Mùi, sao Huyền Vũ hắc đạo, việc vui lớn nên tránh.
 CẢNH [chuyện]: Trực Phá là chữ phá bỏ, hợp phá dỡ nhà cũ, dọn bỏ đồ hỏng.
 CẢNH [chuyện]: Quần áo cũ, đồ vỡ, giấy tờ hết dùng: dọn đi cho nhà thoáng đón năm mới.
-CẢNH [chuyện]: Cưới hỏi, khai trương, ký kết thì lịch khuyên chọn ngày khác.
+CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (bớt kiêng, trùng thẻ nên tránh): Cưới hỏi, khai trương, ký kết thì lịch khuyên chọn ngày khác.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Tỵ, chín đến mười một giờ sáng, và giờ Thân, ba đến năm giờ chiều.
 CẢNH [nên làm]: Nên phá dỡ nhà cũ, dọn bỏ đồ hỏng.
-CẢNH [nên tránh]: Tránh cưới hỏi, khai trương, ký kết, việc lớn.
+CẢNH [nên tránh]: Tránh cưới hỏi, ký kết.
 CẢNH [tuổi xung]: Ngày Đinh Mùi xung tuổi Sửu.
 CẢNH [kết]: Món đồ cũ nào bạn tiếc mãi không nỡ bỏ? Bình luận nhé!
 
@@ -135,11 +135,11 @@ TIÊU ĐỀ: Lau nhà Tết, cẩn thận chỗ cao
 CẢNH [mở đầu]: Dọn nhà đón Tết hôm nay thì nhớ một điều: cẩn thận chỗ cao!
 CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (chỉ nêu Tam Nương, Nguyệt Kỵ khi nổi bật): Hai mươi hai tháng Chạp là ngày Tam Nương, việc lớn nên để hôm khác.
 CẢNH [chuyện]: Ngày có sao Tư Mệnh hoàng đạo, hợp cúng lễ, cầu an, làm việc thiện.
-CẢNH [chuyện]: Trực Nguy là chữ nguy hiểm, lịch dặn tránh leo cao, đi sông nước, việc mạo hiểm.
+CẢNH [chuyện]: Trực Nguy là chữ nguy, nên lịch dặn cẩn thận khi leo cao.
 CẢNH [chuyện]: Lau quạt trần, tháo rèm, treo đèn Tết thì nhớ có người giữ thang nhé.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Mùi, một đến ba giờ chiều.
 CẢNH [nên làm]: Nên cúng lễ, cầu an, làm việc thiện.
-CẢNH [nên tránh]: Tránh leo cao, đi sông nước, việc mạo hiểm.
+CẢNH [nên tránh]: Tránh leo cao, đi sông nước.
 CẢNH [tuổi xung]: Ngày Mậu Thân xung tuổi Dần.
 CẢNH [kết]: Gửi video này cho người hay trèo cao dọn nhà trong gia đình bạn nhé!
 
@@ -164,6 +164,6 @@ CẢNH [chuyện]: Sát Tết, đây là lúc thu tiền hàng, cất giữ đ�
 CẢNH [chuyện]: Khai trương hay đi xa thì lịch dặn để dịp khác.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Thân, ba đến năm giờ chiều.
 CẢNH [nên làm]: Nên thu hoạch, thu nợ, nhập hàng, cất giữ.
-CẢNH [nên tránh]: Tránh khai trương, an táng, đi xa.
+CẢNH [nên tránh]: Tránh khai trương, đi xa.
 CẢNH [tuổi xung]: Ngày Canh Tuất xung tuổi Thìn.
 CẢNH [kết]: Còn bao nhiêu việc nữa là nhà bạn xong Tết? Bình luận nhé!

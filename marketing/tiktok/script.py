@@ -162,11 +162,9 @@ def gio_doc(d):
     return f"Giờ hoàng đạo hôm nay: {', '.join(parts)}."
 
 
-# Việc về sức khỏe: từ 30/12/2026 GIỮ NGUYÊN trong nên làm / nên tránh (chủ dự án: "có bệnh thì ngày nào chả phải
-# chữa", người xem tự hiểu). SUC_KHOE để trống nên không lọc gì; danh sách cũ giữ ở VIEC_SUC_KHOE, chỉ dùng để
-# không gợi ý "chờ ngày khác" cho việc chữa bệnh.
-SUC_KHOE = ()
-VIEC_SUC_KHOE = ("chữa bệnh", "khám bệnh", "châm cứu", "uống thuốc", "bốc thuốc", "phẫu thuật", "mổ", "chữa trị", "trị bệnh")
+# Việc về sức khỏe (chủ dự án 30/12/2026: "ốm thì phải đợi ngày mai mới được chữa à"): GIỮ trong nên làm
+# ("nên chữa bệnh" vẫn đọc), chỉ BỎ khỏi nên tránh vì khuyên tránh chữa bệnh là vô lý. Bỏ ở lời đọc, thẻ và mô tả.
+SUC_KHOE = ("chữa bệnh", "khám bệnh", "châm cứu", "uống thuốc", "bốc thuốc", "phẫu thuật", "mổ", "chữa trị", "trị bệnh")
 
 
 def bo_suc_khoe(chuoi):
@@ -175,7 +173,7 @@ def bo_suc_khoe(chuoi):
 
 def build(d: dict, le=False, tt=False) -> dict:
     if not le:
-        d = dict(d, shouldDo=bo_suc_khoe(d.get("shouldDo")), shouldAvoid=bo_suc_khoe(d.get("shouldAvoid")))
+        d = dict(d, shouldAvoid=bo_suc_khoe(d.get("shouldAvoid")))
     st = load_story(d["iso"], le, tt)
     if tt and not st:
         return None  # ngày này không có bản TikTok riêng: TikTok dùng chung video lịch
@@ -414,7 +412,7 @@ def doc_gio_dong_ho(sub):
 
 
 # Việc không gợi ý "chờ ngày khác" (nhạy cảm hoặc không ai muốn chờ để làm).
-KHONG_GOI_Y = ("táng", "tang", "kiện", "tố tụng", "tranh chấp", "phá", "mạo hiểm", "việc lớn") + VIEC_SUC_KHOE
+KHONG_GOI_Y = ("táng", "tang", "kiện", "tố tụng", "tranh chấp", "phá", "mạo hiểm", "việc lớn") + SUC_KHOE
 
 
 def ngay_thay(d):
@@ -496,7 +494,7 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
         out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": k_bia})
     for k in ("do", "avoid", "hours", "xung"):  # hướng xuất hành: chỉ ghi trong mô tả, không đọc
         for ln in the[k]:
-            if k in ("do", "avoid") and any(x in ln["sub"].lower() for x in SUC_KHOE):
+            if k == "avoid" and any(x in ln["sub"].lower() for x in SUC_KHOE):
                 ln = loc_suc_khoe(ln)
                 if not ln:
                     continue
