@@ -24,12 +24,13 @@
 #     điểm tốt hoặc việc nên làm; chuyện kiêng để sau, nói thành lời khuyên nhẹ.
 #  2. Không để một câu chỉ toàn số, đếm ngày ("Hai mươi hai âm lịch là ngày Tam Nương thứ năm…"): ghép với lời khuyên.
 #  3. Vẽ xong phải xem ảnh bìa và ảnh 01–03 trước khi hẹn đăng: ảnh hỏng (mảng màu lạ, tay chân sai) thì vẽ lại.
+#  4. Tam Nương, Nguyệt Kỵ chỉ nêu khi thật nổi bật (trùng ngày đẹp cưới hỏi, trùng lễ lớn như ông Táo, giao thừa); không đọc lại danh sách các ngày. Mỗi tháng có 9 ngày như vậy, nhắc nhiều thành nhàm.
 #  Ngày đặc biệt muốn video dài hơn: thêm dòng "ĐỘ DÀI: <số âm tiết>" (mặc định 140, khoảng 43 giây).
 
 ### NGÀY: 2027-01-21
 TIÊU ĐỀ: Ngày khép lại việc dang dở
 CẢNH [mở đầu]: Mười bốn tháng Chạp, ngày hợp để khép lại những việc còn dang dở!
-CẢNH [chuyện]: Chỉ lưu ý: mười bốn là một trong ba ngày Nguyệt Kỵ, cùng mùng năm và hai mươi ba, dân gian ngại khởi sự việc lớn.
+CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (chỉ nêu Tam Nương, Nguyệt Kỵ khi nổi bật): Chỉ lưu ý: mười bốn là một trong ba ngày Nguyệt Kỵ.
 CẢNH [chuyện]: Ngày Canh Tý, sao Thiên Hình hắc đạo, trực Bế hợp với việc kết thúc, khép lại.
 CẢNH [chuyện]: Hôm nay hợp để làm cho xong việc cũ: trả nốt món nợ nhỏ, chốt sổ, sửa lại chỗ hỏng trong nhà.
 CẢNH [chuyện]: Còn mở hàng, đi xa hay nhận chức mới thì để ngày khác.
@@ -80,7 +81,7 @@ CẢNH [kết]: Món đầu tiên bạn sắm cho Tết năm nay là gì? Bình 
 ### NGÀY: 2027-01-25
 TIÊU ĐỀ: Đầu tuần yên ổn, làm việc thường ngày
 CẢNH [mở đầu]: Thứ Hai đầu tuần gặp trực Bình, một ngày yên ổn cho việc thường ngày!
-CẢNH [chuyện]: Chỉ lưu ý: mười tám tháng Chạp là một trong sáu ngày Tam Nương của tháng.
+CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (chỉ nêu Tam Nương, Nguyệt Kỵ khi nổi bật): Chỉ lưu ý: mười tám tháng Chạp là một trong sáu ngày Tam Nương của tháng.
 CẢNH [chuyện]: Ngày Giáp Thìn, sao Bạch Hổ hắc đạo, nên việc lớn cứ thong thả.
 CẢNH [chuyện]: Đi làm, mua sắm nhỏ, sửa lại đồ trong nhà vẫn bình thường.
 CẢNH [chuyện]: Cưới hỏi, ký hợp đồng lớn thì người xưa chờ qua ngày này.
@@ -88,7 +89,7 @@ CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sá
 CẢNH [nên làm]: Hợp với việc thường ngày, giao dịch nhỏ, sửa sang.
 CẢNH [nên tránh]: Việc trọng đại nên chọn ngày khác.
 CẢNH [tuổi xung]: Ngày Giáp Thìn xung tuổi Tuất.
-CẢNH [kết]: Bạn có kiêng ngày Tam Nương không? Bình luận cho mình biết nhé!
+CẢNH [kết]: Lưu lại để đầu tuần xem việc nên làm nhé!
 
 ### NGÀY: 2027-01-26
 TIÊU ĐỀ: Mùa cưới cuối năm
@@ -132,7 +133,7 @@ CẢNH [kết]: Món đồ cũ nào bạn tiếc mãi không nỡ bỏ? Bình lu
 ### NGÀY: 2027-01-29
 TIÊU ĐỀ: Lau nhà Tết, cẩn thận chỗ cao
 CẢNH [mở đầu]: Dọn nhà đón Tết hôm nay thì nhớ một điều: cẩn thận chỗ cao!
-CẢNH [chuyện]: Hai mươi hai tháng Chạp là ngày Tam Nương, việc lớn nên để hôm khác.
+CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (chỉ nêu Tam Nương, Nguyệt Kỵ khi nổi bật): Hai mươi hai tháng Chạp là ngày Tam Nương, việc lớn nên để hôm khác.
 CẢNH [chuyện]: Ngày có sao Tư Mệnh hoàng đạo, hợp cúng lễ, cầu an, làm việc thiện.
 CẢNH [chuyện]: Trực Nguy là chữ nguy hiểm, lịch dặn tránh leo cao, đi sông nước, việc mạo hiểm.
 CẢNH [chuyện]: Lau quạt trần, tháo rèm, treo đèn Tết thì nhớ có người giữ thang nhé.
