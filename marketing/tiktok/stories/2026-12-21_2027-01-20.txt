@@ -203,31 +203,41 @@ CẢNH [kết]: Nhà bạn đã sắm gì cho Tết chưa? Kể mình nghe nhé!
 TIÊU ĐỀ: Giao thừa 2027 rơi đúng ngày hoàng đạo
 HỎI: Giao thừa 2027 rơi đúng ngày Ngọc Đường hoàng đạo!
 ĐÁP: Đón năm mới gần nhà, và Tết Đinh Mùi chỉ còn 37 ngày.
+ĐỘ DÀI: 290
 CẢNH [mở đầu]: ~ giữ chỗ ảnh, không đọc (trùng câu hỏi): Giao thừa 2027 rơi đúng ngày Ngọc Đường hoàng đạo!
 CẢNH [chuyện]: Chỉ lưu ý một điều: hai ba âm lịch là ngày Nguyệt Kỵ, dân gian dặn tránh đi xa.
 CẢNH [chuyện]: Ngọc Đường là nhà ngọc, sao hoàng đạo của sự sáng sủa, lại gặp trực Bình, chữ của sự yên ổn.
 CẢNH [chuyện]: Nên đón giao thừa gần nhà: xem pháo hoa nếu chỗ bạn có bắn, dạo phố một vòng rồi về sớm bên người thân.
-CẢNH [chuyện]: Qua đêm nay, Tết Đinh Mùi còn đúng ba mươi bảy ngày. Viết sẵn danh sách việc cần lo là vừa đẹp.
+CẢNH [chuyện]: Qua đêm nay, Tết Đinh Mùi còn đúng ba mươi bảy ngày. Đây là những mốc cần nhớ.
+CẢNH [chuyện]: Thứ Sáu, ngày 8 tháng 1 dương lịch, là mùng 1 tháng Chạp, tháng cuối của năm Bính Ngọ.
+CẢNH [chuyện]: Thứ Bảy, ngày 30 tháng 1, là hai mươi ba tháng Chạp, tiễn ông Công ông Táo về trời.
+CẢNH [chuyện]: Đặc biệt, tháng Chạp năm nay thiếu, không có ngày ba mươi Tết. Tất niên là chiều hai mươi chín, giao thừa là đêm thứ Sáu, ngày 5 tháng 2.
+CẢNH [chuyện]: Sáng thứ Bảy, ngày 6 tháng 2, là mùng 1 Tết Đinh Mùi, lại đúng ngày hoàng đạo.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão, năm đến bảy giờ sáng, và giờ Ngọ, mười một giờ trưa đến một giờ chiều.
 CẢNH [nên làm]: Hợp với việc thường ngày, giao dịch nhỏ, sửa sang.
 CẢNH [nên tránh]: Việc trọng đại nên chọn ngày khác.
 CẢNH [tuổi xung]: Ngày Kỷ Mão xung tuổi Dậu.
-CẢNH [kết]: Chúc bạn một năm 2027 bình an, đủ đầy!
+CẢNH [kết]: Lưu video này để nhớ lịch Tết, và chúc bạn một năm 2027 bình an, đủ đầy!
 
 ### TIKTOK: 2026-12-31
 TIÊU ĐỀ: Giao thừa 2027 rơi đúng ngày hoàng đạo
 HỎI: Giao thừa 2027 rơi đúng ngày hoàng đạo!
 ĐÁP: Đón năm mới gần nhà, Tết còn 37 ngày.
+ĐỘ DÀI: 250
 CẢNH [mở đầu]: Chỉ lưu ý: hai ba âm lịch là Nguyệt Kỵ, dân gian dặn tránh đi xa.
 CẢNH [chuyện]: Ngọc Đường là nhà ngọc, sao hoàng đạo của sự sáng sủa.
 CẢNH [chuyện]: Trực Bình là yên ổn, hợp đón năm mới bên người thân.
 CẢNH [chuyện]: Xem pháo hoa gần nhà, dạo phố một vòng rồi về sớm.
 CẢNH [chuyện]: Qua đêm nay, Tết Đinh Mùi còn đúng ba mươi bảy ngày.
+CẢNH [chuyện]: Ngày 8 tháng 1 là mùng 1 tháng Chạp.
+CẢNH [chuyện]: Thứ Bảy 30 tháng 1 tiễn ông Công ông Táo.
+CẢNH [chuyện]: Năm nay không có ngày ba mươi Tết: giao thừa là đêm hai mươi chín, ngày 5 tháng 2.
+CẢNH [chuyện]: Mùng 1 Tết là thứ Bảy 6 tháng 2, ngày hoàng đạo.
 CẢNH [giờ tốt]: Giờ đẹp có giờ Mão và giờ Ngọ.
 CẢNH [nên làm]: Hợp việc thường ngày, mua bán nhỏ, sửa sang.
 CẢNH [nên tránh]: Việc lớn nên chọn ngày khác.
 CẢNH [tuổi xung]: Ai tuổi Dậu thì hôm nay nên cẩn thận hơn.
-CẢNH [kết]: Chúc bạn năm 2027 bình an!
+CẢNH [kết]: Lưu lại để nhớ lịch Tết nhé!
 
 ### NGÀY: 2027-01-01
 TIÊU ĐỀ: Năm mới dương lịch, vẫn là năm Ngọ

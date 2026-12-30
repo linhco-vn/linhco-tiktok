@@ -98,6 +98,7 @@ def is_le(f):
 
 
 HOI_RIENG = {}  # iso → (câu hỏi, câu trả lời) do kịch bản đặt riêng (dòng HỎI:/ĐÁP:), đè lên câu tự sinh
+DAI_RIENG = {}  # iso → số âm tiết tối đa của video, do kịch bản đặt riêng (dòng "ĐỘ DÀI: 300") cho ngày đặc biệt
 
 
 def load_story(iso, le=False, tt=False):
@@ -117,6 +118,9 @@ def load_story(iso, le=False, tt=False):
             h, a = re.search(r"^HỎI: (.*)$", block, re.M), re.search(r"^ĐÁP: (.*)$", block, re.M)
             if h and a and not le:
                 HOI_RIENG[iso] = (h[1].strip(), a[1].strip())
+            dai = re.search(r"^ĐỘ DÀI: (\d+)\s*$", block, re.M)
+            if dai and not le:
+                DAI_RIENG[iso] = int(dai[1])
             return title, scenes
     return None
 
@@ -516,7 +520,7 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     chuyen = [c for c in chuyen if not c["sub"].startswith("~")]
     chuyen = [c for c in chuyen if sum(v in c["sub"].lower() for v in da_doc) < 2] or chuyen[:1]
     # Chuyện kể: giữ theo thứ tự tới khi chạm ngân sách (luôn giữ ít nhất 1 câu).
-    con = NGAN_SACH - sum(map(am_tiet, out + ket))
+    con = DAI_RIENG.get(d["iso"], NGAN_SACH) - sum(map(am_tiet, out + ket))
     for i, c in enumerate(chuyen):
         if i and am_tiet(c) > con:
             break
