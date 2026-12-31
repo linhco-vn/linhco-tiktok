@@ -504,7 +504,8 @@ def hours_moi(p, d, dur, fx):
     rows = max(1, (len(hours) + 2) // 3)
     # Hai hàng giờ (4–6 giờ tốt): la bàn nhỏ lại để đáy khung (≈1092) nằm trên phụ đề 2 dòng (tâm 1210, mép trên ≈1122).
     # Bản 440 cho mọi ngày làm phụ đề đè hàng giờ thứ hai (video 30/12, người dùng chụp lại 29/12/2026).
-    DS, DT = (440 if rows == 1 else 360), 136  # (440 từ 29/12: hàng giờ chữ to hơn, cao 70) cỡ và vị trí la bàn trong khung (460: khung kết thúc trên phụ đề y≈1210, hàng giờ không bị phụ đề đè)
+    # 31/12/2026 (người dùng: vòng giờ quá nhỏ): khung nhích lên (mép trên 290), vòng to hơn: 1 hàng 560, 2 hàng 490.
+    DS, DT = (560 if rows == 1 else 490), 136  # (440 từ 29/12: hàng giờ chữ to hơn, cao 70) cỡ và vị trí la bàn trong khung (460: khung kết thúc trên phụ đề y≈1210, hàng giờ không bị phụ đề đè)
     svg = (f'<svg width="{DS}" height="{DS}" viewBox="0 0 640 640" style="position:absolute;left:{(880 - DS) // 2}px;top:{DT}px">{defs}{g}{petals}{needle}{center}{labels}</svg>')
     chips = "".join(f'<div class="chip" id="{p}ch{h["index"]}"><span class="c1">{E(h["chi"])}</span>'
                     f'<span class="c2">{E(h["range"].replace("-", "–"))}</span></div>' for h in hours)
@@ -512,7 +513,7 @@ def hours_moi(p, d, dur, fx):
     H_ = LT + rows * 70 + (rows - 1) * 12 + 46
     inner = (f'<div class="atitle" style="top:40px;font-size:56px;line-height:68px">Giờ hoàng đạo</div>{orn(360, 112)}{svg}'
              f'<div class="legend" style="top:{LT}px">{chips}</div>')
-    out = art_frame(f"{p}c", CX, 380 + H_ // 2, 880, H_, inner)  # mép trên cố định y=380, đáy tránh phụ đề
+    out = art_frame(f"{p}c", CX, 290 + H_ // 2, 880, H_, inner)  # mép trên cố định y=290, đáy tránh phụ đề
     fx.append((f"#{p}c", {"opacity": 0, "scale": 0.94}, {"opacity": 1, "scale": 1, "ease": "back.out(1.4)"}, 0, 0.5))
     fx.append((f"#{p}rays", {"rotation": 0, "svgOrigin": f"{C} {C}"}, {"rotation": 60, "ease": "none"}, 0, dur))
     for h in hours:
@@ -639,28 +640,32 @@ def scene_html(i, sc, d):
         out = card(CX, 780, 860, h, inner, cid=f"{p}c")
         pop(f"#{p}c", 0, 0.92)
     elif kind == "dir":
-        R_ = 200  # 31/12/2026: thu nhỏ, đáy thẻ phải nằm trên phụ đề (SUB_Y 1210, 2 dòng ≈ đỉnh 1140)
+        # 31/12/2026: dùng đúng la bàn của web (la_ban.py chép từ web/src/lib/compass.ts). Ô hướng có Hỷ Thần / Tài Thần tô xanh,
+        # hai mũi tên mọc từ tâm chỉ ra hướng đó. Đáy thẻ phải nằm trên phụ đề (SUB_Y 1210, 2 dòng ≈ đỉnh 1140).
+        import la_ban as LB
+        hy, tai = LB.ten_huong(d["hyThan"]), LB.ten_huong(d["taiThan"])
+        dirs = {hy: ("Hỷ · Tài" if hy == tai else "Hỷ Thần", True)}
+        if tai != hy:
+            dirs[tai] = ("Tài Thần", True)
         arrows = ""
-        for k, (key, label, col) in enumerate((("hyThan", "Hỷ Thần", "#c8961e"), ("taiThan", "Tài Thần", "#b71c1c"))):
+        for k, (key, col) in enumerate((("hyThan", "#c8961e"), ("taiThan", "#b71c1c"))):
             ang = R.DIRS.get(d[key])
-            if ang is None:
+            if ang is None or (k and hy == tai):
                 continue
-            arrows += (f'<g id="{p}a{k}" transform="rotate({ang} 260 260)"><g class="grow" style="transform-origin:260px 260px">'
-                       f'<line x1="260" y1="260" x2="260" y2="{260 - R_ + 56}" stroke="{col}" stroke-width="16" stroke-linecap="round"/>'
-                       f'<polygon points="260,{260 - R_ + 44} 240,{260 - R_ + 86} 280,{260 - R_ + 86}" fill="{col}"/></g></g>')
+            arrows += (f'<g id="{p}a{k}" transform="rotate({ang} 200 200)"><g class="grow" style="transform-origin:200px 200px">'
+                       f'<line x1="200" y1="200" x2="200" y2="92" stroke="{col}" stroke-width="7" stroke-linecap="round" stroke-opacity=".92"/>'
+                       f'<polygon points="200,74 189,98 211,98" fill="{col}" stroke="#fff8e8" stroke-width="1.5"/></g></g>')
             fx.append((f"#{p}a{k} .grow", {"scale": 0}, {"scale": 1, "ease": "power2.out"}, 0.5 + k * max(0.6, dur * 0.3), 0.5))
-        labels = "".join(f'<text x="{260 + x}" y="{260 + y + 10}" text-anchor="middle" font-size="28" font-weight="700" fill="#6e625a">{t}</text>'
-                         for t, x, y in (("Bắc", 0, -R_ + 22), ("Nam", 0, R_ - 22), ("Đông", R_ - 34, 0), ("Tây", -R_ + 30, 0)))
-        svg = (f'<svg width="520" height="520" style="position:absolute;left:170px;top:100px">'
-               f'<circle cx="260" cy="260" r="{R_}" fill="#fdf4dc" stroke="#e8c46a" stroke-width="6"/>'
-               f'<circle cx="260" cy="260" r="{R_ - 32}" fill="none" stroke="#e6d2a0" stroke-width="2"/>{labels}{arrows}'
-               f'<circle cx="260" cy="260" r="14" fill="#7e1d1d"/></svg>')
-        legend = "".join(f'<div class="b" style="display:flex;align-items:center;gap:20px;font-size:44px;color:{c};margin-left:150px;margin-top:{12 if k else 0}px">'
-                         f'<span style="width:40px;height:40px;border-radius:50%;background:{c}"></span>{lb}: {E(d[key])}</div>'
+        DSZ = 580
+        svg = (f'<svg id="{p}lb" width="{DSZ}" height="{DSZ}" viewBox="0 0 400 400" style="position:absolute;left:{(860 - DSZ) // 2}px;top:96px">'
+               f'<style>{LB.css_scoped("#" + p + "lb")}</style>{LB.face(dirs)}{arrows}</svg>')
+        legend = "".join(f'<div class="b" style="display:flex;align-items:center;gap:18px;font-size:42px;color:{c};margin-left:150px;margin-top:{10 if k else 0}px">'
+                         f'<span style="width:36px;height:36px;border-radius:50%;background:{c}"></span>{lb}: {E(d[key])}</div>'
                          for k, (key, lb, c) in enumerate((("hyThan", "Hỷ Thần", "#c8961e"), ("taiThan", "Tài Thần", "#b71c1c"))))
-        inner = (f'<div class="serif ctitle" style="font-size:58px;margin-top:36px">Hướng xuất hành</div>{svg}'
-                 f'<div style="position:absolute;top:620px;left:0;width:100%">{legend}</div>')
-        out = card(CX, 735, 860, 760, inner, cid=f"{p}c")
+        inner = (f'<div class="serif ctitle" style="font-size:56px;margin-top:26px">Hướng xuất hành</div>{svg}'
+                 f'<div style="position:absolute;top:{96 + DSZ + 14}px;left:0;width:100%">{legend}</div>')
+        H = 96 + DSZ + 14 + 112 + 30
+        out = card(CX, 290 + H / 2, 860, H, inner, cid=f"{p}c")
         fx.append((f"#{p}c", {"opacity": 0}, {"opacity": 1}, 0, 0.3))
     elif kind == "xung":
         chi = d["dayCanChi"].split()[-1]
