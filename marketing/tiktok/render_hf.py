@@ -89,7 +89,7 @@ html,body{width:1080px;height:1920px;overflow:hidden;background:#3a0b0d}
 .li .dot{flex:none;width:72px;height:72px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-size:44px;font-weight:700}
 .li .t{font-weight:700;white-space:nowrap}
 .sub{position:absolute;left:0;width:1010px;display:flex;justify-content:center}
-.sub div{max-width:900px;background:rgba(28,12,8,.80);border:2px solid rgba(214,172,92,.86);border-radius:26px;padding:16px 35px 20px;color:#fffaf0;font-weight:700;text-align:center;white-space:nowrap}
+.sub div{max-width:980px;background:rgba(28,12,8,.80);border:2px solid rgba(214,172,92,.86);border-radius:26px;padding:16px 35px 20px;color:#fffaf0;font-weight:700;text-align:center;white-space:nowrap}
 .cal{position:absolute;width:520px;height:470px;background:#fffbf0;border:4px solid #e8c46a;border-radius:26px;box-shadow:0 12px 34px rgba(0,0,0,.45);text-align:center;overflow:visible}
 .cal .band{height:90px;background:#7e1d1d;border-radius:22px 22px 0 0;color:#f3e4b8;font-size:40px;font-weight:700;line-height:90px}
 .cal .ring{position:absolute;top:-14px;width:28px;height:28px;border-radius:50%;background:#5a4632;border:3px solid #e8c46a}
@@ -789,12 +789,13 @@ def build_html(script, scenes, total, proj):
         if kind == "hook":
             continue
         story = kind in ("story", "title")
-        parts = R.chunks(sc["line"]["sub"], 10) if kind == "story" else R.chunks(sc["line"]["sub"], 9)
+        parts = R.chunks(sc["line"]["sub"], 8) if kind == "story" else R.chunks(sc["line"]["sub"], 7)  # 31/12/2026: phụ đề to hơn → mỗi đoạn ít chữ hơn
         vd = max(0.5, sc["dur"] - R.LEAD - R.GAP)
         tot = sum(len(x) for x in parts)
         t0 = sc["start"] + R.LEAD - 0.1
         # y là TÂM phụ đề. Cảnh mở đầu hạ xuống 1215 (đáy 3 dòng ≈1340, trên băng đáy 1440) để câu hỏi chữ to có chỗ.
-        y = 1100 if kind == "story" else ((1215 if MOI else 1130) if kind == "title" else R.SUB_Y)
+        # Phụ đề thẻ lịch hạ xuống 1250 (chữ to hơn từ 31/12/2026, 2 dòng ≈ 1150–1350, trên băng đáy 1440, dưới đáy thẻ ≈1122).
+        y = 1100 if kind == "story" else ((1215 if MOI else 1130) if kind == "title" else 1250)
         acc = 0.0
         # Giờ đọc thật của từng chữ (CHU_KHOP=1, đo bằng Whisper trong tts.py): [[tỉ lệ ký tự, giây], ...]
         pts = sc.get("words") if MOI else None
@@ -815,8 +816,8 @@ def build_html(script, scenes, total, proj):
                 if j < len(parts) - 1:
                     b = max(a + 0.3, khop(pstart[j + 1]) - 0.12)
             sid = f"s{i}u{j}"
-            size = 56 if kind == "story" else 54
-            lines = R.balanced(_meas(), part, R.font("bold", size), 820 if kind == "story" else 800)
+            size = 66 if kind == "story" else 64  # 31/12/2026: 56/54 → 66/64 cho người xem lớn tuổi
+            lines = R.balanced(_meas(), part, R.font("bold", size), 880 if kind == "story" else 860)
             if MOI:  # chữ đang đọc sáng lên và nảy nhẹ (ước theo số ký tự), giống render.py
                 ws = part.split()
                 c0 = sc["start"] + R.LEAD + (acc - len(part) / tot * vd)
@@ -836,7 +837,7 @@ def build_html(script, scenes, total, proj):
             else:
                 inner_txt = "<br>".join(E(x) for x in lines)
             body.append(f'<div class="sub clip" id="{sid}" data-start="{a:.3f}" data-duration="{max(0.05, b - a):.3f}" data-track-index="6" '
-                        f'style="top:{y}px;transform:translateY(-50%)"><div style="font-size:{size}px;line-height:{76 if kind == "story" else 70}px">{inner_txt}</div></div>')
+                        f'style="top:{y}px;transform:translateY(-50%)"><div style="font-size:{size}px;line-height:{88 if kind == "story" else 84}px">{inner_txt}</div></div>')
             if j == 0:
                 tw(f"#{sid}", {"opacity": 0}, {"opacity": 1}, a, 0.2)
 

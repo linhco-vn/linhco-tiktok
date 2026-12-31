@@ -24,7 +24,7 @@ RED, RED_DARK, INK = (126, 29, 29), (70, 12, 14), (43, 33, 28)
 GREEN, BAD = (30, 123, 52), (183, 28, 28)
 HERE = os.path.dirname(os.path.abspath(__file__))
 FONT_DIR = os.environ.get("FONT_DIR", os.path.join(HERE, "fonts"))
-GAP, LEAD = 0.35, 0.25        # nghỉ giữa các câu; giọng vào sau khi cảnh hiện 0.25 s
+GAP, LEAD = 0.5, 0.25         # nghỉ giữa các câu (31/12/2026: 0.35 → 0.5 cho người lớn tuổi kịp nghe); giọng vào sau khi cảnh hiện 0.25 s
 MOI = os.environ.get("HIEU_UNG") == "moi"  # bản thử 3 hiệu ứng mới: tờ lịch bóc, đồng hồ 12 con giáp, phụ đề sáng từng chữ
 MIN_DUR = {"hook": 3.0, "title": 2.6, "hours": 3.6, "cta": 3.6, "xung": 2.6}
 

@@ -18,7 +18,7 @@ VOICE = os.environ.get("TTS_VOICE", "Mai Anh")  # Nữ · giọng Bắc · phong
 REF = os.environ.get("TTS_REF_AUDIO", "").strip()
 SR = 48_000
 # Đọc chậm lại một chút cho người xem lớn tuổi (hơn nửa người xem YouTube từ 45 tuổi). 1.0 = tốc độ gốc.
-TEMPO = float(os.environ.get("TTS_TEMPO", "0.93"))
+TEMPO = float(os.environ.get("TTS_TEMPO", "0.87"))  # 31/12/2026: 0.93 → 0.87, chậm hơn nữa (khán giả trên 65 đông nhất)
 
 
 def write_wav(path, audio, sr):
