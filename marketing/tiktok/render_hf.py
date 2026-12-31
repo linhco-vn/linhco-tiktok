@@ -639,28 +639,28 @@ def scene_html(i, sc, d):
         out = card(CX, 780, 860, h, inner, cid=f"{p}c")
         pop(f"#{p}c", 0, 0.92)
     elif kind == "dir":
-        R_ = 230
+        R_ = 200  # 31/12/2026: thu nhỏ, đáy thẻ phải nằm trên phụ đề (SUB_Y 1210, 2 dòng ≈ đỉnh 1140)
         arrows = ""
         for k, (key, label, col) in enumerate((("hyThan", "Hỷ Thần", "#c8961e"), ("taiThan", "Tài Thần", "#b71c1c"))):
             ang = R.DIRS.get(d[key])
             if ang is None:
                 continue
-            arrows += (f'<g id="{p}a{k}" transform="rotate({ang} 300 300)"><g class="grow" style="transform-origin:300px 300px">'
-                       f'<line x1="300" y1="300" x2="300" y2="{300 - R_ + 64}" stroke="{col}" stroke-width="16" stroke-linecap="round"/>'
-                       f'<polygon points="300,{300 - R_ + 50} 278,{300 - R_ + 96} 322,{300 - R_ + 96}" fill="{col}"/></g></g>')
+            arrows += (f'<g id="{p}a{k}" transform="rotate({ang} 260 260)"><g class="grow" style="transform-origin:260px 260px">'
+                       f'<line x1="260" y1="260" x2="260" y2="{260 - R_ + 56}" stroke="{col}" stroke-width="16" stroke-linecap="round"/>'
+                       f'<polygon points="260,{260 - R_ + 44} 240,{260 - R_ + 86} 280,{260 - R_ + 86}" fill="{col}"/></g></g>')
             fx.append((f"#{p}a{k} .grow", {"scale": 0}, {"scale": 1, "ease": "power2.out"}, 0.5 + k * max(0.6, dur * 0.3), 0.5))
-        labels = "".join(f'<text x="{300 + x}" y="{300 + y + 10}" text-anchor="middle" font-size="28" font-weight="700" fill="#6e625a">{t}</text>'
+        labels = "".join(f'<text x="{260 + x}" y="{260 + y + 10}" text-anchor="middle" font-size="28" font-weight="700" fill="#6e625a">{t}</text>'
                          for t, x, y in (("Bắc", 0, -R_ + 22), ("Nam", 0, R_ - 22), ("Đông", R_ - 34, 0), ("Tây", -R_ + 30, 0)))
-        svg = (f'<svg width="600" height="600" style="position:absolute;left:130px;top:110px">'
-               f'<circle cx="300" cy="300" r="{R_}" fill="#fdf4dc" stroke="#e8c46a" stroke-width="6"/>'
-               f'<circle cx="300" cy="300" r="{R_ - 36}" fill="none" stroke="#e6d2a0" stroke-width="2"/>{labels}{arrows}'
-               f'<circle cx="300" cy="300" r="16" fill="#7e1d1d"/></svg>')
-        legend = "".join(f'<div class="b" style="display:flex;align-items:center;gap:20px;font-size:46px;color:{c};margin-left:150px;margin-top:{18 if k else 0}px">'
+        svg = (f'<svg width="520" height="520" style="position:absolute;left:170px;top:100px">'
+               f'<circle cx="260" cy="260" r="{R_}" fill="#fdf4dc" stroke="#e8c46a" stroke-width="6"/>'
+               f'<circle cx="260" cy="260" r="{R_ - 32}" fill="none" stroke="#e6d2a0" stroke-width="2"/>{labels}{arrows}'
+               f'<circle cx="260" cy="260" r="14" fill="#7e1d1d"/></svg>')
+        legend = "".join(f'<div class="b" style="display:flex;align-items:center;gap:20px;font-size:44px;color:{c};margin-left:150px;margin-top:{12 if k else 0}px">'
                          f'<span style="width:40px;height:40px;border-radius:50%;background:{c}"></span>{lb}: {E(d[key])}</div>'
                          for k, (key, lb, c) in enumerate((("hyThan", "Hỷ Thần", "#c8961e"), ("taiThan", "Tài Thần", "#b71c1c"))))
         inner = (f'<div class="serif ctitle" style="font-size:58px;margin-top:36px">Hướng xuất hành</div>{svg}'
-                 f'<div style="position:absolute;top:690px;left:0;width:100%">{legend}</div>')
-        out = card(CX, 800, 860, 860, inner, cid=f"{p}c")
+                 f'<div style="position:absolute;top:620px;left:0;width:100%">{legend}</div>')
+        out = card(CX, 735, 860, 760, inner, cid=f"{p}c")
         fx.append((f"#{p}c", {"opacity": 0}, {"opacity": 1}, 0, 0.3))
     elif kind == "xung":
         chi = d["dayCanChi"].split()[-1]
