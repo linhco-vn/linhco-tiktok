@@ -653,11 +653,12 @@ def scene_html(i, sc, d):
             if ang is None or (k and hy == tai):
                 continue
             arrows += (f'<g id="{p}a{k}" transform="rotate({ang} 200 200)"><g class="grow" style="transform-origin:200px 200px">'
-                       f'<line x1="200" y1="200" x2="200" y2="92" stroke="{col}" stroke-width="7" stroke-linecap="round" stroke-opacity=".92"/>'
-                       f'<polygon points="200,74 189,98 211,98" fill="{col}" stroke="#fff8e8" stroke-width="1.5"/></g></g>')
+                       f'<line x1="200" y1="200" x2="200" y2="138" stroke="{col}" stroke-width="6" stroke-linecap="round"/>'
+                       f'<polygon points="200,120 191,140 209,140" fill="{col}" stroke="#fff8e8" stroke-width="1.5"/></g></g>')
+            # mũi tên dừng trong vòng quẻ (r ≤ 80) để không che tên quẻ, tên hướng, chữ Hỷ/Tài Thần trong ô xanh
             fx.append((f"#{p}a{k} .grow", {"scale": 0}, {"scale": 1, "ease": "power2.out"}, 0.5 + k * max(0.6, dur * 0.3), 0.5))
         DSZ = 580
-        svg = (f'<svg id="{p}lb" width="{DSZ}" height="{DSZ}" viewBox="0 0 400 400" style="position:absolute;left:{(860 - DSZ) // 2}px;top:96px">'
+        svg = (f'<svg id="{p}lb" data-bo-qua="1" width="{DSZ}" height="{DSZ}" viewBox="0 0 400 400" style="position:absolute;left:{(860 - DSZ) // 2}px;top:96px">'
                f'<style>{LB.css_scoped("#" + p + "lb")}</style>{LB.face(dirs)}{arrows}</svg>')
         legend = "".join(f'<div class="b" style="display:flex;align-items:center;gap:18px;font-size:42px;color:{c};margin-left:150px;margin-top:{10 if k else 0}px">'
                          f'<span style="width:36px;height:36px;border-radius:50%;background:{c}"></span>{lb}: {E(d[key])}</div>'
