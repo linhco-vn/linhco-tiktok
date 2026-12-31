@@ -291,11 +291,11 @@ CẢNH [thế nào]: Hôm nay gặp trực Chấp, nghĩa là nắm giữ, hợp
 CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (trùng thẻ nên làm): Người xưa chọn ngày Chấp để xây dựng, trồng cây, sửa nhà, những việc cần bền bỉ.
 CẢNH [thế nào]: Nhưng ngày gặp sao Huyền Vũ hắc đạo, tức ngày xấu, nên chưa hợp đi xa hay chuyển nhà.
 CẢNH [chuyện]: Thử trồng một chậu cây đầu năm: cây sống được bao lâu, lời hứa giữ được bấy lâu.
-CẢNH [nên làm]: Nên xây dựng, trồng cây, tuyển người, sửa nhà.
-CẢNH [nên tránh]: Tránh xuất hành, dời nhà, mở kho.
-CẢNH [hướng]: Nếu phải ra ngoài, đi hướng Tây Nam: hôm nay hướng này có cả Hỷ Thần, thần niềm vui, lẫn Tài Thần, thần tiền bạc.
-CẢNH [giờ tốt]: Giờ đẹp còn lại hôm nay: bảy đến chín giờ sáng, mười một giờ trưa đến ba giờ chiều, và bảy đến mười một giờ tối. Việc gấp phải đi, phải làm thì chọn những giờ này.
-CẢNH [tuổi xung]: Người tuổi Hợi hôm nay xung ngày.
+CẢNH [nên làm]: Vì vậy, hôm nay nên xây dựng, trồng cây, tuyển người, sửa nhà.
+CẢNH [nên tránh]: Ngược lại, tạm gác xuất hành, dời nhà, mở kho.
+CẢNH [hướng]: Còn nếu bắt buộc phải ra ngoài, đi hướng Tây Nam: hôm nay hướng này có cả Hỷ Thần, thần niềm vui, lẫn Tài Thần, thần tiền bạc.
+CẢNH [giờ tốt]: Việc gấp không dời được thì chọn giờ đẹp còn lại hôm nay: bảy đến chín giờ sáng, mười một giờ trưa đến ba giờ chiều, và bảy đến mười một giờ tối.
+CẢNH [tuổi xung]: Trước khi bắt tay vào việc, người tuổi Hợi lưu ý hôm nay xung ngày.
 CẢNH [kết]: Mai Chủ Nhật, mình chỉ bạn món đồ nào nên bỏ trước Tết. Đăng ký kênh để xem nhé!
 
 ### TIKTOK: 2027-01-02

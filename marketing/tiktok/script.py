@@ -452,7 +452,8 @@ def ngay_thay(d):
         for q in toi:
             if v in tach(q.get("shouldDo")):
                 s = q["solar"]
-                return f"Muốn {lower_first(v)}, chờ {q['weekday'].lower()} {s['day']}/{s['month']}."
+                wd = q["weekday"] if q["weekday"].startswith("Chủ") else q["weekday"].lower()
+                return f"Muốn {lower_first(v)}, chờ {wd} {s['day']}/{s['month']}."
     return None
 
 
@@ -520,14 +521,16 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
         c = f"Hôm nay là {join_vi(le)}."
         out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": k_bia})
     nay = []
-    if kmoi:  # câu "hôm nay thế nào" đọc sau thẻ nên làm / nên tránh (chủ dự án 31/12/2026: mở → bảng → giải thích → hướng → giờ…)
+    if kmoi:  # câu "hôm nay thế nào" tách khỏi chuyện kể, đọc ngay sau câu mở
         nay = [c for c in chuyen if c.get("nay") and not c["sub"].startswith("~")]
         chuyen = [c for c in chuyen if not c.get("nay")]
     if not the["dir"] and d.get("hyThan") and d.get("taiThan"):  # 30/12/2026: đọc cả hướng xuất hành (trước chỉ ghi mô tả)
         c = (f"Xuất hành hướng {d['hyThan']} gặp cả Hỷ Thần lẫn Tài Thần." if d["hyThan"] == d["taiThan"]
              else f"Xuất hành hướng {d['hyThan']} gặp Hỷ Thần, hướng {d['taiThan']} gặp Tài Thần.")
         the["dir"].append({"scene": "dir", "sub": c, "tts": say(c), "_anh": the_img.get("xung", last)})
-    for k in (("do", "avoid", "dir", "hours", "xung") if kmoi else ("do", "avoid", "hours", "xung", "dir")):
+    if kmoi:  # 31/12/2026 chủ dự án chọn thứ tự Codex: mở → hôm nay thế nào → nên làm → nên tránh → tuổi xung → giờ → hướng → chuyện → kết
+        out += nay
+    for k in (("do", "avoid", "xung", "hours", "dir") if kmoi else ("do", "avoid", "hours", "xung", "dir")):
         for ln in the[k]:
             if k == "avoid" and any(x in ln["sub"].lower() for x in SUC_KHOE):
                 ln = loc_suc_khoe(ln)
@@ -536,8 +539,6 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
             if k == "hours" and not kmoi and gio_ngan(d) and not doc_gio_dong_ho(ln["sub"]):
                 ln = dict(ln, sub=gio_ngan(d), tts=say(gio_ngan(d)))
             out.append(dict(ln, imgi=ln.pop("_anh", None) if "_anh" in ln else the_img.get(k, last)))
-        if k == "avoid":  # giải thích "hôm nay thế nào" ngay sau hai bảng, rồi mới tới "muốn … chờ ngày …"
-            out += nay
         if k == "avoid" and the[k]:
             c = ngay_thay(d)
             if c:  # câu riêng trên ảnh của thẻ nên tránh (không đổi danh sách trên thẻ)
