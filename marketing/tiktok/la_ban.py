@@ -92,6 +92,36 @@ def face(dirs=None):
     return "".join(o)
 
 
+def face_gon(dirs=None):
+    """Mẫu C (31/12/2026): la bàn web rút gọn cho video: viền sơn mài, vạch độ, 8 hướng chữ to, Thái cực.
+    Bỏ 24 sơn, bát quái, số độ để người xem đọc được trên điện thoại. dirs như face()."""
+    by = dirs or {}
+    st = "font-weight:700;font-size:{}px;fill:{}"
+    o = [f'<circle cx="{C}" cy="{C}" r="198" class="cp-bezel"/>',
+         f'<circle cx="{C}" cy="{C}" r="184" fill="none" stroke="#e2c06a" stroke-width="1.5"/>']
+    for i in range(72):
+        x0, y0 = pt(i * 5, 183)
+        x1, y1 = pt(i * 5, 174 if i % 9 == 0 else 178)
+        o.append(f'<line x1="{x0}" y1="{y0}" x2="{x1}" y2="{y1}" stroke="#e9cf86" stroke-width="1.2"/>')
+    for i, name in enumerate(DIRS):
+        a, d = i * 45, by.get(name)
+        fill = ("#d5ebd3" if d[1] else "#f6dcc4") if d else "#fbf5e8"
+        o.append(f'<path d="{_ring(a - 22.5, a + 22.5, 70, 170)}" fill="{fill}" stroke="#c9a13b" stroke-width="1.5"/>')
+    for i, name in enumerate(DIRS):
+        a, d = i * 45, by.get(name)
+        col = ("#2e6b37" if d[1] else "#9a4a1c") if d else ("#a3161a" if i == 0 else "#3b2a22")
+        o.append(_txt(a, 132 if d else 122, name, "x").replace('class="x"', f'style="{st.format(19 if " " in name else 26, col)}"'))
+        if d:
+            o.append(_txt(a, 98, d[0], "x").replace('class="x"', f'style="{st.format(17, col)}"'))
+    o.append(f'<circle cx="{C}" cy="{C}" r="70" fill="#7e1d1d" stroke="#c9a13b" stroke-width="2"/>')
+    R = 40
+    o.append(f'<circle cx="{C}" cy="{C}" r="{R + 4}" class="cp-gold-ring"/><circle cx="{C}" cy="{C}" r="{R}" class="cp-yin"/>')
+    o.append(f'<path d="M{C} {C - R}A{R} {R} 0 0 1 {C} {C + R}A{R / 2} {R / 2} 0 0 1 {C} {C}A{R / 2} {R / 2} 0 0 0 {C} {C - R}Z" class="cp-yang"/>')
+    o.append(f'<circle cx="{C}" cy="{C - R / 2}" r="6" class="cp-yang"/><circle cx="{C}" cy="{C + R / 2}" r="6" class="cp-yin"/>')
+    o.append(f'<path d="M{C} 3 L{C - 8} 17 L{C + 8} 17Z" class="cp-north"/>')
+    return "".join(o)
+
+
 def css_scoped(sel):
     """CSS của la bàn chỉ áp vào phần tử sel (trang video có nhiều chữ khác)."""
     out = []

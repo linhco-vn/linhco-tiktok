@@ -640,26 +640,16 @@ def scene_html(i, sc, d):
         out = card(CX, 780, 860, h, inner, cid=f"{p}c")
         pop(f"#{p}c", 0, 0.92)
     elif kind == "dir":
-        # 31/12/2026: dùng đúng la bàn của web (la_ban.py chép từ web/src/lib/compass.ts). Ô hướng có Hỷ Thần / Tài Thần tô xanh,
-        # hai mũi tên mọc từ tâm chỉ ra hướng đó. Đáy thẻ phải nằm trên phụ đề (SUB_Y 1210, 2 dòng ≈ đỉnh 1140).
+        # 31/12/2026: mẫu C người dùng chọn: la bàn web rút gọn (la_ban.face_gon), ô hướng có Hỷ Thần / Tài Thần tô xanh, không mũi tên. Đáy thẻ phải nằm trên phụ đề (SUB_Y 1210, 2 dòng ≈ đỉnh 1140).
         import la_ban as LB
         hy, tai = LB.ten_huong(d["hyThan"]), LB.ten_huong(d["taiThan"])
         dirs = {hy: ("Hỷ · Tài" if hy == tai else "Hỷ Thần", True)}
         if tai != hy:
             dirs[tai] = ("Tài Thần", True)
-        arrows = ""
-        for k, (key, col) in enumerate((("hyThan", "#c8961e"), ("taiThan", "#b71c1c"))):
-            ang = R.DIRS.get(d[key])
-            if ang is None or (k and hy == tai):
-                continue
-            arrows += (f'<g id="{p}a{k}" transform="rotate({ang} 200 200)"><g class="grow" style="transform-origin:200px 200px">'
-                       f'<line x1="200" y1="200" x2="200" y2="138" stroke="{col}" stroke-width="6" stroke-linecap="round"/>'
-                       f'<polygon points="200,120 191,140 209,140" fill="{col}" stroke="#fff8e8" stroke-width="1.5"/></g></g>')
-            # mũi tên dừng trong vòng quẻ (r ≤ 80) để không che tên quẻ, tên hướng, chữ Hỷ/Tài Thần trong ô xanh
-            fx.append((f"#{p}a{k} .grow", {"scale": 0}, {"scale": 1, "ease": "power2.out"}, 0.5 + k * max(0.6, dur * 0.3), 0.5))
         DSZ = 580
         svg = (f'<svg id="{p}lb" data-bo-qua="1" width="{DSZ}" height="{DSZ}" viewBox="0 0 400 400" style="position:absolute;left:{(860 - DSZ) // 2}px;top:96px">'
-               f'<style>{LB.css_scoped("#" + p + "lb")}</style>{LB.face(dirs)}{arrows}</svg>')
+               f'<style>{LB.css_scoped("#" + p + "lb")}</style>{LB.face_gon(dirs)}</svg>')
+        fx.append((f"#{p}lb", {"opacity": 0, "scale": 0.85}, {"opacity": 1, "scale": 1, "ease": "back.out(1.4)"}, 0.2, 0.5))
         legend = "".join(f'<div class="b" style="display:flex;align-items:center;gap:18px;font-size:42px;color:{c};margin-left:150px;margin-top:{10 if k else 0}px">'
                          f'<span style="width:36px;height:36px;border-radius:50%;background:{c}"></span>{lb}: {E(d[key])}</div>'
                          for k, (key, lb, c) in enumerate((("hyThan", "Hỷ Thần", "#c8961e"), ("taiThan", "Tài Thần", "#b71c1c"))))
