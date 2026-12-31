@@ -283,18 +283,20 @@ CẢNH [kết]: Mục tiêu số một năm 2027 của bạn là gì? Bình lu�
 
 ### NGÀY: 2027-01-02
 TIÊU ĐỀ: Đầu năm mới, ngày hợp trồng cây, sửa nhà
-HỎI: Thứ Bảy đầu năm, nên làm gì, kiêng gì?
-ĐÁP: Nên sửa nhà, trồng cây; đi xa để hôm khác.
-CẢNH [mở đầu]: Ngày thứ hai của năm mới, hợp để trồng cây, sửa nhà!
-CẢNH [chuyện]: Hôm nay là trực Chấp, chữ của nắm giữ, vun trồng.
-CẢNH [chuyện]: Người xưa chọn ngày Chấp để xây dựng, trồng cây, sửa nhà, những việc cần bền bỉ.
-CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (bớt kiêng, trùng thẻ nên tránh): Ngày gặp sao Huyền Vũ hắc đạo, nên việc xuất hành, dời nhà thì lịch dặn để dịp khác.
-CẢNH [chuyện]: Trồng một cái cây, bắt đầu một thói quen nhỏ: đó là cách giữ lời hứa đầu năm.
-CẢNH [giờ tốt]: Giờ đẹp có giờ Thìn, bảy đến chín giờ sáng, và giờ Mùi, một đến ba giờ chiều.
+KHUÔN: MỚI
+HỎI: Mới qua một ngày, lời hứa đầu năm của bạn còn giữ được không?
+ĐÁP: Hôm nay là ngày hợp để giữ lời.
+CẢNH [mở đầu]: ~ giữ chỗ ảnh, không đọc (trùng câu hỏi): Ngày thứ hai của năm mới, lời hứa hôm qua còn giữ được không?
+CẢNH [thế nào]: Hôm nay gặp trực Chấp, nghĩa là nắm giữ, hợp với những việc cần bền lâu như trồng cây, sửa nhà.
+CẢNH [chuyện]: ~ giữ chỗ ảnh, không đọc (trùng thẻ nên làm): Người xưa chọn ngày Chấp để xây dựng, trồng cây, sửa nhà, những việc cần bền bỉ.
+CẢNH [thế nào]: Nhưng ngày gặp sao Huyền Vũ hắc đạo, tức ngày xấu, nên chưa hợp đi xa hay chuyển nhà.
+CẢNH [chuyện]: Thử trồng một chậu cây đầu năm: cây sống được bao lâu, lời hứa giữ được bấy lâu.
 CẢNH [nên làm]: Nên xây dựng, trồng cây, tuyển người, sửa nhà.
 CẢNH [nên tránh]: Tránh xuất hành, dời nhà, mở kho.
-CẢNH [tuổi xung]: Ngày Tân Tỵ xung tuổi Hợi.
-CẢNH [kết]: Bạn sẽ vun trồng thói quen nào trong năm nay? Bình luận nhé!
+CẢNH [hướng]: Nếu phải ra ngoài, đi hướng Tây Nam: hôm nay hướng này có cả Hỷ Thần, thần niềm vui, lẫn Tài Thần, thần tiền bạc.
+CẢNH [giờ tốt]: Giờ đẹp còn lại hôm nay: bảy đến chín giờ sáng, mười một giờ trưa đến ba giờ chiều, và bảy đến mười một giờ tối. Việc gấp phải đi, phải làm thì chọn những giờ này.
+CẢNH [tuổi xung]: Người tuổi Hợi hôm nay xung ngày.
+CẢNH [kết]: Mai Chủ Nhật, mình chỉ bạn món đồ nào nên bỏ trước Tết. Đăng ký kênh để xem nhé!
 
 ### TIKTOK: 2027-01-02
 TIÊU ĐỀ: Lời hứa đầu năm còn không

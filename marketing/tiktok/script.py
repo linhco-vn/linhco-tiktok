@@ -13,7 +13,7 @@ import sys
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LABEL = {"mở đầu": "title", "chuyện": "story", "giờ tốt": "hours", "nên làm": "do", "nên tránh": "avoid",
-         "tuổi xung": "xung", "hướng": "dir", "kết": "cta"}
+         "tuổi xung": "xung", "hướng": "dir", "kết": "cta", "thế nào": "nay"}
 
 # Thay cách đọc cho giọng đọc: tên miền, ký hiệu dễ bị đọc sai.
 SAY = [
@@ -99,6 +99,9 @@ def is_le(f):
 
 HOI_RIENG = {}  # iso → (câu hỏi, câu trả lời) do kịch bản đặt riêng (dòng HỎI:/ĐÁP:), đè lên câu tự sinh
 DAI_RIENG = {}  # iso → số âm tiết tối đa của video, do kịch bản đặt riêng (dòng "ĐỘ DÀI: 300") cho ngày đặc biệt
+# Ngày có dòng "KHUÔN: MỚI" (31/12/2026, chủ dự án duyệt): câu mở → [thế nào] → nên làm → nên tránh → hướng → giờ đẹp
+# → tuổi xung → chuyện → kết. Thẻ đọc đúng lời kịch bản (không tự thay giờ, không tự thêm câu "việc gấp").
+KHUON_MOI = set()
 
 
 def load_story(iso, le=False, tt=False):
@@ -118,6 +121,8 @@ def load_story(iso, le=False, tt=False):
             h, a = re.search(r"^HỎI: (.*)$", block, re.M), re.search(r"^ĐÁP: (.*)$", block, re.M)
             if h and a and not le:
                 HOI_RIENG[iso] = (h[1].strip(), a[1].strip())
+            if re.search(r"^KHUÔN: MỚI\s*$", block, re.M) and not le:
+                KHUON_MOI.add(iso)
             dai = re.search(r"^ĐỘ DÀI: (\d+)\s*$", block, re.M)
             if dai and not le:
                 DAI_RIENG[iso] = int(dai[1])
@@ -188,7 +193,7 @@ def build(d: dict, le=False, tt=False) -> dict:
         title, scenes = st
         lines = []
         for kind, text in scenes:
-            if kind == "hours" and not le and gio_doc(d):  # đọc đủ cả 6 giờ tốt, không chỉ giờ ban ngày
+            if kind == "hours" and not le and d["iso"] not in KHUON_MOI and gio_doc(d):  # đọc đủ cả 6 giờ tốt, không chỉ giờ ban ngày
                 text = gio_doc(d)
             ln = {"scene": kind, "sub": text, "tts": say(text)}
             if kind == "title":
@@ -447,7 +452,7 @@ def ngay_thay(d):
         for q in toi:
             if v in tach(q.get("shouldDo")):
                 s = q["solar"]
-                return f"Muốn {lower_first(v)}, chờ {lower_first(q['weekday'])} {s['day']}/{s['month']}."
+                return f"Muốn {lower_first(v)}, chờ {q['weekday'].lower()} {s['day']}/{s['month']}."
     return None
 
 
@@ -475,8 +480,8 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
         sc = ln["scene"]
         if sc == "title":  # câu mở đầu cũ thành câu chuyện đầu tiên
             chuyen.append({"scene": "story", "sub": ln["sub"], "tts": ln["tts"], "imgi": 0})
-        elif sc == "story":
-            chuyen.append(dict(ln, imgi=len([c for c in chuyen if c["imgi"]]) + 1))
+        elif sc in ("story", "nay"):
+            chuyen.append(dict(ln, scene="story", nay=sc == "nay", imgi=len([c for c in chuyen if c["imgi"]]) + 1))
         elif sc in the:
             the[sc].append(ln)
         else:
@@ -487,9 +492,16 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     cards = [k for k in ("do", "avoid", "hours", "xung", "dir") if the[k]]
     n_ch = len(chuyen)
     moi = n_img >= n_ch + 1 + len(cards) + 1
+    kmoi = d["iso"] in KHUON_MOI
+    dir_nho = False
+    if kmoi and not moi and "dir" in cards and n_img >= n_ch + len(cards) + 1:  # ngày chưa vẽ ảnh hướng: thẻ hướng dùng ảnh tuổi xung
+        cards.remove("dir")
+        moi, dir_nho = True, True
     k_ket = n_ch if moi else last
     k_bia = n_ch + 1 + len(cards) if moi else 0
     the_img = {k: (n_ch + 1 + i if moi else last) for i, k in enumerate(cards)}
+    if dir_nho:
+        the_img["dir"] = the_img.get("xung", last)
     if d["iso"] in HOI_RIENG:
         hoi, tl = HOI_RIENG[d["iso"]]
         # Ngày Tam Nương / Nguyệt Kỵ / hắc đạo mà câu trả lời chỉ nói "Được" thì phần chuyện sau sẽ đá câu mở
@@ -507,17 +519,20 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     if le:  # tên dịp lễ (chỉ nêu tên), câu riêng sau câu mở
         c = f"Hôm nay là {join_vi(le)}."
         out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": k_bia})
+    if kmoi:
+        out += [dict(c, imgi=c["imgi"]) for c in chuyen if c.get("nay") and not c["sub"].startswith("~")]
+        chuyen = [c for c in chuyen if not c.get("nay")]
     if not the["dir"] and d.get("hyThan") and d.get("taiThan"):  # 30/12/2026: đọc cả hướng xuất hành (trước chỉ ghi mô tả)
         c = (f"Xuất hành hướng {d['hyThan']} gặp cả Hỷ Thần lẫn Tài Thần." if d["hyThan"] == d["taiThan"]
              else f"Xuất hành hướng {d['hyThan']} gặp Hỷ Thần, hướng {d['taiThan']} gặp Tài Thần.")
         the["dir"].append({"scene": "dir", "sub": c, "tts": say(c), "_anh": the_img.get("xung", last)})
-    for k in ("do", "avoid", "hours", "xung", "dir"):
+    for k in (("do", "avoid", "dir", "hours", "xung") if kmoi else ("do", "avoid", "hours", "xung", "dir")):
         for ln in the[k]:
             if k == "avoid" and any(x in ln["sub"].lower() for x in SUC_KHOE):
                 ln = loc_suc_khoe(ln)
                 if not ln:
                     continue
-            if k == "hours" and gio_ngan(d) and not doc_gio_dong_ho(ln["sub"]):
+            if k == "hours" and not kmoi and gio_ngan(d) and not doc_gio_dong_ho(ln["sub"]):
                 ln = dict(ln, sub=gio_ngan(d), tts=say(gio_ngan(d)))
             out.append(dict(ln, imgi=ln.pop("_anh", None) if "_anh" in ln else the_img.get(k, last)))
         if k == "avoid" and the[k]:
@@ -526,7 +541,7 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
                 out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": the_img.get(k, last), "them": True})
             # Việc hệ trọng (cưới xin, khai trương…) không dời được thì chọn giờ đẹp trong ngày (chủ dự án 30/12/2026);
             # câu giờ đẹp đọc ngay sau.
-            if the["hours"] and re.search(VIEC_GAP, " ".join(x["sub"] for x in the[k]), re.I):
+            if not kmoi and the["hours"] and re.search(VIEC_GAP, " ".join(x["sub"] for x in the[k]), re.I):
                 c = "Việc gấp không dời được thì làm vào giờ đẹp trong ngày."
                 out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": the_img.get(k, last), "them": True})
     # Câu kết: lời riêng của ngày (nếu có), rồi một lý do để theo dõi. Bỏ câu mời vào web cuối video
