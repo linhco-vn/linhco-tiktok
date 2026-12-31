@@ -695,7 +695,7 @@ def scene_html(i, sc, d):
                  '<div class="serif ctitle" style="font-size:104px;line-height:130px">linhco.vn</div>'
                  '<div class="b" style="text-align:center;font-size:50px;margin-top:16px">Lịch âm · Tử vi · Giải mộng</div>'
                  '<div style="text-align:center;font-size:42px;color:#6e625a;margin-top:24px">Lịch âm, giờ tốt mỗi ngày</div>'
-                 f'<div class="b" id="{p}fl" style="text-align:center;font-size:42px;color:#7e1d1d;margin-top:18px">Theo dõi để xem lịch mỗi ngày!</div>')
+                 f'<div class="b" id="{p}fl" style="text-align:center;font-size:42px;color:#7e1d1d;margin-top:18px">Đăng ký kênh để xem lịch mỗi ngày!</div>')
         if MOI:
             fx.append((f'tl.to("#{p}fl",{{keyframes:[{{scale:1.1,duration:.25}},{{scale:1,duration:.25}},{{scale:1.1,duration:.25}},{{scale:1,duration:.25}}]}},{{T}});', None, None, 0.9, 0))
         out = card(CX, 780, 860, 700, inner, warm=True, cid=f"{p}c")

@@ -485,7 +485,7 @@ def s_cta(base, d, ln, tl, dur):
     ctext(g, 270, "linhco.vn", font("serif", 104), RED, cx)
     ctext(g, 420, "Lịch âm · Tử vi · Giải mộng", font("bold", 50), INK, cx)
     ctext(g, 510, "Lịch âm, giờ tốt mỗi ngày", font("semi", 42), (110, 98, 90), cx)
-    ctext(g, 580, "Theo dõi để xem lịch mỗi ngày!", font("bold", 42), RED, cx)
+    ctext(g, 580, "Đăng ký kênh để xem lịch mỗi ngày!", font("bold", 42), RED, cx)
     paste(base, lay, CX, 780, min(1, tl / 0.3), 0.88 + 0.12 * back(tl / 0.6))
 
 
