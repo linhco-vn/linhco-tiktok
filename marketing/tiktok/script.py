@@ -99,7 +99,7 @@ def is_le(f):
 
 HOI_RIENG = {}  # iso → (câu hỏi, câu trả lời) do kịch bản đặt riêng (dòng HỎI:/ĐÁP:), đè lên câu tự sinh
 DAI_RIENG = {}  # iso → số âm tiết tối đa của video, do kịch bản đặt riêng (dòng "ĐỘ DÀI: 300") cho ngày đặc biệt
-# Ngày có dòng "KHUÔN: MỚI" (31/12/2026, chủ dự án duyệt): câu mở → [thế nào] → nên làm → nên tránh → hướng → giờ đẹp
+# Ngày có dòng "KHUÔN: MỚI" (31/12/2026, chủ dự án duyệt): câu mở → nên làm → nên tránh → [thế nào] → hướng → giờ đẹp
 # → tuổi xung → chuyện → kết. Thẻ đọc đúng lời kịch bản (không tự thay giờ, không tự thêm câu "việc gấp").
 KHUON_MOI = set()
 
@@ -519,8 +519,9 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
     if le:  # tên dịp lễ (chỉ nêu tên), câu riêng sau câu mở
         c = f"Hôm nay là {join_vi(le)}."
         out.append({"scene": "story", "sub": c, "tts": say(c), "imgi": k_bia})
-    if kmoi:
-        out += [dict(c, imgi=c["imgi"]) for c in chuyen if c.get("nay") and not c["sub"].startswith("~")]
+    nay = []
+    if kmoi:  # câu "hôm nay thế nào" đọc sau thẻ nên làm / nên tránh (chủ dự án 31/12/2026: mở → bảng → giải thích → hướng → giờ…)
+        nay = [c for c in chuyen if c.get("nay") and not c["sub"].startswith("~")]
         chuyen = [c for c in chuyen if not c.get("nay")]
     if not the["dir"] and d.get("hyThan") and d.get("taiThan"):  # 30/12/2026: đọc cả hướng xuất hành (trước chỉ ghi mô tả)
         c = (f"Xuất hành hướng {d['hyThan']} gặp cả Hỷ Thần lẫn Tài Thần." if d["hyThan"] == d["taiThan"]
@@ -535,6 +536,8 @@ def lich_truoc(d, title, lines, n_img, do, avoid):
             if k == "hours" and not kmoi and gio_ngan(d) and not doc_gio_dong_ho(ln["sub"]):
                 ln = dict(ln, sub=gio_ngan(d), tts=say(gio_ngan(d)))
             out.append(dict(ln, imgi=ln.pop("_anh", None) if "_anh" in ln else the_img.get(k, last)))
+        if k == "avoid":  # giải thích "hôm nay thế nào" ngay sau hai bảng, rồi mới tới "muốn … chờ ngày …"
+            out += nay
         if k == "avoid" and the[k]:
             c = ngay_thay(d)
             if c:  # câu riêng trên ảnh của thẻ nên tránh (không đổi danh sách trên thẻ)
